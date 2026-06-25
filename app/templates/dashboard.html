@@ -2,26 +2,43 @@
 {% block title %}Dashboard — {{ app_name }}{% endblock %}
 {% block content %}
 
-<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+{% if request.query_params.get('upgraded') %}
+<div class="warnings" style="background:var(--green-bg);border-color:#86efac;color:#14532d;padding:14px 20px;border-radius:14px;margin-bottom:24px;display:flex;align-items:center;gap:12px;font-size:.95rem">
+  <span style="font-size:1.4rem">🎉</span>
+  <div><strong>Success!</strong> Your account has been upgraded to <strong>Premium Assessor</strong>. You now have full access to unlimited test tracking, report attachments, Cyber/AI modules, and DoC generation.</div>
+</div>
+{% endif %}
+
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:24px 28px;box-shadow:0 4px 12px rgba(0,0,0,0.03);border-radius:18px">
   <div>
-    <h2 style="margin:0">Your product assessments</h2>
-    <div class="meta" style="color:var(--muted);font-size:.85rem">Create a project, then track tests, add results and upload reports.</div>
+    <h2 style="margin:0 0 4px;font-size:1.4rem;font-weight:800">Your product assessments</h2>
+    <div class="meta" style="color:var(--muted);font-size:.9rem">Create a project, then track tests, add results and upload reports.</div>
   </div>
-  <a class="btn btn-primary" href="/projects/new">+ New product assessment</a>
+  <a class="btn btn-primary" href="/projects/new" style="padding:12px 20px;font-size:.95rem;border-radius:12px;box-shadow:0 4px 12px rgba(37,99,235,0.2)">+ New product assessment</a>
 </div>
 
 {% if projects %}
-  <div class="card">
+  <div class="summary" style="margin-bottom:20px">
+    <div class="stat" style="box-shadow:0 2px 8px rgba(0,0,0,0.03)"><div class="n">{{ projects|length }}</div><div class="l">Total Projects</div></div>
+    <div class="stat" style="box-shadow:0 2px 8px rgba(0,0,0,0.03)"><div class="n">{{ projects|map(attribute='summary.directives_applicable')|sum }}</div><div class="l">Active Directives</div></div>
+    <div class="stat" style="box-shadow:0 2px 8px rgba(0,0,0,0.03)"><div class="n">{{ projects|map(attribute='summary.standards_total')|sum }}</div><div class="l">Applied Standards</div></div>
+    <div class="stat pass" style="box-shadow:0 2px 8px rgba(0,0,0,0.03)"><div class="n">{{ projects|map(attribute='passed')|sum }}</div><div class="l">Passed Tests</div></div>
+  </div>
+
+  <div class="card" style="border-radius:18px;box-shadow:0 4px 12px rgba(0,0,0,0.03)">
     {% for row in projects %}
       {% set p = row.project %}
       {% set s = row.summary %}
-      <div class="proj">
+      <div class="proj" style="padding:20px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
         <div>
-          <a href="/projects/{{ p.id }}" class="nm" style="color:var(--ink);text-decoration:none">{{ p.name }}</a>
-          <div class="meta">{{ p.updated_at|fmt }} · {{ row.product.product_type }} · {{ row.product.power_source }}
+          <a href="/projects/{{ p.id }}" class="nm" style="color:var(--ink);text-decoration:none;font-size:1.15rem;font-weight:700;display:inline-block;margin-bottom:2px">{{ p.name }}</a>
+          <div class="meta" style="font-size:.85rem;color:var(--muted);margin-bottom:8px">
+            {{ p.updated_at|fmt }} · {{ row.product.product_type }} · {{ row.product.power_source }}
             {% if row.product.wireless_technologies %}· {{ row.product.wireless_technologies|join(", ") }}{% endif %}
+            {% if row.product.has_digital_elements %}· <span style="color:var(--brand)">CRA Scope</span>{% endif %}
+            {% if row.product.contains_ai_system %}· <span style="color:var(--amber)">AI Act Scope</span>{% endif %}
           </div>
-          <div class="badges">
+          <div class="badges" style="display:flex;gap:6px;flex-wrap:wrap">
             <span class="tag tag-apply">{{ s.directives_applicable }} directives</span>
             <span class="tag tag-apply">{{ s.standards_total }} standards</span>
             <span class="tag tag-apply">{{ s.tests_total }} tests</span>
@@ -30,18 +47,19 @@
             {% endif %}
           </div>
         </div>
-        <div style="text-align:right">
-          <a class="btn btn-ghost btn-sm" href="/projects/{{ p.id }}/edit">Edit</a>
+        <div style="display:flex;gap:8px;align-items:center">
+          <a class="btn btn-primary btn-sm" href="/projects/{{ p.id }}" style="border-radius:8px">View Assessment</a>
+          <a class="btn btn-ghost btn-sm" href="/projects/{{ p.id }}/edit" style="border-radius:8px">Edit</a>
           <form method="post" action="/projects/{{ p.id }}/delete" style="display:inline"
                 onsubmit="return confirm('Delete this project and all its test data?')">
-            <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+            <button class="btn btn-danger btn-sm" type="submit" style="border-radius:8px">Delete</button>
           </form>
         </div>
       </div>
     {% endfor %}
   </div>
 {% else %}
-  <div class="card empty">No projects yet. Click <strong>+ New product assessment</strong> to get started.</div>
+  <div class="card empty" style="padding:40px;text-align:center;border-radius:18px">No projects yet. Click <strong>+ New product assessment</strong> to get started.</div>
 {% endif %}
 
 {% endblock %}

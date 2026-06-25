@@ -777,6 +777,62 @@ def seed_new_directive_standards(db):
         _upsert_test(db, standard_id="PPE_REQ", test_id=tid, name=name, description=desc,
             procedure="", equipment=[], pass_criteria="")
 
+    # ---- CYBER RESILIENCE ACT (CRA) ----
+    _upsert_standard(db,
+        sid="EN_18031_SERIES", directive="CYBER", title="EN 18031 / EN 303 645 - Cyber Resilience & IoT Security",
+        full_title="EN 18031 series / EN 303 645: Cyber security for consumer Internet of Things & products with digital elements",
+        scope="Baseline cybersecurity requirements for products with digital elements. Satisfies CRA essential cybersecurity requirements.",
+        applies_under={"field": "has_digital_elements", "op": "eq", "value": True},
+        inherits_from=None, source="curated",
+        notes="Mandatory under the Cyber Resilience Act. Assesses secure default configurations, vulnerability management, and SBOM.")
+    
+    for tid, name, desc in [
+        ("cyber_default_creds", "Secure by default passwords & authentication (No universal default credentials)",
+         "Verify the product does not use universal default credentials (e.g. 'admin/admin'). Each device must have a unique password or force change on first boot."),
+        ("cyber_vuln_policy", "Vulnerability handling policy & security update mechanism",
+         "Establish a Coordinated Vulnerability Disclosure (CVD) policy. Verify secure over-the-air (OTA) or manual update mechanisms for at least 5 years or expected product lifetime."),
+        ("cyber_sbom", "Software Bill of Materials (SBOM) compilation",
+         "Compile a machine-readable Software Bill of Materials (SPDX, CycloneDX) identifying all proprietary and open-source software dependencies/libraries."),
+        ("cyber_encryption", "Data protection & secure communications (Encryption)",
+         "Verify sensitive personal or operational data is encrypted at rest and in transit using state-of-the-art cryptographic protocols (e.g. TLS 1.3)."),
+        ("cyber_surface_min", "Attack surface minimization & port security",
+         "Verify all unused physical and logical debug ports (JTAG, UART, SSH, Telnet) are disabled or securely locked in production firmware."),
+    ]:
+        _upsert_test(db, standard_id="EN_18031_SERIES", test_id=tid, name=name, description=desc,
+            procedure="", equipment=[], pass_criteria="")
+
+    # ---- AI ACT ----
+    _upsert_standard(db,
+        sid="EN_ISO_IEC_42001", directive="AI_ACT", title="EN ISO/IEC 42001 - AI Management & Trustworthiness",
+        full_title="EN ISO/IEC 42001 / EN 17654: Artificial Intelligence - Management System & Trustworthiness Verification",
+        scope="Establishes requirements for establishing, implementing, maintaining, and continually improving an AI management system and robustness verification.",
+        applies_under={"field": "contains_ai_system", "op": "eq", "value": True},
+        inherits_from=None, source="curated",
+        notes="Ensures compliance with the EU Artificial Intelligence Act. Specific obligations depend on the AI risk tier.")
+    
+    for tid, name, desc, applies in [
+        ("ai_prohibited_check", "Prohibited AI practices screening (Verification of absence)",
+         "Verify the AI system does not engage in prohibited practices: manipulative subliminal techniques, exploiting vulnerabilities of specific groups, untargeted facial scraping, or social scoring.",
+         None),
+        ("ai_transparency_label", "Transparency disclosure & synthetic content labelling (Deepfake/Chatbot)",
+         "Verify clear disclosure to end-users when interacting with an AI system, and clear watermarking/labelling of AI-generated audio, visual, or text content.",
+         None),
+        ("ai_risk_mgmt", "High-Risk AI: Risk management system & fundamental rights impact assessment",
+         "Establish a continuous risk management system. Conduct a fundamental rights impact assessment identifying and mitigating potential risks to health, safety, and rights.",
+         {"field": "ai_risk_tier", "op": "eq", "value": "high_risk"}),
+        ("ai_data_quality", "High-Risk AI: High-quality training datasets & bias monitoring",
+         "Examine training, validation, and testing datasets for relevance, representativeness, and mitigation of potential biases.",
+         {"field": "ai_risk_tier", "op": "eq", "value": "high_risk"}),
+        ("ai_human_oversight", "High-Risk AI: Human oversight mechanism & automated logging",
+         "Verify the system enables effective human oversight (override capabilities, stop buttons) and maintains automated event logs for traceability.",
+         {"field": "ai_risk_tier", "op": "eq", "value": "high_risk"}),
+        ("ai_gpai_docs", "General Purpose AI (GPAI): Model documentation & copyright adherence",
+         "Compile technical model documentation, provide summaries of training datasets, and verify compliance with EU copyright policy.",
+         {"field": "ai_risk_tier", "op": "eq", "value": "gpa"}),
+    ]:
+        _upsert_test(db, standard_id="EN_ISO_IEC_42001", test_id=tid, name=name, description=desc,
+            procedure="", equipment=[], pass_criteria="", applies_under=applies)
+
 
 def ensure_default_user(db):
     """Create the open-mode sentinel user if it doesn't exist."""

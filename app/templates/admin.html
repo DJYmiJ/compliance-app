@@ -1,82 +1,88 @@
 {% extends "base.html" %}
-{% block title %}Admin — Standards Management{% endblock %}
+{% block title %}Knowledge Base &amp; Standards Management{% endblock %}
 {% block content %}
 
-<div class="breadcrumb"><a href="/">Dashboard</a> / Admin</div>
+<div class="breadcrumb"><a href="/">Dashboard</a> / Knowledge Base</div>
 
-<div class="card">
-  <h2>🔧 Standards Management</h2>
-  <div style="color:var(--muted);font-size:.85rem;margin:-8px 0 16px">
-    Upload the latest Official Journal / designated standards lists to keep the system current.
-    The parser extracts standard references, dates of effect, withdrawal dates, and successor standards.
+<div class="card" style="padding:28px 32px;box-shadow:0 4px 12px rgba(0,0,0,0.03);border-radius:18px">
+  <h2 style="margin:0 0 6px;font-size:1.6rem;font-weight:800">📚 Knowledge Base &amp; Standards Management</h2>
+  <div style="color:var(--muted);font-size:.9rem;margin:0 0 24px">
+    Explore the central knowledge base of harmonised standards and compliance tests. Upload the latest Official Journal / designated standards lists to keep the system current.
   </div>
 
   {% if request.query_params.get('imported') %}
-  <div class="warnings" style="background:var(--green-bg);border-color:#86efac;color:#14532d">
+  <div class="warnings" style="background:var(--green-bg);border-color:#86efac;color:#14532d;padding:14px 20px;border-radius:12px;margin-bottom:24px">
     <strong>✓ Import complete:</strong> {{ request.query_params.get('imported') }} standards processed,
     {{ request.query_params.get('dates', '0') }} with date information.
   </div>
   {% endif %}
   {% if error %}
-  <div class="warnings"><strong>Error:</strong> {{ error }}</div>
+  <div class="warnings" style="background:var(--red-bg);border-color:#fca5a5;color:var(--red);padding:14px 20px;border-radius:12px;margin-bottom:24px"><strong>Error:</strong> {{ error }}</div>
   {% endif %}
 
-  <h3 class="section-label">Upload Official Journal / Designated Standards</h3>
-  <form method="post" action="/admin/upload-oj" enctype="multipart/form-data" style="margin-bottom:20px">
-    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-      <input type="file" name="file" accept=".xls,.xlsx,.xlsm,.ods" required style="flex:1;min-width:250px">
-      <button type="submit" class="btn btn-primary">📊 Parse &amp; Import</button>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px">
+    <a class="btn btn-primary" href="/admin/standards" style="padding:16px;text-align:center;font-size:1.05rem;border-radius:16px;box-shadow:0 4px 12px rgba(37,99,235,0.15)">📚 Standards Browser</a>
+    <a class="btn btn-primary" href="/admin/calendar" style="padding:16px;text-align:center;font-size:1.05rem;border-radius:16px;box-shadow:0 4px 12px rgba(37,99,235,0.15)">📅 Compliance Calendar</a>
+    <a class="btn btn-ghost" href="/admin/timeline" style="padding:16px;text-align:center;font-size:1.05rem;border-radius:16px">📋 Timeline List</a>
+  </div>
+
+  <h3 class="section-label" style="font-size:1rem;margin-bottom:12px">Upload Official Journal / Designated Standards</h3>
+  <form method="post" action="/admin/upload-oj" enctype="multipart/form-data" style="margin-bottom:24px;background:var(--grey-bg);padding:20px;border-radius:16px;border:1px solid var(--line)">
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <input type="file" name="file" accept=".xls,.xlsx,.xlsm,.ods" required style="flex:1;min-width:250px;background:#fff;border-radius:10px">
+      <button type="submit" class="btn btn-primary" style="padding:10px 24px;font-size:1rem;border-radius:10px">📊 Parse &amp; Import</button>
     </div>
-    <div style="font-size:.8rem;color:var(--muted);margin-top:6px">
+    <div style="font-size:.85rem;color:var(--muted);margin-top:10px">
       Accepts .xlsx / .xls files from the EU Official Journal (summary list) or GOV.UK designated standards.
       The parser detects columns automatically (Reference, Title, Date of publication, Date of withdrawal, etc.).
     </div>
   </form>
 
-  <div style="background:var(--blue-bg);border:1px solid #bfdbfe;border-radius:8px;padding:12px 14px;margin-bottom:16px">
-    <strong>Where to get the files:</strong>
-    <ul style="margin:6px 0 0;padding-left:18px;font-size:.84rem">
-      <li><strong>EU LVD:</strong> <a href="https://single-market-economy.ec.europa.eu/single-market/goods/european-standards/harmonised-standards/low-voltage-lvd_en" target="_blank">ec.europa.eu → LVD harmonised standards</a> → download the XLS summary list</li>
-      <li><strong>UK designated standards:</strong> <a href="https://www.gov.uk/government/publications/designated-standards" target="_blank">gov.uk → designated standards</a> → download per-regulation Excel files</li>
-      <li><strong>Other directives:</strong> Use the EU harmonised standards index for EMC, RED, RoHS, Machinery, etc.</li>
+  <div style="background:var(--blue-bg);border:1px solid #bfdbfe;border-radius:16px;padding:20px 24px;margin-bottom:32px">
+    <strong style="color:var(--brand-dark);font-size:1.05rem;display:block;margin-bottom:8px">Where to get the files:</strong>
+    <ul style="margin:0;padding-left:20px;font-size:.9rem;color:#1e293b;line-height:1.8">
+      <li><strong>EU LVD:</strong> <a href="https://single-market-economy.ec.europa.eu/single-market/goods/european-standards/harmonised-standards/low-voltage-lvd_en" target="_blank" style="color:var(--brand);font-weight:600">ec.europa.eu → LVD harmonised standards</a> → download the XLS summary list</li>
+      <li><strong>UK designated standards:</strong> <a href="https://www.gov.uk/government/publications/designated-standards" target="_blank" style="color:var(--brand);font-weight:600">gov.uk → designated standards</a> → download per-regulation Excel files</li>
+      <li><strong>Other directives:</strong> Use the EU harmonised standards index for EMC, RED, RoHS, Machinery, CRA, AI Act, etc.</li>
     </ul>
   </div>
 
-  <h3 class="section-label">Standards by source</h3>
-  <table style="width:100%;border-collapse:collapse;font-size:.86rem">
-    <tr style="background:var(--grey-bg)"><th style="padding:6px 12px;text-align:left">Source</th><th style="padding:6px 12px">Total</th><th style="padding:6px 12px">With dates</th></tr>
-    {% for src in source_counts %}
-    <tr style="border-bottom:1px solid var(--line)">
-      <td style="padding:6px 12px">{{ src.source }}</td>
-      <td style="padding:6px 12px;text-align:center">{{ src.count }}</td>
-      <td style="padding:6px 12px;text-align:center">{{ src.with_dates }}</td>
-    </tr>
-    {% endfor %}
-  </table>
+  <h3 class="section-label" style="font-size:1rem;margin-bottom:12px">Standards by source</h3>
+  <div style="overflow-x:auto;border-radius:12px;border:1px solid var(--line);margin-bottom:28px">
+    <table style="width:100%;border-collapse:collapse;font-size:.9rem">
+      <tr style="background:var(--grey-bg);border-bottom:1px solid var(--line)"><th style="padding:12px 16px;text-align:left">Source</th><th style="padding:12px 16px;text-align:center">Total</th><th style="padding:12px 16px;text-align:center">With dates</th></tr>
+      {% for src in source_counts %}
+      <tr style="border-bottom:1px solid var(--line);background:#fff">
+        <td style="padding:12px 16px;font-weight:600">{{ src.source }}</td>
+        <td style="padding:12px 16px;text-align:center">{{ src.count }}</td>
+        <td style="padding:12px 16px;text-align:center">{{ src.with_dates }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
 
   {% if revisions %}
-  <h3 class="section-label">Import history</h3>
-  <table style="width:100%;border-collapse:collapse;font-size:.82rem">
-    <tr style="background:var(--grey-bg)"><th style="padding:5px 10px;text-align:left">File</th><th style="padding:5px 10px">Source</th><th style="padding:5px 10px">Count</th><th style="padding:5px 10px">Date</th></tr>
-    {% for rev in revisions %}
-    <tr style="border-bottom:1px solid var(--line)">
-      <td style="padding:5px 10px">{{ rev.name }}</td>
-      <td style="padding:5px 10px">{{ rev.source }}</td>
-      <td style="padding:5px 10px;text-align:center">{{ rev.count }}</td>
-      <td style="padding:5px 10px">{{ rev.imported_at|fmt }}</td>
-    </tr>
-    {% endfor %}
-  </table>
+  <h3 class="section-label" style="font-size:1rem;margin-bottom:12px">Import history</h3>
+  <div style="overflow-x:auto;border-radius:12px;border:1px solid var(--line);margin-bottom:28px">
+    <table style="width:100%;border-collapse:collapse;font-size:.88rem">
+      <tr style="background:var(--grey-bg);border-bottom:1px solid var(--line)"><th style="padding:10px 14px;text-align:left">File</th><th style="padding:10px 14px">Source</th><th style="padding:10px 14px">Count</th><th style="padding:10px 14px">Date</th></tr>
+      {% for rev in revisions %}
+      <tr style="border-bottom:1px solid var(--line);background:#fff">
+        <td style="padding:10px 14px;font-weight:600">{{ rev.name }}</td>
+        <td style="padding:10px 14px;text-align:center">{{ rev.source }}</td>
+        <td style="padding:10px 14px;text-align:center">{{ rev.count }}</td>
+        <td style="padding:10px 14px;text-align:center">{{ rev.imported_at|fmt }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
   {% endif %}
 
-  <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
-    <a class="btn btn-primary" href="/admin/standards">📚 Standards Browser</a>
-    <a class="btn btn-primary" href="/admin/calendar">📅 Compliance Calendar</a>
-    <a class="btn btn-ghost" href="/admin/timeline">📋 Timeline List</a>
+  <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
     <form method="post" action="/admin/clear-oj" style="display:inline" onsubmit="return confirm('Delete ALL standards imported via OJ upload? This cannot be undone.')">
-      <button class="btn btn-danger btn-sm" type="submit">🗑 Clear OJ imports</button>
+      <button class="btn btn-danger" type="submit" style="padding:10px 20px;border-radius:10px">🗑 Clear OJ imports</button>
     </form>
-    <a class="btn btn-ghost" href="/">Back to Dashboard</a>
+    <a class="btn btn-ghost" href="/" style="padding:10px 20px;border-radius:10px">Back to Dashboard</a>
   </div>
 </div>
 

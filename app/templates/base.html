@@ -10,14 +10,23 @@
 <header class="topbar">
   <div class="wrap">
     <div>
-      <h1>{{ app_name }}</h1>
+      <h1><a href="/" style="color:#fff;text-decoration:none">{{ app_name }}</a></h1>
       <div class="sub">Identify applicable CE/UKCA directives, harmonised standards &amp; tests</div>
     </div>
-    <nav>
+    <nav style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
       <a href="/">Dashboard</a>
       <a href="/projects/new">New assessment</a>
-      <a href="/admin">Admin</a>
-      {% if require_auth %}<span style="opacity:.7">Login (soon)</span>{% endif %}
+      <a href="/admin">Knowledge Base</a>
+      <a href="/pricing">Pricing</a>
+      {% if user %}
+        <div class="user-pill" style="background:rgba(255,255,255,0.15);padding:4px 12px;border-radius:999px;display:flex;align-items:center;gap:8px;font-size:.82rem;margin-left:10px">
+          <span>👤 {{ user.email }}</span>
+          <span class="tag" style="background:{{ 'var(--green)' if user.plan=='paid' else 'var(--muted)' }};color:#fff">{{ user.plan|upper }}</span>
+          <a href="/logout" style="color:#fca5a5;margin-left:4px;font-size:.8rem;text-decoration:none" title="Log out">⏏</a>
+        </div>
+      {% else %}
+        <a href="/login" class="btn btn-primary btn-sm" style="margin-left:10px">Log In</a>
+      {% endif %}
     </nav>
   </div>
 </header>

@@ -53,6 +53,21 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);b
 
 /* ---- Tags / badges ---- */
 .tag{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+button.tag.tag-btn {
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: inherit;
+  transition: all 0.15s ease;
+}
+button.tag.tag-btn:hover {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+}
+button.tag.tag-btn:active {
+  transform: translateY(0);
+}
 .tag-apply{background:var(--green-bg);color:var(--green)}
 .tag-na{background:var(--grey-bg);color:var(--muted)}
 .st-passed{background:var(--green-bg);color:var(--green)}
@@ -67,6 +82,45 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);b
 .testrow{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}
 .testrow .qa-btns{display:flex;gap:4px;flex-shrink:0;margin-top:1px}
 .testrow .qa-form{margin:0;padding:0;line-height:0}
+input[type=checkbox].qa-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  background-color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  margin: 0;
+  vertical-align: middle;
+}
+input[type=checkbox].qa-checkbox:hover:not(:disabled) {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+}
+input[type=checkbox].qa-checkbox:checked {
+  background-color: var(--green);
+  border-color: var(--green);
+}
+input[type=checkbox].qa-checkbox:checked::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  border: solid white;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+  margin-bottom: 2px;
+}
+input[type=checkbox].qa-checkbox:disabled {
+  background-color: var(--grey-bg);
+  border-color: var(--line);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
 .qa-btn{width:30px;height:30px;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer;font-size:.82rem;font-weight:700;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;padding:0;transition:all .12s;line-height:1}
 .qa-btn:hover{border-color:var(--brand);color:var(--brand)}
 .qa-btn.qa-na{width:auto;padding:0 8px;font-size:.66rem}

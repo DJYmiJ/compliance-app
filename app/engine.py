@@ -71,7 +71,7 @@ def _dedup_key(name: str, test_id: str = "") -> str:
     tid = (test_id or "").lower()
     DIRECTIVE_CHECKLIST_PREFIXES = (
         "toys_", "atex_", "ppe_", "eco_", "gpsr_",
-        "bat_", "pk_", "rohs_", "weee_",
+        "bat_", "pk_", "rohs_", "weee_", "cyber_", "ai_",
     )
     if tid and tid.startswith(DIRECTIVE_CHECKLIST_PREFIXES):
         return tid
@@ -300,6 +300,11 @@ def derive(product: ProductInput, schema: dict) -> dict:
         "equipment_class": product.equipment_class,
         "intended_user": product.intended_user,
         "max_internal_frequency_mhz": product.max_internal_frequency_mhz,
+        # new cyber & AI facts
+        "has_digital_elements": product.has_digital_elements or product.has_network_connection or len(techs) > 0,
+        "has_network_connection": product.has_network_connection or len(techs) > 0,
+        "contains_ai_system": product.contains_ai_system,
+        "ai_risk_tier": product.ai_risk_tier,
         # lists
         "wireless_technologies": techs,
         "radio_bands": bands,
@@ -320,6 +325,13 @@ def directive_reason(directive_id: str, ctx: dict, applicable: bool) -> str:
             if ctx.get("dc_voltage") and (ctx.get("dc_voltage") or 0) >= 75:
                 parts.append(f"DC supply {ctx['dc_voltage']} V is inside the 75-1500 V DC range")
             return "LVD applies: " + "; ".join(parts) + "."
+        if ctx.get("product_type") == "toy":
+            return (
+                "LVD does NOT apply: this is a toy product covered by the Toys Safety Directive. "
+                "The Toys Safety Directive takes precedence — electrical safety is assessed under "
+                "EN 71-8 / EN 62115 as part of the Toys assessment, not LVD. Do not list LVD on the "
+                "Declaration of Conformity."
+            )
         if not ctx.get("is_mains_connected"):
             return (
                 "LVD does not apply: the device is not directly mains-connected "
@@ -441,6 +453,24 @@ def directive_reason(directive_id: str, ctx: dict, applicable: bool) -> str:
                     "personal protection against risks. If yes, determine Category (I/II/III) "
                     "and assess against relevant EN standards.")
         return "PPE Regulation does not apply: the product is not personal protective equipment."
+
+    if did == "CYBER":
+        if applicable:
+            return ("Cyber Resilience Act (CRA - Regulation EU 2024/2847) applies: the product contains digital elements "
+                    "(software, network connectivity, or IoT capabilities). Mandatory obligations include secure-by-default configuration, "
+                    "flaw remediation/vulnerability handling for up to 5 years, and providing a Software Bill of Materials (SBOM).")
+        return "Cyber Resilience Act does not apply: the product contains no digital elements or network connectivity."
+
+    if did == "AI_ACT":
+        if applicable:
+            tier = ctx.get("ai_risk_tier", "none")
+            desc = {
+                "prohibited": "PROHIBITED AI system (e.g. manipulative subliminal techniques, social scoring, untargeted facial scraping). Cannot be placed on the EU market.",
+                "high_risk": "HIGH-RISK AI system (Annex III / safety component of regulated product). Mandatory fundamental rights impact assessment, risk management system, high-quality datasets, logging, transparency, human oversight, and robustness verification.",
+                "gpa": "General Purpose AI (GPAI) model / transparency tier. Mandatory technical documentation, copyright policy compliance, and clear labelling of AI-generated content (deepfakes/chatbots)."
+            }.get(tier, "AI system detected. Determine classification tier (Prohibited, High-Risk, or General Purpose AI/Transparency).")
+            return f"AI Act (Regulation EU 2024/1689) applies: {desc}"
+        return "AI Act does not apply: the product does not incorporate an AI system."
 
     if did == "GPSR":
         if applicable:
@@ -575,6 +605,17 @@ def _warnings(ctx: dict, product: ProductInput) -> list[str]:
         w.append(
             "Radio equipment that may exceed the 20 mW low-power threshold requires an RF exposure "
             "assessment (EN 62311 distance-based, or SAR if used < 20 cm from the body)."
+        )
+    if ctx.get("has_digital_elements"):
+        w.append(
+            "⚠ Cyber Resilience Act (CRA): Product contains digital elements. Ensure you compile a Software Bill of Materials (SBOM), "
+            "implement secure-by-default credentials (no universal default passwords), and establish a vulnerability handling policy "
+            "with security update mechanisms for at least 5 years or the expected product lifetime."
+        )
+    if ctx.get("contains_ai_system"):
+        w.append(
+            f"⚠ EU AI Act: AI system active (Tier: {ctx.get('ai_risk_tier', 'general')}). Ensure you satisfy transparency obligations "
+            f"(labelling AI interactions/content), establish human oversight mechanisms, and verify data governance compliance under Regulation EU 2024/1689."
         )
     if ctx["has_radio"] and product.ac_voltage is None and product.dc_voltage is None:
         w.append("Radio detected but no supply voltage entered - voltage-dependent checks may be incomplete.")

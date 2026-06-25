@@ -35,6 +35,10 @@ class ProductInput(BaseModel):
     battery_capacity_kwh: Optional[float] = Field(None, description="Battery capacity in kWh")
     packaging_type: str = Field("", description="primary|secondary|transport")
     packaging_material: str = Field("", description="plastic|cardboard|wood|metal|glass|composite")
+    has_digital_elements: bool = Field(False, description="Product contains digital elements (software, network connectivity, IoT) under CRA")
+    has_network_connection: bool = Field(False, description="Connects directly or indirectly to a network (Internet, local LAN, cloud)")
+    contains_ai_system: bool = Field(False, description="Incorporates an AI model or machine learning component")
+    ai_risk_tier: str = Field("none", description="none|gpa|high_risk|prohibited")
     notes: Optional[str] = None
 
 

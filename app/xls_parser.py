@@ -45,6 +45,22 @@ DIRECTIVE_MAP = {
     "2014/35/EU": "LVD", "2014/30/EU": "EMC", "2014/53/EU": "RED",
     "2011/65/EU": "ROHS", "2006/42/EC": "MACHINERY", "2023/1230": "MACHINERY",
     "2012/19/EU": "WEEE", "2023/988": "GPSR", "2001/95/EC": "GPSR",
+    # ATEX
+    "2014/34/EU": "ATEX", "SI 2016/1107": "ATEX", "S.I. 2016 NO. 1107": "ATEX", "2016/1107": "ATEX",
+    # TOYS
+    "2009/48/EC": "TOYS", "SI 2011/1881": "TOYS", "S.I. 2011 NO. 1881": "TOYS", "2011/1881": "TOYS",
+    # PPE
+    "2016/425": "PPE", "SI 2018/390": "PPE", "S.I. 2018 NO. 390": "PPE", "2018/390": "PPE",
+    # BATTERY
+    "2023/1542": "BATTERY", "SI 2008/2164": "BATTERY", "2008/2164": "BATTERY",
+    # PACKAGING
+    "2025/40": "PACKAGING",
+    # ECODESIGN
+    "2024/1781": "ECODESIGN", "SI 2010/2617": "ECODESIGN", "2010/2617": "ECODESIGN",
+    # CYBER
+    "2024/2847": "CYBER",
+    # AI ACT
+    "2024/1689": "AI_ACT",
     "SI 2016/1101": "LVD", "S.I. 2016 NO. 1101": "LVD",
     "SI 2016/1091": "EMC", "S.I. 2016 NO. 1091": "EMC",
     "SI 2017/1206": "RED", "SI 2012/3032": "ROHS",
@@ -67,6 +83,21 @@ def _map_directive(raw_directive: str) -> str:
     for key, val in DIRECTIVE_MAP.items():
         if key.upper() in s:
             return val
+    if "ATEX" in s or "EXPLOSIV" in s: return "ATEX"
+    if "TOY" in s: return "TOYS"
+    if "PPE" in s or "PROTECTIV" in s: return "PPE"
+    if "BATTER" in s: return "BATTERY"
+    if "PACKAG" in s or "PPWR" in s: return "PACKAGING"
+    if "ECODESIGN" in s or "ESPR" in s: return "ECODESIGN"
+    if "CYBER" in s or "CRA" in s: return "CYBER"
+    if "AI ACT" in s or "ARTIFICIAL INTELLIGENCE" in s: return "AI_ACT"
+    if "LOW VOLTAGE" in s or "LVD" in s: return "LVD"
+    if "EMC" in s or "ELECTROMAGNETIC" in s: return "EMC"
+    if "RADIO" in s or "RED" in s: return "RED"
+    if "ROHS" in s or "HAZARDOUS SUBSTANCES" in s: return "ROHS"
+    if "MACHINER" in s: return "MACHINERY"
+    if "WEEE" in s or "WASTE ELECTRICAL" in s: return "WEEE"
+    if "GPSR" in s or "GENERAL PRODUCT SAFETY" in s: return "GPSR"
     return s
 
 

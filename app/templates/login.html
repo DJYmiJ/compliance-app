@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Log In — {{ app_name }}{% endblock %}
+{% block content %}
+<div style="max-width: 420px; margin: 60px auto 100px;">
+  <div class="card" style="padding: 32px 36px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); border-radius: 18px;">
+    <div style="text-align: center; margin-bottom: 26px;">
+      <h2 style="font-size: 1.6rem; font-weight: 800; margin: 0 0 6px; color: var(--ink);">Welcome Back</h2>
+      <p style="font-size: .9rem; color: var(--muted); margin: 0;">Log in to access your compliance projects</p>
+    </div>
+
+    {% if error %}
+    <div class="warnings" style="background: var(--red-bg); border-color: #fca5a5; color: var(--red); padding: 10px 14px; border-radius: 10px; font-size: .85rem; margin-bottom: 20px;">
+      ⚠ {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="post" action="/login">
+      <label style="margin-top: 0;">Email address</label>
+      <input type="text" name="email" placeholder="name@company.com" required style="margin-bottom: 16px;">
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="••••••••" required style="margin-bottom: 24px;">
+
+      <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 1rem; border-radius: 10px; font-weight: 700;">Log In</button>
+    </form>
+
+    <div style="text-align: center; margin-top: 24px; font-size: .88rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px;">
+      Don't have an account? <a href="/register" style="color: var(--brand); text-decoration: none; font-weight: 600;">Create an account</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

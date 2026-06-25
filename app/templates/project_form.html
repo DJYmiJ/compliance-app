@@ -169,6 +169,32 @@
       </div>
     </div>
 
+    {# ---- Cyber CRA & AI Act ---- #}
+    <label class="section-label" style="margin-top:14px">🔒 Cybersecurity &amp; Artificial Intelligence</label>
+    <div class="formgrid" style="margin-bottom:12px">
+      <div style="background:var(--blue-bg);padding:14px 18px;border-radius:12px;border:1px solid #bfdbfe">
+        <strong style="font-size:.9rem;color:var(--brand-dark);display:block;margin-bottom:6px">Cyber Resilience Act (CRA)</strong>
+        <div class="checks" style="grid-template-columns:1fr">
+          <label><input type="checkbox" name="has_digital_elements" {{ 'checked' if product and product.has_digital_elements }}> Contains digital elements (software/IoT) <span class="help-inline" title="{{ help.has_digital_elements }}">?</span></label>
+          <label><input type="checkbox" name="has_network_connection" {{ 'checked' if product and product.has_network_connection }}> Can connect to a network/internet <span class="help-inline" title="{{ help.has_network_connection }}">?</span></label>
+        </div>
+      </div>
+      <div style="background:var(--amber-bg);padding:14px 18px;border-radius:12px;border:1px solid #fde68a">
+        <strong style="font-size:.9rem;color:var(--amber);display:block;margin-bottom:6px">EU AI Act (Regulation EU 2024/1689)</strong>
+        <div class="checks" style="grid-template-columns:1fr;margin-bottom:10px">
+          <label><input type="checkbox" name="contains_ai_system" id="cb_ai" {{ 'checked' if product and product.contains_ai_system }} onchange="document.getElementById('ai_tier_box').style.display=this.checked?'':'none'"> Incorporates AI system / model <span class="help-inline" title="{{ help.contains_ai_system }}">?</span></label>
+        </div>
+        <div id="ai_tier_box" style="display:{{ '' if product and product.contains_ai_system else 'none' }}">
+          <label style="margin:0 0 4px;font-size:.78rem;color:var(--amber)">AI Risk Classification Tier <span class="help-inline" title="{{ help.ai_risk_tier }}">?</span></label>
+          <select name="ai_risk_tier" style="border-color:#fcd34d;background:#fff">
+            {% for it in schema.ai_risk_tiers %}
+              <option value="{{ it.id }}" {{ 'selected' if product and product.ai_risk_tier==it.id }}>{{ it.label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+    </div>
+
     {# ---- Characteristics ---- #}
     <label class="section-label">🔧 Product characteristics</label>
     <div class="checks">

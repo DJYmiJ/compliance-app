@@ -38,6 +38,11 @@
             "value": false
           },
           {
+            "field": "product_type",
+            "op": "ne",
+            "value": "toy"
+          },
+          {
             "any": [
               {
                 "all": [
@@ -497,6 +502,74 @@
         "route": "Module A (Cat I self-cert); Module B+D/C2 or B+E (Cat II/III) with Notified Body",
         "notified_body": "REQUIRED for Category II and III PPE.",
         "doc": "EU Declaration of Conformity + technical file + type-examination certificate (Cat II/III)"
+      }
+    },
+    {
+      "id": "CYBER",
+      "name": "Cyber Resilience Act (CRA)",
+      "ce": {
+        "ref": "Regulation (EU) 2024/2847 (Cyber Resilience Act)",
+        "title": "Cyber Resilience Act"
+      },
+      "ukca": {
+        "ref": "PSTI Act 2022 (Product Security and Telecommunications Infrastructure)",
+        "title": "UK Product Security (PSTI) Act 2022"
+      },
+      "summary": "Applies to all products with digital elements (hardware and software) connected directly or indirectly to another device or network. Establishes mandatory cybersecurity requirements, vulnerability handling for up to 5 years, secure by default configuration, and Software Bill of Materials (SBOM).",
+      "essential_requirements": [
+        "Annex I Part I: Security requirements (secure by default, no universal default credentials, encryption, data minimization).",
+        "Annex I Part II: Vulnerability handling obligations (regular security patches, flaw remediation, Coordinated Vulnerability Disclosure).",
+        "Software Bill of Materials (SBOM) compiled in machine-readable format.",
+        "Clear instructions for use, security updates duration, and single contact point."
+      ],
+      "applies_when": {
+        "all": [
+          {
+            "field": "has_digital_elements",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "exclusions_note": "Excludes medical devices, aviation, marine equipment, motor vehicles, and national security systems covered by sector-specific EU rules. Open-source software developed outside commercial activity is also excluded.",
+      "conformity": {
+        "route": "Module A (Self-certification) for default/Class I products; Module B+C/D for Class II highly critical products",
+        "notified_body": "Required ONLY for Class II highly critical products (e.g. hardware security modules, smartmeters). Self-certification for most IoT/consumer electronics.",
+        "doc": "EU Declaration of Conformity + technical file (including SBOM and vulnerability policy)"
+      }
+    },
+    {
+      "id": "AI_ACT",
+      "name": "Artificial Intelligence Act (AI Act)",
+      "ce": {
+        "ref": "Regulation (EU) 2024/1689 (AI Act)",
+        "title": "Artificial Intelligence Act"
+      },
+      "ukca": {
+        "ref": "UK AI Regulatory Principles / Guidelines",
+        "title": "UK AI Governance Principles"
+      },
+      "summary": "Applies to products incorporating AI systems or models. Sets a risk-based framework: Prohibited practices (banned), High-Risk AI systems (strict obligations, fundamental rights impact, high-quality data, human oversight), General Purpose AI (GPAI models), and Minimal Risk (transparency obligations for chatbots/deepfakes).",
+      "essential_requirements": [
+        "Prohibited AI practices (Title II): verification that system does not use cognitive manipulation, untargeted scraping, or social scoring.",
+        "High-Risk AI (Title III): risk management system, data quality governance, automated logging, detailed documentation, transparency to deployers, and robustness/cybersecurity.",
+        "Transparency obligations (Art. 50): clear disclosure/labelling when users interact with an AI system or view AI-generated synthetic content (deepfakes/chatbots).",
+        "General Purpose AI (GPAI): model documentation, copyright policy adherence, and systemic risk mitigation."
+      ],
+      "applies_when": {
+        "all": [
+          {
+            "field": "contains_ai_system",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "exclusions_note": "Excludes AI systems developed specifically for military, defence, or national security purposes. Also excludes AI used solely for scientific research and development, or free and open-source models without systemic risk.",
+      "conformity": {
+        "route": "Self-assessment (Module A) for Annex III high-risk AI where harmonised standards are used; otherwise Notified Body conformity assessment",
+        "notified_body": "Required for biometric systems and safety components of certain pre-existing regulated products. Self-assessment allowed if harmonised standards are applied in full.",
+        "doc": "EU Declaration of Conformity + AI technical documentation + registration in EU AI Database (for high-risk)"
       }
     }
   ]

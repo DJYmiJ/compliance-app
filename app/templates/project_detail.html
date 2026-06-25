@@ -15,9 +15,12 @@
       {% if project.status == 'complete' %} · <span class="tag st-passed">Complete</span>{% elif project.status == 'in_testing' %} · <span class="tag st-progress">In testing</span>{% endif %}
     </div>
   </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
     <a class="btn btn-primary btn-sm" href="/projects/{{ project.id }}/doc" target="_blank">📄 DoC</a>
     <a class="btn btn-primary btn-sm" href="/projects/{{ project.id }}/techfile">📁 Tech File</a>
+    <a class="btn btn-primary btn-sm" href="/projects/{{ project.id }}/print-report" target="_blank" style="background:var(--green)">🖨 Print Report</a>
+    <a class="btn btn-ghost btn-sm" href="/projects/{{ project.id }}/export/csv">⬇ CSV</a>
+    <a class="btn btn-ghost btn-sm" href="/projects/{{ project.id }}/export/json">⬇ JSON</a>
     <a class="btn btn-ghost btn-sm" href="/projects/{{ project.id }}/edit">Edit details</a>
     <a class="btn btn-ghost btn-sm" href="/projects/{{ project.id }}/meta">Manufacturer info</a>
     <form method="post" action="/projects/{{ project.id }}/delete" onsubmit="return confirm('Delete this project and all its test data?')">
@@ -118,44 +121,14 @@
         {% if st.scope %}<div class="scope">{{ st.scope }}</div>{% endif %}
         {% if st.note %}<div class="note" style="font-size:.8rem;color:var(--brand);margin-bottom:6px">{{ st.note }}</div>{% endif %}
         {% if st.tests %}
-        <div class="bulk-actions">
-          <span style="font-size:.74rem;color:var(--muted);align-self:center">Quick set all:</span>
-          <form method="post" action="/projects/{{ project.id }}/bulk-status" class="bulk-form">
-            {% for t in st.tests %}<input type="hidden" name="tests" value="{{ t.standard_id }}::{{ t.id }}">{% endfor %}
-            <input type="hidden" name="status" value="passed">
-            <input type="hidden" name="anchor" value="t-{{ st.tests[0].standard_id }}-{{ st.tests[0].id }}">
-            <button type="submit" class="btn btn-ghost btn-xs">✓ Passed</button>
-          </form>
-          <form method="post" action="/projects/{{ project.id }}/bulk-status" class="bulk-form">
-            {% for t in st.tests %}<input type="hidden" name="tests" value="{{ t.standard_id }}::{{ t.id }}">{% endfor %}
-            <input type="hidden" name="status" value="not_applicable">
-            <input type="hidden" name="anchor" value="t-{{ st.tests[0].standard_id }}-{{ st.tests[0].id }}">
-            <button type="submit" class="btn btn-ghost btn-xs">⊘ N/A</button>
-          </form>
-        </div>
           {% for t in st.tests %}
             <div class="testrow" id="t-{{ t.standard_id }}-{{ t.id }}">
               <div class="qa-btns">
-                {# Pass button - DISABLED when N/A so a stray click can't clobber a deliberate N/A. #}
                 <form method="post" action="/projects/{{ project.id }}/tests/{{ t.standard_id }}/{{ t.id }}/status" class="qa-form">
-                  <input type="hidden" name="status" value="passed">
-                  <button type="submit" class="qa-btn qa-pass {{ 'on' if t.status=='passed' }} {{ 'dis' if t.status=='not_applicable' }}"
-                          title="{{ 'Undo N/A (↺) first, then pass' if t.status=='not_applicable' else 'Mark passed' }}"
-                          {{ 'disabled' if t.status=='not_applicable' }}>✓</button>
+                  <input type="checkbox" name="passed" class="qa-checkbox" onchange="this.form.submit()"
+                         {{ 'checked' if t.status=='passed' }} {{ 'disabled' if t.status=='not_applicable' }}
+                         title="{{ 'Disabled while N/A (click N/A badge to undo)' if t.status=='not_applicable' else ('Uncheck to reset' if t.status=='passed' else 'Check to mark passed') }}">
                 </form>
-                {# N/A button - one click, no need to open the test detail. #}
-                <form method="post" action="/projects/{{ project.id }}/tests/{{ t.standard_id }}/{{ t.id }}/status" class="qa-form">
-                  <input type="hidden" name="status" value="not_applicable">
-                  <button type="submit" class="qa-btn qa-na {{ 'on' if t.status=='not_applicable' }}"
-                          title="Mark not applicable">N/A</button>
-                </form>
-                {# Reset to pending - the escape hatch out of N/A / passed. #}
-                {% if t.status != 'pending' %}
-                <form method="post" action="/projects/{{ project.id }}/tests/{{ t.standard_id }}/{{ t.id }}/status" class="qa-form">
-                  <input type="hidden" name="status" value="pending">
-                  <button type="submit" class="qa-btn qa-reset" title="Reset to pending">↺</button>
-                </form>
-                {% endif %}
               </div>
               <div style="flex:1">
                 <div class="tn">
@@ -167,7 +140,19 @@
                 {% endif %}
               </div>
               <div class="right">
+                {% if t.status == 'pending' %}
+                <form method="post" action="/projects/{{ project.id }}/tests/{{ t.standard_id }}/{{ t.id }}/status" style="display:inline;margin:0;padding:0">
+                  <input type="hidden" name="status" value="not_applicable">
+                  <button type="submit" class="tag st-pending tag-btn" title="Click to toggle to N/A">{{ t.status_label }}</button>
+                </form>
+                {% elif t.status == 'not_applicable' %}
+                <form method="post" action="/projects/{{ project.id }}/tests/{{ t.standard_id }}/{{ t.id }}/status" style="display:inline;margin:0;padding:0">
+                  <input type="hidden" name="status" value="pending">
+                  <button type="submit" class="tag st-not_applicable tag-btn" title="Click to toggle to Pending">{{ t.status_label }}</button>
+                </form>
+                {% else %}
                 <span class="tag st-{{ t.status }}">{{ t.status_label }}</span>
+                {% endif %}
                 {% if t.attachment_count %}<div style="font-size:.76rem;color:var(--muted);margin-top:3px">📎 {{ t.attachment_count }}</div>{% endif %}
               </div>
             </div>

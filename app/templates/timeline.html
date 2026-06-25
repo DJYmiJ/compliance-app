@@ -2,91 +2,97 @@
 {% block title %}Compliance Timeline{% endblock %}
 {% block content %}
 
-<div class="breadcrumb"><a href="/">Dashboard</a> / <a href="/admin">Admin</a> / Compliance Timeline</div>
+<div class="breadcrumb"><a href="/">Dashboard</a> / <a href="/admin">Knowledge Base</a> / Compliance Timeline</div>
 
-<div class="card">
-  <h2>📅 Compliance Timeline</h2>
-  <div style="color:var(--muted);font-size:.85rem;margin:-8px 0 16px">
+<div class="card" style="padding: 28px 32px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); border-radius: 18px;">
+  <h2 style="margin: 0 0 6px; font-size: 1.6rem; font-weight: 800;">📅 Compliance Timeline</h2>
+  <div style="color:var(--muted);font-size:.9rem;margin:0 0 24px">
     Standards imported from Official Journal / designated standards lists.
-    Standards with no withdrawal date are current. Upload updated lists via the Admin page.
+    Standards with no withdrawal date are current. Upload updated lists via the Knowledge Base page.
   </div>
 
-  <div class="summary">
-    <div class="stat"><div class="n" style="color:var(--green)">{{ current|length }}</div><div class="l">Current</div></div>
-    <div class="stat"><div class="n" style="color:var(--amber)">{{ expiring|length }}</div><div class="l">Expiring (&lt;1yr)</div></div>
-    <div class="stat"><div class="n" style="color:var(--red)">{{ withdrawn|length }}</div><div class="l">Withdrawn</div></div>
+  <div class="summary" style="margin-bottom: 28px;">
+    <div class="stat" style="box-shadow: 0 2px 8px rgba(0,0,0,0.03); border-radius: 16px;"><div class="n" style="color:var(--green)">{{ current|length }}</div><div class="l">Current</div></div>
+    <div class="stat" style="box-shadow: 0 2px 8px rgba(0,0,0,0.03); border-radius: 16px;"><div class="n" style="color:var(--amber)">{{ expiring|length }}</div><div class="l">Expiring (&lt;1yr)</div></div>
+    <div class="stat" style="box-shadow: 0 2px 8px rgba(0,0,0,0.03); border-radius: 16px;"><div class="n" style="color:var(--red)">{{ withdrawn|length }}</div><div class="l">Withdrawn</div></div>
   </div>
 
   {% if expiring %}
-  <h3 class="section-label" style="color:var(--amber)">⚠ Expiring soon (within 12 months)</h3>
-  <table style="width:100%;border-collapse:collapse;font-size:.86rem;margin-bottom:16px">
-    <tr style="background:var(--amber-bg)">
-      <th style="padding:6px 12px;text-align:left">Standard</th>
-      <th style="padding:6px 12px;text-align:left">Title</th>
-      <th style="padding:6px 12px">Effective</th>
-      <th style="padding:6px 12px">Withdraws</th>
-      <th style="padding:6px 12px">Replaced by</th>
-    </tr>
-    {% for item in expiring %}
-    <tr style="border-bottom:1px solid var(--line)">
-      <td style="padding:6px 12px"><strong>{{ item.display_name }}</strong></td>
-      <td style="padding:6px 12px;color:var(--muted);max-width:300px">{{ item.title[:60] }}{% if item.title|length > 60 %}…{% endif %}</td>
-      <td style="padding:6px 12px">{{ item.date_of_effect }}</td>
-      <td style="padding:6px 12px;color:var(--amber);font-weight:600">{{ item.date_of_withdrawal }}</td>
-      <td style="padding:6px 12px;color:var(--brand)">{{ item.replaced_by or '—' }}</td>
-    </tr>
-    {% endfor %}
-  </table>
-  {% endif %}
-
-  {% if withdrawn %}
-  <h3 class="section-label" style="color:var(--red)">✗ Withdrawn (no longer gives presumption of conformity)</h3>
-  <table style="width:100%;border-collapse:collapse;font-size:.86rem;margin-bottom:16px">
-    <tr style="background:var(--red-bg)">
-      <th style="padding:6px 12px;text-align:left">Standard</th>
-      <th style="padding:6px 12px;text-align:left">Title</th>
-      <th style="padding:6px 12px">Withdrawn</th>
-      <th style="padding:6px 12px">Replaced by</th>
-    </tr>
-    {% for item in withdrawn %}
-    <tr style="border-bottom:1px solid var(--line)">
-      <td style="padding:6px 12px;text-decoration:line-through;color:var(--muted)"><strong>{{ item.display_name }}</strong></td>
-      <td style="padding:6px 12px;color:var(--muted);max-width:300px">{{ item.title[:60] }}{% if item.title|length > 60 %}…{% endif %}</td>
-      <td style="padding:6px 12px;color:var(--red)">{{ item.date_of_withdrawal }}</td>
-      <td style="padding:6px 12px;color:var(--brand)">{{ item.replaced_by or '—' }}</td>
-    </tr>
-    {% endfor %}
-  </table>
-  {% endif %}
-
-  {% if current %}
-  <details>
-    <summary style="cursor:pointer;font-weight:600;padding:10px 0">✓ Current standards ({{ current|length }})</summary>
-    <table style="width:100%;border-collapse:collapse;font-size:.84rem">
-      <tr style="background:var(--green-bg)">
-        <th style="padding:5px 10px;text-align:left">Standard</th>
-        <th style="padding:5px 10px;text-align:left">Title</th>
-        <th style="padding:5px 10px">Effective</th>
-        <th style="padding:5px 10px">Withdraws</th>
+  <h3 class="section-label" style="color:var(--amber); font-size: 1rem; margin-bottom: 12px;">⚠ Expiring soon (within 12 months)</h3>
+  <div style="overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 28px;">
+    <table style="width:100%;border-collapse:collapse;font-size:.9rem">
+      <tr style="background:var(--amber-bg); border-bottom: 1px solid var(--line);">
+        <th style="padding:12px 16px;text-align:left;color:var(--amber)">Standard</th>
+        <th style="padding:12px 16px;text-align:left;color:var(--amber)">Title</th>
+        <th style="padding:12px 16px;color:var(--amber)">Effective</th>
+        <th style="padding:12px 16px;color:var(--amber)">Withdraws</th>
+        <th style="padding:12px 16px;color:var(--amber)">Replaced by</th>
       </tr>
-      {% for item in current %}
-      <tr style="border-bottom:1px solid var(--line)">
-        <td style="padding:5px 10px"><strong>{{ item.display_name }}</strong></td>
-        <td style="padding:5px 10px;color:var(--muted);max-width:300px">{{ item.title[:60] }}{% if item.title|length > 60 %}…{% endif %}</td>
-        <td style="padding:5px 10px">{{ item.date_of_effect }}</td>
-        <td style="padding:5px 10px">{{ item.date_of_withdrawal or '—' }}</td>
+      {% for item in expiring %}
+      <tr style="border-bottom:1px solid var(--line); background: #fff;">
+        <td style="padding:12px 16px"><strong>{{ item.display_name }}</strong></td>
+        <td style="padding:12px 16px;color:var(--muted);max-width:300px">{{ item.title[:60] }}{% if item.title|length > 60 %}…{% endif %}</td>
+        <td style="padding:12px 16px;text-align:center">{{ item.date_of_effect }}</td>
+        <td style="padding:12px 16px;text-align:center;color:var(--amber);font-weight:700">{{ item.date_of_withdrawal }}</td>
+        <td style="padding:12px 16px;text-align:center;color:var(--brand);font-weight:600">{{ item.replaced_by or '—' }}</td>
       </tr>
       {% endfor %}
     </table>
+  </div>
+  {% endif %}
+
+  {% if withdrawn %}
+  <h3 class="section-label" style="color:var(--red); font-size: 1rem; margin-bottom: 12px;">✗ Withdrawn (no longer gives presumption of conformity)</h3>
+  <div style="overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 28px;">
+    <table style="width:100%;border-collapse:collapse;font-size:.9rem">
+      <tr style="background:var(--red-bg); border-bottom: 1px solid var(--line);">
+        <th style="padding:12px 16px;text-align:left;color:var(--red)">Standard</th>
+        <th style="padding:12px 16px;text-align:left;color:var(--red)">Title</th>
+        <th style="padding:12px 16px;color:var(--red)">Withdrawn</th>
+        <th style="padding:12px 16px;color:var(--red)">Replaced by</th>
+      </tr>
+      {% for item in withdrawn %}
+      <tr style="border-bottom:1px solid var(--line); background: #fff;">
+        <td style="padding:12px 16px;text-decoration:line-through;color:var(--muted)"><strong>{{ item.display_name }}</strong></td>
+        <td style="padding:12px 16px;color:var(--muted);max-width:300px">{{ item.title[:60] }}{% if item.title|length > 60 %}…{% endif %}</td>
+        <td style="padding:12px 16px;text-align:center;color:var(--red);font-weight:700">{{ item.date_of_withdrawal }}</td>
+        <td style="padding:12px 16px;text-align:center;color:var(--brand);font-weight:600">{{ item.replaced_by or '—' }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% endif %}
+
+  {% if current %}
+  <details class="card" style="margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.02);">
+    <summary style="cursor:pointer;font-weight:700;font-size:1.05rem;padding:6px 0;display:flex;align-items:center;gap:8px">✓ Current standards ({{ current|length }})</summary>
+    <div style="overflow-x: auto; border-radius: 12px; border: 1px solid var(--line); margin-top: 12px;">
+      <table style="width:100%;border-collapse:collapse;font-size:.88rem">
+        <tr style="background:var(--green-bg); border-bottom: 1px solid var(--line);">
+          <th style="padding:10px 14px;text-align:left;color:var(--green)">Standard</th>
+          <th style="padding:10px 14px;text-align:left;color:var(--green)">Title</th>
+          <th style="padding:10px 14px;color:var(--green)">Effective</th>
+          <th style="padding:10px 14px;color:var(--green)">Withdraws</th>
+        </tr>
+        {% for item in current %}
+        <tr style="border-bottom:1px solid var(--line); background: #fff;">
+          <td style="padding:10px 14px"><strong>{{ item.display_name }}</strong></td>
+          <td style="padding:10px 14px;color:var(--muted);max-width:300px">{{ item.title[:60] }}{% if item.title|length > 60 %}…{% endif %}</td>
+          <td style="padding:10px 14px;text-align:center">{{ item.date_of_effect }}</td>
+          <td style="padding:10px 14px;text-align:center">{{ item.date_of_withdrawal or '—' }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
   </details>
   {% endif %}
 
   {% if not items %}
-  <div class="empty">No standards imported yet. Upload an Official Journal XLS file from the <a href="/admin">Admin page</a> to populate this timeline.</div>
+  <div class="empty" style="padding: 40px; text-align: center; background: var(--grey-bg); border-radius: 12px;">No standards imported yet. Upload an Official Journal XLS file from the <a href="/admin">Knowledge Base page</a> to populate this timeline.</div>
   {% endif %}
 
-  <div style="margin-top:20px">
-    <a class="btn btn-ghost" href="/admin">← Back to Admin</a>
+  <div style="margin-top:28px">
+    <a class="btn btn-ghost" href="/admin" style="padding: 12px 24px; font-size: 1rem; border-radius: 12px;">← Back to Knowledge Base</a>
   </div>
 </div>
 

@@ -24,7 +24,11 @@
     "battery_type": "Battery classification under the EU Batteries Regulation. Determines which requirements apply (carbon footprint, passport, removability, etc.).",
     "battery_capacity_kwh": "Battery capacity in kWh. Important: batteries >2 kWh (EV, LMT, industrial) have additional requirements (battery passport, carbon footprint).",
     "packaging_type": "Type of packaging used for the product. Determines which PPWR requirements apply.",
-    "packaging_material": "Primary material of the packaging. Affects recyclability grade and recycled content requirements."
+    "packaging_material": "Primary material of the packaging. Affects recyclability grade and recycled content requirements.",
+    "has_digital_elements": "Does the product contain digital elements (software, microcontrollers, firmware, network connectivity)? This triggers the Cyber Resilience Act (CRA) requirements.",
+    "has_network_connection": "Can the product connect directly or indirectly to a network (Internet, local LAN, cloud, Bluetooth app)? Triggers CRA network security obligations.",
+    "contains_ai_system": "Does the product incorporate an AI model, machine learning system, or generative AI component? Triggers the EU AI Act.",
+    "ai_risk_tier": "Select the classification under the EU AI Act: Prohibited (banned), High-Risk (safety components, biometrics), General Purpose AI (foundation models), or Minimal/Transparency (chatbots, AI image generators)."
   },
   "product_types": [
     {
@@ -522,6 +526,24 @@
     {
       "id": "composite",
       "label": "Composite / multi-material"
+    }
+  ],
+  "ai_risk_tiers": [
+    {
+      "id": "none",
+      "label": "Minimal / Transparency tier (e.g. chatbot, AI image generator, general ML)"
+    },
+    {
+      "id": "gpa",
+      "label": "General Purpose AI (GPAI) / Foundation Model"
+    },
+    {
+      "id": "high_risk",
+      "label": "High-Risk AI system (Annex III / safety component of regulated product)"
+    },
+    {
+      "id": "prohibited",
+      "label": "Prohibited AI practice (manipulative, untargeted facial scraping, social scoring)"
     }
   ]
 }

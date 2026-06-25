@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Compliance Report — {{ project.name }}</title>
+  <style>
+    @page { size: A4; margin: 20mm 15mm; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #0f172a; line-height: 1.5; margin: 0; padding: 0; font-size: 10pt; }
+    .print-container { max-width: 800px; margin: 0 auto; padding: 20px; }
+    .header { border-bottom: 2px solid #2563eb; padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .header h1 { margin: 0 0 4px; font-size: 24pt; font-weight: 800; color: #1e293b; }
+    .header .subtitle { font-size: 11pt; color: #64748b; margin: 0; }
+    .meta-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px; margin-bottom: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+    .meta-item { font-size: 10pt; }
+    .meta-label { font-weight: 700; color: #64748b; text-transform: uppercase; font-size: 8pt; letter-spacing: 0.05em; margin-bottom: 2px; }
+    .meta-val { font-weight: 600; color: #0f172a; }
+    h2 { font-size: 14pt; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; margin: 28px 0 14px; color: #1e293b; }
+    .directive-card { border: 1px solid #e2e8f0; border-left: 4px solid #16a34a; border-radius: 8px; padding: 16px; margin-bottom: 18px; background: #fff; }
+    .directive-card.na { border-left-color: #cbd5e1; }
+    .directive-title { font-size: 12pt; font-weight: 700; color: #0f172a; display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .directive-ref { font-size: 9pt; color: #64748b; margin-bottom: 10px; }
+    .directive-reason { font-size: 9.5pt; color: #334155; background: #f1f5f9; padding: 10px 12px; border-radius: 6px; margin-bottom: 14px; }
+    .std-group { margin-top: 14px; border-top: 1px solid #e2e8f0; padding-top: 12px; }
+    .std-title { font-weight: 700; font-size: 10.5pt; color: #1e293b; margin-bottom: 4px; }
+    .std-scope { font-size: 8.5pt; color: #64748b; margin-bottom: 10px; }
+    .test-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 9pt; }
+    .test-table th { text-align: left; padding: 6px 10px; background: #f1f5f9; color: #64748b; font-weight: 700; font-size: 8pt; text-transform: uppercase; border-bottom: 1px solid #e2e8f0; }
+    .test-table td { padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
+    .tag { display: inline-block; font-size: 8pt; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; }
+    .tag-passed { background: #dcfce7; color: #16a34a; }
+    .tag-pending { background: #e2e8f0; color: #475569; }
+    .tag-na { background: #f1f5f9; color: #64748b; }
+    .warnings-box { background: #fef3c7; border: 1px solid #fcd34d; padding: 16px 20px; border-radius: 8px; margin-bottom: 24px; }
+    .warnings-box h3 { margin: 0 0 8px; color: #d97706; font-size: 11pt; text-transform: uppercase; letter-spacing: 0.04em; }
+    .warnings-box ul { margin: 0; padding-left: 20px; font-size: 9.5pt; color: #92400e; }
+    .print-btn-wrapper { text-align: right; margin-bottom: 20px; }
+    .btn-print { background: #2563eb; color: #fff; border: none; padding: 10px 20px; font-size: 10pt; font-weight: 700; border-radius: 8px; cursor: pointer; }
+    @media print { .print-btn-wrapper { display: none; } .print-container { padding: 0; max-width: 100%; } .directive-card { page-break-inside: avoid; } .std-group { page-break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <div class="print-container">
+    <div class="print-btn-wrapper">
+      <button class="btn-print" onclick="window.print()">🖨 Print / Save PDF</button>
+    </div>
+
+    <div class="header">
+      <div>
+        <h1>{{ project.name }}</h1>
+        <div class="subtitle">Full CE/UKCA Conformity Assessment Report</div>
+      </div>
+      <div style="text-align: right; font-size: 9pt; color: #64748b;">
+        Generated: {{ project.updated_at|fmt }}<br>
+        Status: <strong>{{ project.status|upper }}</strong>
+      </div>
+    </div>
+
+    <div class="meta-box">
+      <div class="meta-item"><div class="meta-label">Product Type</div><div class="meta-val">{{ view.product.product_type }}</div></div>
+      <div class="meta-item"><div class="meta-label">Power Source</div><div class="meta-val">{{ view.product.power_source }} {% if view.product.ac_voltage %}({{ view.product.ac_voltage }} V AC){% elif view.product.dc_voltage %}({{ view.product.dc_voltage }} V DC){% endif %}</div></div>
+      <div class="meta-item"><div class="meta-label">Intended User / Environment</div><div class="meta-val">{{ view.product.intended_user|capitalize }} · {{ view.product.environment|capitalize }}</div></div>
+      <div class="meta-item"><div class="meta-label">Wireless Technologies</div><div class="meta-val">{{ view.product.wireless_technologies|join(", ") or "None" }}</div></div>
+      <div class="meta-item"><div class="meta-label">Digital Elements / CRA</div><div class="meta-val">{{ "Yes (CRA Scope)" if view.product.has_digital_elements else "No" }}</div></div>
+      <div class="meta-item"><div class="meta-label">AI System / AI Act</div><div class="meta-val">{{ "Yes (" ~ view.product.ai_risk_tier ~ ")" if view.product.contains_ai_system else "No" }}</div></div>
+    </div>
+
+    {% if view.warnings %}
+    <div class="warnings-box">
+      <h3>⚠ Assessment Notes &amp; Exemption Conditions</h3>
+      <ul>{% for w in view.warnings %}<li>{{ w }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+
+    <h2>Applicable Directives &amp; Harmonised Standards ({{ view.summary.directives_applicable }})</h2>
+    {% for d in view.directives %}
+      <div class="directive-card">
+        <div class="directive-title">
+          <span>{{ d.name }}</span>
+          <span class="tag tag-passed">Applies</span>
+        </div>
+        <div class="directive-ref">CE: {{ d.ce_ref }} | UKCA: {{ d.ukca_ref }}</div>
+        <div class="directive-reason"><strong>Reason for application:</strong> {{ d.reason }}</div>
+
+        {% for st in d.standards %}
+          <div class="std-group">
+            <div class="std-title">{{ st.title }}</div>
+            {% if st.scope %}<div class="std-scope">{{ st.scope }}</div>{% endif %}
+
+            {% if st.tests %}
+              <table class="test-table">
+                <thead>
+                  <tr>
+                    <th style="width: 45%;">Test Name</th>
+                    <th style="width: 20%;">Status</th>
+                    <th style="width: 35%;">Results &amp; Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for t in st.tests %}
+                    <tr>
+                      <td><strong>{{ t.name }}</strong></td>
+                      <td>
+                        <span class="tag tag-{{ 'passed' if t.status=='passed' else ('na' if t.status=='not_applicable' else 'pending') }}">
+                          {{ t.status_label }}
+                        </span>
+                      </td>
+                      <td style="font-size: 8.5pt; color: #475569;">
+                        {% if t.record_id %}
+                          [Recorded] {{ t.notes or '' }}
+                        {% else %}
+                          <em>Pending lab verification</em>
+                        {% endif %}
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            {% else %}
+              <div style="font-size: 8.5pt; color: #64748b; font-style: italic;">All tests covered under base standards above.</div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+
+    {% if view.not_applicable %}
+    <h2>Not Applicable Directives ({{ view.not_applicable|length }})</h2>
+    {% for d in view.not_applicable %}
+      <div class="directive-card na">
+        <div class="directive-title"><span>{{ d.name }}</span><span class="tag tag-na">N/A</span></div>
+        <div class="directive-ref">CE: {{ d.ce_ref }} | UKCA: {{ d.ukca_ref }}</div>
+        <div style="font-size: 9pt; color: #64748b;">{{ d.reason }}</div>
+      </div>
+    {% endfor %}
+    {% endif %}
+
+    <div style="margin-top: 40px; border-top: 1px solid #e2e8f0; padding-top: 20px; font-size: 8.5pt; color: #64748b; text-align: center;">
+      CE / UKCA Compliance Assessor · Indicative tool only — verify standard editions against the Official Journal.
+    </div>
+  </div>
+</body>
+</html>

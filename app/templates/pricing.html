@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Pricing Plans — {{ app_name }}{% endblock %}
+{% block content %}
+<div style="max-width: 900px; margin: 40px auto 100px; text-align: center;">
+  <h2 style="font-size: 2.2rem; font-weight: 800; color: var(--ink); margin: 0 0 10px;">Simple, Transparent Pricing</h2>
+  <p style="font-size: 1.1rem; color: var(--muted); margin: 0 0 44px; max-width: 600px; margin-left: auto; margin-right: auto;">
+    Accelerate your CE &amp; UKCA certification process with powerful data-driven compliance tools.
+  </p>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; text-align: left;">
+    {# Free Plan #}
+    <div class="card" style="padding: 36px; border-radius: 22px; display: flex; flex-direction: column; justify-content: space-between; position: relative;">
+      <div>
+        <div style="font-size: 1.25rem; font-weight: 700; color: var(--ink); margin-bottom: 8px;">Starter / Free</div>
+        <div style="font-size: 2.5rem; font-weight: 800; color: var(--brand); margin-bottom: 16px;">€0 <span style="font-size: 1rem; color: var(--muted); font-weight: 500;">/ forever</span></div>
+        <p style="font-size: .95rem; color: var(--muted); margin: 0 0 26px; line-height: 1.5;">
+          Perfect for exploring initial requirements and seeing which directives apply to your product.
+        </p>
+        <ul style="margin: 0 0 32px; padding-left: 20px; color: #334155; font-size: .95rem; line-height: 2;">
+          <li>Create compliance projects</li>
+          <li>Initial directive applicability screening</li>
+          <li>Product specifications snapshot</li>
+          <li><span style="color: var(--muted); text-decoration: line-through;">Detailed standard testing lists</span></li>
+          <li><span style="color: var(--muted); text-decoration: line-through;">Lab test report file uploads</span></li>
+          <li><span style="color: var(--muted); text-decoration: line-through;">Export Declaration of Conformity</span></li>
+        </ul>
+      </div>
+      <div>
+        {% if user.plan == 'free' %}
+        <button class="btn btn-ghost" disabled style="width: 100%; padding: 14px; font-size: 1rem; border-radius: 12px; cursor: default;">Your Current Plan</button>
+        {% else %}
+        <button class="btn btn-ghost" disabled style="width: 100%; padding: 14px; font-size: 1rem; border-radius: 12px; cursor: default;">Free Tier</button>
+        {% endif %}
+      </div>
+    </div>
+
+    {# Paid Plan #}
+    <div class="card" style="padding: 36px; border-radius: 22px; border: 2px solid var(--brand); display: flex; flex-direction: column; justify-content: space-between; position: relative; box-shadow: 0 12px 32px rgba(37,99,235,0.1);">
+      <div style="position: absolute; top: -14px; right: 32px; background: var(--brand); color: #fff; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 4px 14px; border-radius: 999px;">
+        Recommended
+      </div>
+      <div>
+        <div style="font-size: 1.25rem; font-weight: 700; color: var(--ink); margin-bottom: 8px;">Premium Assessor</div>
+        <div style="font-size: 2.5rem; font-weight: 800; color: var(--brand); margin-bottom: 16px;">€49 <span style="font-size: 1rem; color: var(--muted); font-weight: 500;">/ month</span></div>
+        <p style="font-size: .95rem; color: var(--muted); margin: 0 0 26px; line-height: 1.5;">
+          Everything you need to manage real hardware assessments, build technical files, and generate DoCs.
+        </p>
+        <ul style="margin: 0 0 32px; padding-left: 20px; color: #1e293b; font-size: .95rem; line-height: 2;">
+          <li><strong>Unlimited</strong> projects &amp; assessments</li>
+          <li><strong>Full testing breakdown</strong> per standard</li>
+          <li><strong>Track pass/fail/NA status</strong> per test</li>
+          <li><strong>Attach lab test reports</strong> &amp; evidence</li>
+          <li><strong>Technical Construction File</strong> builder</li>
+          <li><strong>Print-ready DoC</strong> &amp; PDF reports</li>
+          <li><strong>Cyber CRA &amp; AI Act</strong> modules</li>
+        </ul>
+      </div>
+      <div>
+        {% if user.plan == 'paid' %}
+        <button class="btn btn-primary" disabled style="width: 100%; padding: 14px; font-size: 1rem; border-radius: 12px; background: var(--green); cursor: default;">✓ Active Premium Plan</button>
+        {% else %}
+        <a href="/mock-checkout" class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1rem; border-radius: 12px; text-align: center; font-weight: 700; box-shadow: 0 4px 12px rgba(37,99,235,0.2);">
+          ⚡ Upgrade Now (Mock Checkout)
+        </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

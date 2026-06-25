@@ -29,9 +29,10 @@ from fastapi import (
     Request,
     UploadFile,
 )
-from fastapi.responses import HTMLResponse, RedirectResponse, FileResponse
+from fastapi.responses import HTMLResponse, RedirectResponse, FileResponse, JSONResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from starlette.middleware.sessions import SessionMiddleware
 from sqlalchemy.orm import Session
 
 from . import dbmodels
@@ -45,19 +46,48 @@ BASE_DIR = Path(__file__).resolve().parent
 TEMPLATES = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
 app = FastAPI(title=APP_NAME, version="0.2.0")
+app.add_middleware(SessionMiddleware, secret_key="supersecretcompliancekey12345")
 app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
 
 
 # --------------------------------------------------------------------------- #
-# Auth / entitlement architecture (off by default, ready to enable)
+# Auth / entitlement architecture
 # --------------------------------------------------------------------------- #
-def get_current_user(db: Session = Depends(get_db)) -> dbmodels.User:
-    """Return the acting user.
+class RequiresLoginException(Exception):
+    pass
 
-    Open mode: the single sentinel user owns everything.
-    Auth mode (REQUIRE_AUTH=1): a real session check would go here; until the
-    login UI exists we fall back to the sentinel so the app keeps working.
+
+class RequiresPaidException(Exception):
+    pass
+
+
+@app.exception_handler(RequiresLoginException)
+async def requires_login_handler(request: Request, exc: RequiresLoginException):
+    return RedirectResponse(url="/login", status_code=303)
+
+
+@app.exception_handler(RequiresPaidException)
+async def requires_paid_handler(request: Request, exc: RequiresPaidException):
+    return TEMPLATES.TemplateResponse(request, "paywall.html", {
+        "request": request, "app_name": APP_NAME,
+    }, status_code=402)
+
+
+def get_current_user(request: Request, db: Session = Depends(get_db)) -> dbmodels.User:
+    """Return the acting user with real session checking.
+
+    Open mode (REQUIRE_AUTH=0): falls back to the sentinel guest user so e2e tests pass perfectly.
+    Auth mode (REQUIRE_AUTH=1): checks request.session['user_id'].
     """
+    user_id = request.session.get("user_id")
+    if user_id:
+        user = db.get(dbmodels.User, user_id)
+        if user:
+            return user
+
+    if REQUIRE_AUTH:
+        raise RequiresLoginException()
+
     user = db.query(dbmodels.User).filter_by(email=DEFAULT_USER_EMAIL).first()
     if user is None:  # DB not seeded yet
         user = dbmodels.User(email=DEFAULT_USER_EMAIL, plan="paid", is_admin=True)
@@ -70,7 +100,7 @@ def get_current_user(db: Session = Depends(get_db)) -> dbmodels.User:
 def require_paid(user: dbmodels.User = Depends(get_current_user)):
     """Gate for the requirements (results) page. Off unless REQUIRE_PAYMENT=1."""
     if REQUIRE_PAYMENT and user.plan != "paid":
-        raise HTTPException(status_code=402, detail="A paid plan is required to view requirements.")
+        raise RequiresPaidException()
     return user
 
 
@@ -114,6 +144,10 @@ def _product_from_form(form: dict) -> ProductInput:
         battery_capacity_kwh=_fnum(form.get("battery_capacity_kwh")),
         packaging_type=form.get("packaging_type", ""),
         packaging_material=form.get("packaging_material", ""),
+        has_digital_elements=form.get("has_digital_elements") == "on",
+        has_network_connection=form.get("has_network_connection") == "on",
+        contains_ai_system=form.get("contains_ai_system") == "on",
+        ai_risk_tier=form.get("ai_risk_tier", "none"),
     )
 
 
@@ -372,6 +406,80 @@ def _startup():
     init_db()
 
 
+# --------------------------------------------------------------------------- #
+# Auth, Registration & Pricing Routes
+# --------------------------------------------------------------------------- #
+@app.get("/login", response_class=HTMLResponse)
+def login_page(request: Request):
+    return TEMPLATES.TemplateResponse(request, "login.html", {
+        "request": request, "app_name": APP_NAME, "error": None,
+    })
+
+
+@app.post("/login")
+async def login_post(request: Request, db: Session = Depends(get_db)):
+    form = await request.form()
+    email = form.get("email", "").strip()
+    password = form.get("password", "").strip()
+    user = db.query(dbmodels.User).filter_by(email=email).first()
+    # Simple verification for demo/SaaS architecture
+    if not user or user.password_hash != password:
+        return TEMPLATES.TemplateResponse(request, "login.html", {
+            "request": request, "app_name": APP_NAME, "error": "Invalid email or password.",
+        }, status_code=400)
+    request.session["user_id"] = user.id
+    return RedirectResponse(url="/", status_code=303)
+
+
+@app.get("/register", response_class=HTMLResponse)
+def register_page(request: Request):
+    return TEMPLATES.TemplateResponse(request, "register.html", {
+        "request": request, "app_name": APP_NAME, "error": None,
+    })
+
+
+@app.post("/register")
+async def register_post(request: Request, db: Session = Depends(get_db)):
+    form = await request.form()
+    email = form.get("email", "").strip()
+    password = form.get("password", "").strip()
+    if not email or not password:
+        return TEMPLATES.TemplateResponse(request, "register.html", {
+            "request": request, "app_name": APP_NAME, "error": "Email and password are required.",
+        }, status_code=400)
+    if db.query(dbmodels.User).filter_by(email=email).first():
+        return TEMPLATES.TemplateResponse(request, "register.html", {
+            "request": request, "app_name": APP_NAME, "error": "Email is already registered.",
+        }, status_code=400)
+    user = dbmodels.User(email=email, password_hash=password, plan="free", is_admin=False)
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+    request.session["user_id"] = user.id
+    return RedirectResponse(url="/", status_code=303)
+
+
+@app.get("/logout")
+def logout(request: Request):
+    request.session.clear()
+    return RedirectResponse(url="/", status_code=303)
+
+
+@app.get("/pricing", response_class=HTMLResponse)
+def pricing_page(request: Request, user=Depends(get_current_user)):
+    return TEMPLATES.TemplateResponse(request, "pricing.html", {
+        "request": request, "app_name": APP_NAME, "user": user,
+    })
+
+
+@app.get("/mock-checkout")
+def mock_checkout(request: Request, db: Session = Depends(get_db), user=Depends(get_current_user)):
+    """Simulate successful payment checkout."""
+    user.plan = "paid"
+    db.commit()
+    return RedirectResponse(url="/?upgraded=1", status_code=303)
+
+
 @app.get("/", response_class=HTMLResponse)
 def dashboard(request: Request, db: Session = Depends(get_db), user=Depends(get_current_user)):
     projects = (
@@ -396,11 +504,12 @@ def dashboard(request: Request, db: Session = Depends(get_db), user=Depends(get_
     return TEMPLATES.TemplateResponse(request, "dashboard.html", {
         "request": request, "app_name": APP_NAME, "projects": rows,
         "require_auth": REQUIRE_AUTH, "require_payment": REQUIRE_PAYMENT,
+        "user": user,
     })
 
 
 @app.get("/projects/new", response_class=HTMLResponse)
-def new_project(request: Request, db: Session = Depends(get_db)):
+def new_project(request: Request, db: Session = Depends(get_db), user=Depends(get_current_user)):
     schema = load_schema()
     part2_groups = get_part2_options(db)
     return TEMPLATES.TemplateResponse(request, "project_form.html", {
@@ -408,6 +517,7 @@ def new_project(request: Request, db: Session = Depends(get_db)):
         "help": schema.get("field_help", {}),
         "part2_groups": part2_groups,
         "product": None, "action": "/projects", "title": "New product assessment",
+        "user": user,
     })
 
 
@@ -427,7 +537,7 @@ async def create_project(request: Request, db: Session = Depends(get_db), user=D
 
 
 @app.get("/projects/{project_id}/edit", response_class=HTMLResponse)
-def edit_project(project_id: int, request: Request, db: Session = Depends(get_db)):
+def edit_project(project_id: int, request: Request, db: Session = Depends(get_db), user=Depends(get_current_user)):
     project = db.get(dbmodels.Project, project_id)
     if not project:
         raise HTTPException(404)
@@ -439,6 +549,7 @@ def edit_project(project_id: int, request: Request, db: Session = Depends(get_db
         "help": schema.get("field_help", {}),
         "part2_groups": part2_groups,
         "product": product, "action": f"/projects/{project_id}", "title": "Edit product details",
+        "user": user,
     })
 
 
@@ -475,7 +586,68 @@ def project_detail(project_id: int, request: Request, db: Session = Depends(get_
     view = build_view(report, _records_map(db, project.id))
     return TEMPLATES.TemplateResponse(request, "project_detail.html", {
         "request": request, "app_name": APP_NAME, "project": project,
-        "view": view, "status_choices": STATUS_CHOICES,
+        "view": view, "status_choices": STATUS_CHOICES, "user": user,
+    })
+
+
+@app.get("/projects/{project_id}/export/json")
+def export_json(project_id: int, db: Session = Depends(get_db), user=Depends(require_paid)):
+    project = db.get(dbmodels.Project, project_id)
+    if not project:
+        raise HTTPException(404)
+    product = ProductInput(**json.loads(project.product_json))
+    report = _assessment(db, product)
+    view = build_view(report, _records_map(db, project.id))
+    return JSONResponse(content={
+        "project_id": project.id,
+        "project_name": project.name,
+        "product": view["product"],
+        "summary": view["summary"],
+        "directives": view["directives"],
+        "warnings": view["warnings"],
+    })
+
+
+@app.get("/projects/{project_id}/export/csv")
+def export_csv(project_id: int, db: Session = Depends(get_db), user=Depends(require_paid)):
+    project = db.get(dbmodels.Project, project_id)
+    if not project:
+        raise HTTPException(404)
+    product = ProductInput(**json.loads(project.product_json))
+    report = _assessment(db, product)
+    records_map = _records_map(db, project.id)
+    view = build_view(report, records_map)
+
+    import io, csv
+    output = io.StringIO()
+    writer = csv.writer(output)
+    writer.writerow(["Directive", "Standard", "Test ID", "Test Name", "Status", "Test Date", "Lab", "Results Summary", "Notes"])
+    for d in view["directives"]:
+        for st in d["standards"]:
+            for t in st["tests"]:
+                rec = records_map.get(f"{st['id']}::{t['id']}")
+                test_date = rec.test_date if rec else ""
+                lab = rec.lab if rec else ""
+                results_summary = rec.results_summary if rec else ""
+                notes = rec.notes if rec else ""
+                writer.writerow([d["name"], st["title"], t["id"], t["name"], t["status_label"], test_date, lab, results_summary, notes])
+
+    headers = {"Content-Disposition": f'attachment; filename="project_{project_id}_compliance_report.csv"'}
+    return PlainTextResponse(output.getvalue(), media_type="text/csv", headers=headers)
+
+
+@app.get("/projects/{project_id}/print-report", response_class=HTMLResponse)
+def print_report(project_id: int, request: Request, db: Session = Depends(get_db), user=Depends(require_paid)):
+    project = db.get(dbmodels.Project, project_id)
+    if not project:
+        raise HTTPException(404)
+    product = ProductInput(**json.loads(project.product_json))
+    report = _assessment(db, product)
+    view = build_view(report, _records_map(db, project.id))
+    meta = json.loads(project.meta_json or "{}")
+    return TEMPLATES.TemplateResponse(request, "print_report.html", {
+        "request": request, "app_name": APP_NAME, "project": project,
+        "view": view, "product": product, "meta": meta, "user": user,
     })
 
 
@@ -553,7 +725,7 @@ async def bulk_set_status(project_id: int, request: Request, db: Session = Depen
 
 @app.get("/projects/{project_id}/tests/{standard_id}/{test_id}", response_class=HTMLResponse)
 def test_detail(project_id: int, standard_id: str, test_id: str,
-                request: Request, db: Session = Depends(get_db)):
+                request: Request, db: Session = Depends(get_db), user=Depends(get_current_user)):
     project = db.get(dbmodels.Project, project_id)
     if not project:
         raise HTTPException(404)
@@ -581,7 +753,7 @@ def test_detail(project_id: int, standard_id: str, test_id: str,
     return TEMPLATES.TemplateResponse(request, "test_detail.html", {
         "request": request, "app_name": APP_NAME, "project": project,
         "directive": directive_of, "standard": std_obj, "test": test_obj,
-        "record": rec, "status_choices": STATUS_CHOICES,
+        "record": rec, "status_choices": STATUS_CHOICES, "user": user,
     })
 
 
@@ -720,13 +892,13 @@ def set_project_status(project_id: int, request: Request, db: Session = Depends(
 
 
 @app.get("/projects/{project_id}/meta", response_class=HTMLResponse)
-def project_meta(project_id: int, request: Request, db: Session = Depends(get_db)):
+def project_meta(project_id: int, request: Request, db: Session = Depends(get_db), user=Depends(get_current_user)):
     project = db.get(dbmodels.Project, project_id)
     if not project:
         raise HTTPException(404)
     meta = json.loads(project.meta_json or "{}")
     return TEMPLATES.TemplateResponse(request, "project_meta.html", {
-        "request": request, "app_name": APP_NAME, "project": project, "meta": meta,
+        "request": request, "app_name": APP_NAME, "project": project, "meta": meta, "user": user,
     })
 
 
@@ -921,7 +1093,7 @@ def _ensure_tech_items(db: Session, project_id: int):
 
 
 @app.get("/projects/{project_id}/techfile", response_class=HTMLResponse)
-def tech_file(project_id: int, request: Request, db: Session = Depends(get_db)):
+def tech_file(project_id: int, request: Request, db: Session = Depends(get_db), user=Depends(get_current_user)):
     project = db.get(dbmodels.Project, project_id)
     if not project:
         raise HTTPException(404)
@@ -935,7 +1107,7 @@ def tech_file(project_id: int, request: Request, db: Session = Depends(get_db)):
 
     return TEMPLATES.TemplateResponse(request, "tech_file.html", {
         "request": request, "app_name": APP_NAME, "project": project,
-        "items": items, "product": product, "report": report,
+        "items": items, "product": product, "report": report, "user": user,
     })
 
 
@@ -1004,7 +1176,7 @@ def delete_tech_attachment(project_id: int, item_id: int, aid: int,
 # Admin: Standards management & compliance timeline
 # --------------------------------------------------------------------------- #
 @app.get("/admin", response_class=HTMLResponse)
-def admin_page(request: Request, db: Session = Depends(get_db)):
+def admin_page(request: Request, db: Session = Depends(get_db), user=Depends(get_current_user)):
     from .config import IMPORT_DIR
     sources = db.query(dbmodels.Standard.source).distinct().all()
     source_counts = []
@@ -1022,7 +1194,7 @@ def admin_page(request: Request, db: Session = Depends(get_db)):
         "request": request, "app_name": APP_NAME,
         "source_counts": source_counts,
         "existing_files": [f.name for f in existing_files],
-        "revisions": revisions,
+        "revisions": revisions, "user": user,
     })
 
 
@@ -1068,6 +1240,8 @@ async def admin_import_oj(request: Request, db: Session = Depends(get_db)):
     form = await request.form()
     filename = form.get("filename", "")
     header_row_idx = int(form.get("header_row_idx", "0"))
+    directive_mode = form.get("directive_mode", "from_file")
+    directive_override = form.get("directive_override", "")
 
     save_path = IMPORT_DIR / filename
     if not save_path.exists():
@@ -1103,6 +1277,10 @@ async def admin_import_oj(request: Request, db: Session = Depends(get_db)):
             "source_counts": [], "existing_files": [], "revisions": [],
         })
 
+    if directive_mode == "manual" and directive_override:
+        for row in rows:
+            row["directive"] = directive_override
+
     from .diff_engine import find_existing_standard
     import_count = 0
     date_count = 0
@@ -1130,6 +1308,8 @@ async def admin_import_oj(request: Request, db: Session = Depends(get_db)):
                 s.title = row["title"]
             if row.get("full_title") and len(row["full_title"]) > len(s.full_title or ""):
                 s.full_title = row["full_title"]
+            if directive_mode == "manual" and directive_override:
+                s.directive = directive_override
             if s.source != "OJ_upload":
                 curated_updated += 1
             import_count += 1
@@ -1165,7 +1345,7 @@ def admin_clear_oj(db: Session = Depends(get_db)):
 
 
 @app.get("/admin/standards", response_class=HTMLResponse)
-def standards_browser(request: Request, db: Session = Depends(get_db)):
+def standards_browser(request: Request, db: Session = Depends(get_db), user=Depends(get_current_user)):
     """Browse all standards, filterable by directive, searchable."""
     from fastapi import Query
     
@@ -1230,12 +1410,12 @@ def standards_browser(request: Request, db: Session = Depends(get_db)):
         "request": request, "app_name": APP_NAME,
         "standards": standards, "directives": directives,
         "selected_directive": selected, "query": query,
-        "totals": totals,
+        "totals": totals, "user": user,
     })
 
 
 @app.get("/admin/timeline", response_class=HTMLResponse)
-def compliance_timeline(request: Request, db: Session = Depends(get_db)):
+def compliance_timeline(request: Request, db: Session = Depends(get_db), user=Depends(get_current_user)):
     """Show a compliance timeline of standards with withdrawal/effect dates."""
     from datetime import date
     today = date.today()
@@ -1291,7 +1471,7 @@ def compliance_timeline(request: Request, db: Session = Depends(get_db)):
     return TEMPLATES.TemplateResponse(request, "timeline.html", {
         "request": request, "app_name": APP_NAME,
         "items": items, "current": current, "expiring": expiring,
-        "withdrawn": withdrawn, "today": today_str,
+        "withdrawn": withdrawn, "today": today_str, "user": user,
     })
 
 
@@ -1382,6 +1562,10 @@ async def admin_confirm_import(request: Request, db: Session = Depends(get_db)):
     from .diff_engine import find_existing_standard
     rows = parse_with_mapping(save_path, mapping, header_row_idx)
 
+    if directive_mode == "manual" and directive_override:
+        for row in rows:
+            row["directive"] = directive_override
+
     import_count = 0
     date_count = 0
     curated_updated = 0
@@ -1407,6 +1591,8 @@ async def admin_confirm_import(request: Request, db: Session = Depends(get_db)):
                 s.title = row["title"]
             if row.get("full_title") and len(row["full_title"]) > len(s.full_title or ""):
                 s.full_title = row["full_title"]
+            if directive_mode == "manual" and directive_override:
+                s.directive = directive_override
             if s.source != "OJ_upload":
                 curated_updated += 1
             import_count += 1
@@ -1433,7 +1619,7 @@ async def admin_confirm_import(request: Request, db: Session = Depends(get_db)):
 
 
 @app.get("/admin/calendar", response_class=HTMLResponse)
-def compliance_calendar(request: Request, db: Session = Depends(get_db)):
+def compliance_calendar(request: Request, db: Session = Depends(get_db), user=Depends(get_current_user)):
     """Visual month-by-month calendar of standard withdrawals (navigable)."""
     from datetime import date, timedelta
 
@@ -1529,6 +1715,7 @@ def compliance_calendar(request: Request, db: Session = Depends(get_db)):
         "months": months, "today": today_str, "past_count": past_count,
         "range_label": range_label, "total_in_view": total_in_view,
         "prev_offset": prev_offset, "next_offset": next_offset, "today_offset": today_offset,
+        "user": user,
     })
 
 
