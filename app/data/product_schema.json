@@ -1,0 +1,527 @@
+{
+  "version": "0.2.0",
+  "field_help": {
+    "product_type": "What kind of product is it? This determines which safety/EMC standards apply. If unsure, pick the closest match.",
+    "specific_product": "Optional: pick the exact product type to apply the correct 'Part 2' standard (e.g. a toaster uses EN 60335-2-9 in addition to the base standard). Leave as 'none' if unsure.",
+    "power_source": "How does the product get its power? Direct mains, plug-in adaptor, USB, battery, or PoE.",
+    "voltage_type": "Is the supply AC (alternating, e.g. 230V wall socket) or DC (direct, e.g. battery/solar)? Most wall sockets are AC.",
+    "ac_voltage": "The rated mains voltage the product is designed for (printed on the rating label). LVD applies to 50-1000V AC.",
+    "dc_voltage": "The rated DC supply voltage. LVD applies to 75-1500V DC. Below 75V is 'low voltage' (SELV).",
+    "max_power_w": "Maximum power consumption in watts, from the rating label. Affects whether harmonics/flicker tests apply (≥75W).",
+    "frequency_hz": "The mains frequency the product is rated for. Most of the world uses 50 Hz; North America uses 60 Hz.",
+    "max_internal_frequency_mhz": "The highest internal clock/microprocessor frequency in MHz. Determines whether emissions testing above 1 GHz is needed (e.g. a 2.4 GHz CPU triggers 1-6 GHz tests).",
+    "equipment_class": "Safety insulation class: Class I (has earth wire), Class II (double-insulated, no earth), Class III (low-voltage only). Found on the rating label.",
+    "intended_user": "Who will use it? Consumer products fall under GPSR (General Product Safety). Industrial-only products do not.",
+    "environment": "Where will it be used? Affects EMC immunity levels (industrial is stricter) and IP/weather testing.",
+    "moving_parts_power": "Does the product have powered moving parts (motors, blades, mechanisms)? This triggers the Machinery Regulation.",
+    "has_heating_elements": "Does it generate heat (kettles, heaters, cookers)? Affects temperature test limits and fire tests.",
+    "outdoor_rated": "Is it designed for outdoor/weather exposure? Affects IP (ingress protection) and UV testing.",
+    "wired_signal_ports": "Does it have wired connections (Ethernet, USB, serial) with cables that could be >3m long? Affects conducted EMC immunity tests.",
+    "body_worn": "Is it worn on the body (smartwatch, earbuds)? Triggers SAR (radio absorption) testing if it has wireless.",
+    "has_battery": "Does it contain a battery? Triggers battery safety testing (EN IEC 62133 for Li-ion).",
+    "wireless_technologies": "Tick any wireless/radio features. This triggers the Radio Equipment Directive (RED) — WiFi, Bluetooth, cellular, NFC, etc.",
+    "rohs_category": "The RoHS equipment category (Annex I). Most consumer electronics are Category 1-6. Large-scale industrial tools and some medical/monitoring equipment may be excluded or have specific rules.",
+    "battery_type": "Battery classification under the EU Batteries Regulation. Determines which requirements apply (carbon footprint, passport, removability, etc.).",
+    "battery_capacity_kwh": "Battery capacity in kWh. Important: batteries >2 kWh (EV, LMT, industrial) have additional requirements (battery passport, carbon footprint).",
+    "packaging_type": "Type of packaging used for the product. Determines which PPWR requirements apply.",
+    "packaging_material": "Primary material of the packaging. Affects recyclability grade and recycled content requirements."
+  },
+  "product_types": [
+    {
+      "id": "it_equipment",
+      "label": "IT equipment (e.g. router, switch, computer, charger)"
+    },
+    {
+      "id": "av_equipment",
+      "label": "Audio/video equipment (e.g. speaker, display, TV)"
+    },
+    {
+      "id": "communication_equipment",
+      "label": "Communication / network equipment"
+    },
+    {
+      "id": "household_appliance",
+      "label": "Household appliance (white goods, kitchen, cleaning)"
+    },
+    {
+      "id": "power_tool",
+      "label": "Power tool / gardening tool"
+    },
+    {
+      "id": "lighting_equipment",
+      "label": "Lighting equipment (luminaire / lamp)"
+    },
+    {
+      "id": "wearable_portable",
+      "label": "Wearable / portable consumer device"
+    },
+    {
+      "id": "industrial_equipment",
+      "label": "Industrial / machinery equipment"
+    },
+    {
+      "id": "toy",
+      "label": "Toy or children's product"
+    },
+    {
+      "id": "other",
+      "label": "Other electronic equipment"
+    }
+  ],
+  "power_sources": [
+    {
+      "id": "ac_mains",
+      "label": "AC mains (direct connection)",
+      "voltage_type": "ac"
+    },
+    {
+      "id": "dc_mains",
+      "label": "DC mains / high-voltage DC bus",
+      "voltage_type": "dc"
+    },
+    {
+      "id": "ac_adapter",
+      "label": "External AC/DC adaptor (SELV device)",
+      "voltage_type": "dc_low"
+    },
+    {
+      "id": "usb_powered",
+      "label": "USB powered (5V / PD)",
+      "voltage_type": "dc_low"
+    },
+    {
+      "id": "poe",
+      "label": "Power over Ethernet (PoE)",
+      "voltage_type": "dc_low"
+    },
+    {
+      "id": "battery",
+      "label": "Battery powered only",
+      "voltage_type": "dc_low"
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "voltage_type": "other"
+    }
+  ],
+  "wireless_technologies": [
+    {
+      "id": "wifi_2_4",
+      "label": "Wi-Fi 2.4 GHz (802.11 b/g/n)",
+      "band": "2.4GHz"
+    },
+    {
+      "id": "wifi_5",
+      "label": "Wi-Fi 5 GHz (802.11 a/n/ac/ax)",
+      "band": "5GHz"
+    },
+    {
+      "id": "wifi_6e",
+      "label": "Wi-Fi 6E 6 GHz (802.11ax)",
+      "band": "6GHz"
+    },
+    {
+      "id": "bluetooth",
+      "label": "Bluetooth Classic",
+      "band": "2.4GHz"
+    },
+    {
+      "id": "bluetooth_le",
+      "label": "Bluetooth Low Energy (BLE)",
+      "band": "2.4GHz"
+    },
+    {
+      "id": "zigbee",
+      "label": "Zigbee",
+      "band": "2.4GHz"
+    },
+    {
+      "id": "thread",
+      "label": "Thread",
+      "band": "2.4GHz"
+    },
+    {
+      "id": "srd_433",
+      "label": "SRD 433 MHz",
+      "band": "subGHz"
+    },
+    {
+      "id": "srd_868",
+      "label": "SRD 868 MHz (EU 863-870)",
+      "band": "subGHz"
+    },
+    {
+      "id": "lora",
+      "label": "LoRa (sub-GHz)",
+      "band": "subGHz"
+    },
+    {
+      "id": "cellular_4g",
+      "label": "Cellular 4G / LTE",
+      "band": "cellular"
+    },
+    {
+      "id": "cellular_5g",
+      "label": "Cellular 5G NR",
+      "band": "cellular"
+    },
+    {
+      "id": "nfc",
+      "label": "NFC (13.56 MHz)",
+      "band": "hf"
+    },
+    {
+      "id": "gnss",
+      "label": "GNSS / GPS (receive-only)",
+      "band": "gnss"
+    }
+  ],
+  "environments": [
+    {
+      "id": "residential",
+      "label": "Residential / commercial / light industrial"
+    },
+    {
+      "id": "industrial",
+      "label": "Industrial (heavy industry)"
+    },
+    {
+      "id": "outdoor",
+      "label": "Outdoor / weather exposed"
+    },
+    {
+      "id": "medical",
+      "label": "Medical environment"
+    }
+  ],
+  "equipment_classes": [
+    {
+      "id": "unknown",
+      "label": "Not sure / to be determined"
+    },
+    {
+      "id": "class_1",
+      "label": "Class I — earthed (protective conductor)"
+    },
+    {
+      "id": "class_2",
+      "label": "Class II — double/reinforced insulation (no earth)"
+    },
+    {
+      "id": "class_3",
+      "label": "Class III — SELV / extra-low voltage"
+    }
+  ],
+  "intended_users": [
+    {
+      "id": "consumer",
+      "label": "Consumer / general public"
+    },
+    {
+      "id": "professional",
+      "label": "Professional / commercial"
+    },
+    {
+      "id": "industrial",
+      "label": "Industrial / specialist"
+    }
+  ],
+  "moving_parts_power": [
+    {
+      "id": "none",
+      "label": "No moving parts"
+    },
+    {
+      "id": "electric_motor",
+      "label": "Electric motor driven"
+    },
+    {
+      "id": "pneumatic",
+      "label": "Pneumatic / hydraulic driven"
+    },
+    {
+      "id": "human_assist",
+      "label": "Human-powered assist (e.g. e-bike)"
+    }
+  ],
+  "frequencies": [
+    {
+      "id": "",
+      "label": "DC / not applicable"
+    },
+    {
+      "id": "50/60",
+      "label": "50/60 Hz (dual-rated — most common)"
+    },
+    {
+      "id": "50",
+      "label": "50 Hz (Europe, Asia, most of world)"
+    },
+    {
+      "id": "60",
+      "label": "60 Hz (USA, Canada, parts of Japan)"
+    },
+    {
+      "id": "400",
+      "label": "400 Hz (aviation / military)"
+    }
+  ],
+  "rohs_categories": [
+    {
+      "id": "unknown",
+      "label": "Not sure / to be determined",
+      "in_scope": true
+    },
+    {
+      "id": "1",
+      "label": "1 — Large household appliances",
+      "in_scope": true
+    },
+    {
+      "id": "2",
+      "label": "2 — Small household appliances",
+      "in_scope": true
+    },
+    {
+      "id": "3",
+      "label": "3 — IT & telecommunications equipment",
+      "in_scope": true
+    },
+    {
+      "id": "4",
+      "label": "4 — Consumer equipment",
+      "in_scope": true
+    },
+    {
+      "id": "5",
+      "label": "5 — Lighting equipment",
+      "in_scope": true
+    },
+    {
+      "id": "6",
+      "label": "6 — Electrical & electronic tools",
+      "in_scope": true
+    },
+    {
+      "id": "7",
+      "label": "7 — Toys, leisure & sports equipment",
+      "in_scope": true
+    },
+    {
+      "id": "8",
+      "label": "8 — Medical devices (in scope since Jul 2014)",
+      "in_scope": true
+    },
+    {
+      "id": "9",
+      "label": "9 — Monitoring & control instruments (in scope since Jul 2017)",
+      "in_scope": true
+    },
+    {
+      "id": "10",
+      "label": "10 — Automatic dispensers",
+      "in_scope": true
+    },
+    {
+      "id": "11",
+      "label": "11 — Other EEE not covered above",
+      "in_scope": true
+    },
+    {
+      "id": "exempt_large_industrial",
+      "label": "Large-scale fixed industrial tools (EIMT — may be excluded)",
+      "in_scope": false
+    },
+    {
+      "id": "exempt_large_capacity_pv",
+      "label": "Large-capacity power generation (PV, wind — may be excluded)",
+      "in_scope": false
+    },
+    {
+      "id": "exempt_transport",
+      "label": "Means of transport for persons/goods (excluded)",
+      "in_scope": false
+    },
+    {
+      "id": "exempt_military",
+      "label": "Equipment specifically designed for military/aerospace (excluded)",
+      "in_scope": false
+    },
+    {
+      "id": "exempt_active_implantable",
+      "label": "Active implantable devices (covered by sector-specific regs, excluded)",
+      "in_scope": false
+    },
+    {
+      "id": "non_eee",
+      "label": "Not electrical/electronic equipment at all (out of scope)",
+      "in_scope": false
+    }
+  ],
+  "specific_products": [
+    {
+      "id": "",
+      "label": "(not specified - use generic product standard)",
+      "part2": ""
+    },
+    {
+      "id": "vacuum_cleaner",
+      "label": "Vacuum cleaner",
+      "part2": "EN_60335_2_2"
+    },
+    {
+      "id": "washing_machine",
+      "label": "Washing machine",
+      "part2": "EN_60335_2_7"
+    },
+    {
+      "id": "toaster",
+      "label": "Toaster / grill / portable cooking",
+      "part2": "EN_60335_2_9"
+    },
+    {
+      "id": "deep_fryer",
+      "label": "Deep fat fryer",
+      "part2": "EN_60335_2_13"
+    },
+    {
+      "id": "kitchen_machine",
+      "label": "Kitchen machine / blender / mixer",
+      "part2": "EN_60335_2_14"
+    },
+    {
+      "id": "kettle",
+      "label": "Kettle / coffee maker",
+      "part2": "EN_60335_2_15"
+    },
+    {
+      "id": "hair_dryer",
+      "label": "Hair dryer / hair care",
+      "part2": "EN_60335_2_23"
+    },
+    {
+      "id": "fridge",
+      "label": "Refrigerator / freezer",
+      "part2": "EN_60335_2_24"
+    },
+    {
+      "id": "microwave",
+      "label": "Microwave oven",
+      "part2": "EN_60335_2_25"
+    },
+    {
+      "id": "room_heater",
+      "label": "Room heater",
+      "part2": "EN_60335_2_30"
+    },
+    {
+      "id": "fan",
+      "label": "Fan",
+      "part2": "EN_60335_2_80"
+    },
+    {
+      "id": "lighting_chain",
+      "label": "Lighting chain (string lights)",
+      "part2": "EN_60598_2_20"
+    },
+    {
+      "id": "emergency_luminaire",
+      "label": "Emergency luminaire",
+      "part2": "EN_60598_2_22"
+    },
+    {
+      "id": "drill",
+      "label": "Power drill / rotary hammer",
+      "part2": "EN_62841_2_1"
+    },
+    {
+      "id": "hedge_trimmer_tool",
+      "label": "Hedge trimmer (power tool)",
+      "part2": "EN_62841_2_15"
+    }
+  ],
+  "radio_band_to_standard": {
+    "2.4GHz": "EN_300_328",
+    "5GHz": "EN_301_893",
+    "6GHz": "EN_302_567_NOTE",
+    "subGHz": "EN_300_220",
+    "cellular": "EN_301_908_NOTE",
+    "hf": "EN_300_330_NOTE",
+    "gnss": "EN_303_413_NOTE"
+  },
+  "battery_types": [
+    {
+      "id": "",
+      "label": "No battery / not applicable"
+    },
+    {
+      "id": "portable",
+      "label": "Portable (sealed, <1kg, e.g. phone/laptop battery)"
+    },
+    {
+      "id": "lmt",
+      "label": "LMT - Light Means of Transport (e-bike, scooter)"
+    },
+    {
+      "id": "ev",
+      "label": "EV - Electric Vehicle battery"
+    },
+    {
+      "id": "industrial",
+      "label": "Industrial battery (>1kg, designed for industrial use)"
+    },
+    {
+      "id": "sli",
+      "label": "SLI - Starting, Lighting, Ignition (automotive)"
+    }
+  ],
+  "packaging_types": [
+    {
+      "id": "",
+      "label": "Not applicable / no consumer packaging"
+    },
+    {
+      "id": "primary",
+      "label": "Primary / sales packaging (in direct contact with product)"
+    },
+    {
+      "id": "secondary",
+      "label": "Secondary / grouped packaging (boxes, shrink wrap)"
+    },
+    {
+      "id": "transport",
+      "label": "Transport / tertiary packaging (pallets, cartons)"
+    }
+  ],
+  "packaging_materials": [
+    {
+      "id": "",
+      "label": "Unknown / mixed"
+    },
+    {
+      "id": "plastic",
+      "label": "Plastic"
+    },
+    {
+      "id": "cardboard",
+      "label": "Cardboard / paper"
+    },
+    {
+      "id": "wood",
+      "label": "Wood"
+    },
+    {
+      "id": "metal",
+      "label": "Metal"
+    },
+    {
+      "id": "glass",
+      "label": "Glass"
+    },
+    {
+      "id": "composite",
+      "label": "Composite / multi-material"
+    }
+  ]
+}

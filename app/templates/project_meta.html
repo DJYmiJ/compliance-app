@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Manufacturer Info — {{ project.name }}{% endblock %}
+{% block content %}
+
+<div class="breadcrumb">
+  <a href="/">Dashboard</a> /
+  <a href="/projects/{{ project.id }}">{{ project.name }}</a> /
+  Manufacturer info
+</div>
+
+<div class="card" style="max-width:720px;margin:0 auto">
+  <h2>Manufacturer &amp; DoC details</h2>
+  <div style="color:var(--muted);font-size:.85rem;margin:-8px 0 16px">This information populates the Declaration of Conformity.</div>
+  <form method="post" action="/projects/{{ project.id }}/meta">
+
+    <h3 class="section-label">Manufacturer</h3>
+    <label>Manufacturer name</label>
+    <input type="text" name="manufacturer_name" value="{{ meta.manufacturer_name or '' }}" placeholder="e.g. Acme Electronics Ltd">
+    <label>Address</label>
+    <input type="text" name="manufacturer_address" value="{{ meta.manufacturer_address or '' }}" placeholder="e.g. 123 Industrial Estate, Birmingham">
+    <label>Country</label>
+    <input type="text" name="manufacturer_country" value="{{ meta.manufacturer_country or '' }}" placeholder="e.g. United Kingdom">
+
+    <h3 class="section-label">Product identification</h3>
+    <div class="formgrid">
+      <div>
+        <label>Brand / trade name</label>
+        <input type="text" name="brand_name" value="{{ meta.brand_name or '' }}" placeholder="e.g. Acme">
+      </div>
+      <div>
+        <label>Model / type number</label>
+        <input type="text" name="product_model" value="{{ meta.product_model or '' }}" placeholder="e.g. SP-WIFI-230">
+      </div>
+    </div>
+    <label>Product description (for the DoC)</label>
+    <input type="text" name="product_type_desc" value="{{ meta.product_type_desc or '' }}" placeholder="e.g. Smart WiFi plug, 13A, indoor use">
+    <label>Serial / batch number</label>
+    <input type="text" name="serial_or_batch" value="{{ meta.serial_or_batch or '' }}" placeholder="e.g. See product label">
+
+    <h3 class="section-label">Notified Body (if applicable)</h3>
+    <div class="formgrid">
+      <div>
+        <label>Notified Body name</label>
+        <input type="text" name="notified_body_name" value="{{ meta.notified_body_name or '' }}" placeholder="Leave blank if self-certified">
+      </div>
+      <div>
+        <label>NB number</label>
+        <input type="text" name="notified_body_number" value="{{ meta.notified_body_number or '' }}" placeholder="e.g. 0123">
+      </div>
+    </div>
+    <label>NB certificate reference</label>
+    <input type="text" name="nb_certificate_ref" value="{{ meta.nb_certificate_ref or '' }}" placeholder="e.g. NB-2026-0421">
+
+    <h3 class="section-label">Documentation</h3>
+    <label>Technical file location</label>
+    <input type="text" name="tech_file_location" value="{{ meta.tech_file_location or '' }}" placeholder="e.g. Acme Electronics Ltd, Birmingham, UK">
+    <div class="formgrid">
+      <div>
+        <label>DoC number</label>
+        <input type="text" name="doc_number" value="{{ meta.doc_number or '' }}" placeholder="e.g. DoC-2026-001">
+      </div>
+    </div>
+
+    <h3 class="section-label">Signatory</h3>
+    <div class="formgrid">
+      <div>
+        <label>Signatory name</label>
+        <input type="text" name="signatory_name" value="{{ meta.signatory_name or '' }}" placeholder="e.g. J. Smith">
+      </div>
+      <div>
+        <label>Signatory role</label>
+        <input type="text" name="signatory_role" value="{{ meta.signatory_role or '' }}" placeholder="e.g. Technical Director">
+      </div>
+    </div>
+    <div class="formgrid">
+      <div>
+        <label>Place of issue</label>
+        <input type="text" name="signatory_place" value="{{ meta.signatory_place or '' }}" placeholder="e.g. Birmingham, UK">
+      </div>
+      <div>
+        <label>Date</label>
+        <input type="date" name="signatory_date" value="{{ meta.signatory_date or '' }}">
+      </div>
+    </div>
+
+    <div class="btnrow">
+      <button type="submit" class="btn btn-primary">Save &amp; view DoC</button>
+      <a class="btn btn-ghost" href="/projects/{{ project.id }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

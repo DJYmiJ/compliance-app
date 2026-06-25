@@ -1,0 +1,70 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Create venv & install deps",
+      "type": "shell",
+      "command": "python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt",
+      "windows": {
+        "command": "py -m venv .venv && .venv\\Scripts\\python -m pip install -r requirements.txt"
+      },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Seed standards DB",
+      "type": "shell",
+      "command": "python3 -m app.seeds",
+      "windows": { "command": "py -m app.seeds" },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run server",
+      "type": "shell",
+      "command": "python3 -m uvicorn app.main:app --reload --port 8000",
+      "windows": { "command": "py -m uvicorn app.main:app --reload --port 8000" },
+      "isBackground": true,
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Import sample standards CSV",
+      "type": "shell",
+      "command": "python3 -m app.importer imports/sample_standards.csv --source sample_OJ --name \"Sample Part 2s\"",
+      "windows": {
+        "command": "py -m app.importer imports/sample_standards.csv --source sample_OJ --name \"Sample Part 2s\""
+      },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Parse EUR-Lex OJ standards (HTML)",
+      "type": "shell",
+      "command": "echo 'Save the EUR-Lex HTML to imports/lvd_oj.html, then this runs:' && python3 -m app.parse_oj imports/lvd_oj.html --source OJ_EU --name 'LVD OJ update'",
+      "windows": {
+        "command": "py -m app.parse_oj imports/lvd_oj.html --source OJ_EU --name \"LVD OJ update\""
+      },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Validate all JSON data files",
+      "type": "shell",
+      "command": "python3 -c \"import json,glob;[json.load(open(f)) for f in glob.glob('app/data/*.json')];print('All JSON valid')\"",
+      "windows": {
+        "command": "py -c \"import json,glob;[json.load(open(f)) for f in glob.glob('app/data/*.json')];print('All JSON valid')\""
+      },
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run E2E test (needs server running on :8000)",
+      "type": "shell",
+      "command": "python3 e2e_test.py",
+      "windows": { "command": "py e2e_test.py" },
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

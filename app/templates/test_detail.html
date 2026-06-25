@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% block title %}{{ test.name }} — {{ app_name }}{% endblock %}
+{% block content %}
+
+<div class="breadcrumb">
+  <a href="/">Dashboard</a> /
+  <a href="/projects/{{ project.id }}">{{ project.name }}</a> /
+  {{ standard.title }}
+</div>
+
+<div class="card">
+  <h2 style="margin:0 0 2px">{{ test.name }}</h2>
+  <div style="font-size:.82rem;color:var(--muted)">
+    {{ directive.name }} · {{ standard.title }}{% if standard.scope %} — {{ standard.scope }}{% endif %}
+  </div>
+  {% if test.description %}<p style="font-size:.9rem;margin:10px 0 0">{{ test.description }}</p>{% endif %}
+  {% if test.notes %}<p style="font-size:.85rem;color:var(--brand);margin:6px 0 0">ⓘ {{ test.notes }}</p>{% endif %}
+</div>
+
+{% if test.procedure or test.equipment or test.pass_criteria %}
+<div class="card test-brief">
+  <h2>📋 Test brief</h2>
+
+  {% if test.procedure %}
+  <h3 class="brief-h">Procedure / rundown</h3>
+  <div class="procedure">
+    {% for step in test.procedure.strip().split('\n') %}
+      {% if step.strip() %}<div class="step">{{ step.strip() }}</div>{% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if test.equipment %}
+  <h3 class="brief-h">Equipment required</h3>
+  <ul class="equipment-list">
+    {% for item in test.equipment %}
+      <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if test.pass_criteria %}
+  <h3 class="brief-h">Pass / fail criteria</h3>
+  <div class="pass-criteria">{{ test.pass_criteria }}</div>
+  {% endif %}
+</div>
+{% endif %}
+
+<div class="card">
+  <h2>Test record</h2>
+  <form method="post" action="/projects/{{ project.id }}/tests/{{ standard.id }}/{{ test.id }}">
+    <div class="grid2">
+      <div>
+        <label>Status</label>
+        <select name="status">
+          {% for val, lbl in status_choices %}
+            <option value="{{ val }}" {{ 'selected' if record.status==val }}>{{ lbl }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label>Test date</label>
+        <input type="date" name="test_date" value="{{ record.test_date or '' }}">
+      </div>
+    </div>
+    <label>Testing laboratory</label>
+    <input type="text" name="lab" value="{{ record.lab or '' }}" placeholder="e.g. Acme Test Lab (Notified Body 1234)">
+
+    <label>Results summary</label>
+    <textarea name="results_summary" placeholder="e.g. Conducted emissions 52 dBµV @ 230 kHz, limit 56 dBµV — PASS. Report ref LAB-2026-0421.">{{ record.results_summary or '' }}</textarea>
+
+    <label>Notes</label>
+    <textarea name="notes" placeholder="Internal notes, deviations, follow-ups...">{{ record.notes or '' }}</textarea>
+
+    <div class="btnrow">
+      <button type="submit" class="btn btn-primary">Save record</button>
+      <a class="btn btn-ghost" href="/projects/{{ project.id }}">Back</a>
+    </div>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Attachments (test reports / evidence)</h2>
+  {% if record.attachments %}
+    {% for a in record.attachments %}
+      <div class="attach">
+        <span style="flex:1">📎 {{ a.filename }}
+          <span style="color:var(--muted);font-size:.8rem"> · {{ (a.size_bytes/1024)|round(1) }} KB · {{ a.uploaded_at|fmt }}</span>
+        </span>
+        <button class="btn btn-primary btn-sm" onclick="viewFile('{{ a.filename }}', '/projects/{{ project.id }}/tests/{{ standard.id }}/{{ test.id }}/view/{{ a.id }}')">👁 View</button>
+        <a class="btn btn-ghost btn-sm" href="/projects/{{ project.id }}/tests/{{ standard.id }}/{{ test.id }}/attachment/{{ a.id }}">⬇ Download</a>
+        <form method="post" action="/projects/{{ project.id }}/tests/{{ standard.id }}/{{ test.id }}/attachment/{{ a.id }}/delete" style="display:inline"
+              onsubmit="return confirm('Delete this file?')">
+          <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+        </form>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty">No files uploaded yet.</div>
+  {% endif %}
+
+  <form method="post" action="/projects/{{ project.id }}/tests/{{ standard.id }}/{{ test.id }}/upload" enctype="multipart/form-data" style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <input type="file" name="file" required style="flex:1;min-width:200px">
+    <button type="submit" class="btn btn-primary btn-sm">Upload</button>
+  </form>
+  <div style="font-size:.78rem;color:var(--muted);margin-top:6px">Accepts PDF, images, spreadsheets — whatever evidence your lab issues.</div>
+</div>
+
+{# ---- File viewer modal ---- #}
+<div id="fileModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:2000;overflow-y:auto" onclick="if(event.target===this)closeFile()">
+  <div style="max-width:90%;max-height:90vh;margin:30px auto;display:flex;flex-direction:column;align-items:center">
+    <div style="background:#fff;padding:8px 16px;border-radius:8px 8px 0 0;width:100%;max-width:900px;display:flex;justify-content:space-between;align-items:center">
+      <strong id="fileModalTitle">File</strong>
+      <button onclick="closeFile()" style="background:none;border:none;font-size:1.4rem;cursor:pointer">×</button>
+    </div>
+    <div id="fileModalContent" style="background:#fff;width:100%;max-width:900px;border-radius:0 0 8px 8px;overflow:hidden"></div>
+  </div>
+</div>
+
+<script>
+function getFileExt(filename) {
+  return filename.split('.').pop().toLowerCase();
+}
+
+function viewFile(filename, url) {
+  document.getElementById('fileModalTitle').textContent = filename;
+  const content = document.getElementById('fileModalContent');
+  const ext = getFileExt(filename);
+  let html = '';
+
+  if (['jpg','jpeg','png','gif','webp','bmp','svg'].includes(ext)) {
+    html = '<div style="text-align:center;padding:20px"><img src="' + url + '" style="max-width:100%;max-height:75vh" alt="' + filename + '"></div>';
+  } else if (ext === 'pdf') {
+    html = '<object data="' + url + '" type="application/pdf" style="width:100%;height:75vh;border:none"><div style="padding:40px;text-align:center"><div style="font-size:3rem">📄</div><p>Your browser cannot display this PDF inline.</p><a href="' + url.replace('/view/','/attachment/') + '" class="btn btn-primary">⬇ Download PDF</a></div></object>';
+  } else if (['txt','csv','log','json','xml','md'].includes(ext)) {
+    html = '<div id="textContent" style="padding:20px;font-family:monospace;font-size:.8rem;white-space:pre-wrap;max-height:75vh;overflow-y:auto">Loading...</div>';
+    fetch(url).then(r => r.text()).then(t => {
+      document.getElementById('textContent').textContent = t;
+    }).catch(() => {
+      document.getElementById('textContent').textContent = 'Could not load file. Use Download instead.';
+    });
+  } else if (['xlsx','xls','ods'].includes(ext)) {
+    html = '<div style="padding:40px;text-align:center"><div style="font-size:3rem">📊</div><p>This spreadsheet cannot be previewed inline.</p><a href="' + url.replace('/view/','/attachment/') + '" class="btn btn-primary">Download to view</a></div>';
+  } else if (['docx','doc'].includes(ext)) {
+    html = '<div style="padding:40px;text-align:center"><div style="font-size:3rem">📄</div><p>This document cannot be previewed inline.</p><a href="' + url.replace('/view/','/attachment/') + '" class="btn btn-primary">Download to view</a></div>';
+  } else {
+    html = '<div style="padding:40px;text-align:center"><div style="font-size:3rem">📎</div><p>This file type cannot be previewed inline.</p><a href="' + url.replace('/view/','/attachment/') + '" class="btn btn-primary">Download to view</a></div>';
+  }
+
+  content.innerHTML = html;
+  document.getElementById('fileModal').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeFile() {
+  document.getElementById('fileModal').style.display = 'none';
+  document.getElementById('fileModalContent').innerHTML = '';
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeFile();
+});
+</script>
+
+{% endblock %}

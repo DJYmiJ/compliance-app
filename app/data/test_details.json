@@ -1,0 +1,1249 @@
+{
+  "version": "0.1.0",
+  "_doc": "Test enrichment data keyed by test_id. Provides procedure, equipment, and pass_criteria for each test. Shared across Part 1 and inheriting Part 2 standards. Verify specific limits/levels against the current standard edition before testing.",
+  "62368_markings": {
+    "procedure": "1. Visually inspect the rating label/markings for presence, durability and legibility.\n2. Verify nameplate includes: rated voltage(s), frequency, power/current input, manufacturer, model, and applicable safety symbols.\n3. Rub markings with a cloth soaked in water for 15 s, then with hexane/petroleum spirit for 15 s.\n4. Confirm markings remain fully legible after rubbing.",
+    "equipment": [
+      "Visual inspection checklist",
+      "Cloth + water",
+      "Cloth + hexane/petroleum spirit (for rub test)"
+    ],
+    "pass_criteria": "All required markings present, legible, and durable after the rubbing test. Energy source classifications (ES1/ES2/ES3) documented."
+  },
+  "62368_input": {
+    "procedure": "1. Connect the EUT to a variable AC/DC supply at rated voltage.\n2. Measure steady-state input current/power at rated voltage and frequency (both min and max of declared range).\n3. Verify correct operation across the full declared voltage range (e.g. 100-240 V AC).\n4. For multi-voltage equipment, test at all tap positions.",
+    "equipment": [
+      "Variable AC/DC power source",
+      "Power analyser / wattmeter",
+      "True RMS ammeter"
+    ],
+    "pass_criteria": "Measured input does not exceed marked rating by more than 10%. Equipment operates correctly across the full declared voltage/frequency range."
+  },
+  "62368_temp_normal": {
+    "procedure": "1. Operate the EUT at rated voltage (worst-case: max rated input) under normal operating conditions until thermal steady state is reached (typically \u22651 h or until temperatures stabilise within 1 \u00b0C/h).\n2. Measure temperatures of accessible parts, windings, and critical components using attached thermocouples.\n3. Record ambient temperature (must be 20 \u00b15 \u00b0C).\n4. Compare measured temperatures against the temperature limits for accessible surfaces (Annex B/Table) and component class ratings (T-points).",
+    "equipment": [
+      "Thermocouples (type K) + data logger",
+      "Variable power source at rated voltage",
+      "Ambient temperature monitor",
+      "Thermal imaging camera (optional)"
+    ],
+    "pass_criteria": "No accessible surface or component exceeds its maximum rated temperature (T-point). Touchable surface temperature limits per Annex B are not exceeded."
+  },
+  "62368_temp_fault": {
+    "procedure": "1. Identify credible single-fault conditions: blocked ventilation, shorted components, locked motors, overloaded outputs, reversed polarity.\n2. Apply each fault condition one at a time with the EUT at rated voltage.\n3. Monitor temperatures, currents and for smoke/flame.\n4. Maintain the fault until temperatures stabilise or a protective device operates.\n5. After removing the fault, verify no permanent degradation of safety.",
+    "equipment": [
+      "Thermocouples + data logger",
+      "Variable power source",
+      "Fault injection tools (shorting links, blocked vents)",
+      "Current probe/monitor"
+    ],
+    "pass_criteria": "No fire, no accessible part exceeding hazard limits, no emission of flammable gas. Protective devices operate correctly. After fault removal, equipment still meets insulation requirements."
+  },
+  "62368_dielectric": {
+    "procedure": "1. Identify the insulation barrier to test (e.g. mains to SELV, mains to accessible).\n2. Short together all terminals on each side of the barrier.\n3. Apply the specified test voltage (e.g. 1500 V AC for basic insulation mains\u2192accessible; verify against Table for the working voltage).\n4. Ramp to full voltage and hold for 60 seconds.\n5. Monitor for breakdown (flashover) or excessive leakage current.",
+    "equipment": [
+      "Dielectric strength / hi-pot tester (AC/DC)",
+      "Insulation tester"
+    ],
+    "pass_criteria": "No dielectric breakdown or flashover during the 60-second test. Leakage current below the limit specified by the standard."
+  },
+  "62368_touch_current": {
+    "procedure": "1. Connect the touch current measuring network (per standard Annex, typically 2 k\u03a9 \u00b1 specific RC network simulating human body impedance).\n2. Measure between accessible parts (including connectors, controls, metal enclosures) and earth.\n3. Test at rated voltage under normal and single-fault conditions (open neutral, open protective earth).\n4. For Class I, also measure protective conductor current.",
+    "equipment": [
+      "Touch current measuring device / network",
+      "Variable AC supply at rated voltage",
+      "Insulation fault simulator (for single-fault tests)"
+    ],
+    "pass_criteria": "Touch current does not exceed ES1 limit (0.5 mA for touchable parts). Protective conductor current within the limit for the equipment class."
+  },
+  "62368_creeepage": {
+    "procedure": "1. Identify the shortest path (creepage along surfaces, clearance through air) between circuits of different voltage (e.g. mains \u2192 SELV, mains \u2192 accessible).\n2. Measure using calibrated gauges, scaled drawings, or optical measurement tools.\n3. Account for overvoltage category, pollution degree, and working voltage.\n4. Verify the measured distances meet or exceed the minimum required per the standard tables.",
+    "equipment": [
+      "Calibrated digital calipers / measuring microscope",
+      "Feeler gauges",
+      "Optical comparator (optional)"
+    ],
+    "pass_criteria": "All measured creepage and clearance distances \u2265 minimum values required by the standard tables for the declared overvoltage category, pollution degree and working voltage."
+  },
+  "62368_accessibility": {
+    "procedure": "1. Use the articulated jointed test finger (per IEC 61032 test probe B) to probe all openings.\n2. Apply the finger with the specified force (up to 50 N for openings, 10 N for joints).\n3. Determine if any hazardous live part or ES2/ES3 energy source is accessible.\n4. Also test with the small test probe (probe 18/19) for smaller openings.",
+    "equipment": [
+      "Jointed test finger (IEC 61032 probe B)",
+      "Small test probes (IEC 61032 probes 18/19)",
+      "Force gauge"
+    ],
+    "pass_criteria": "No hazardous live parts or ES2/ES3 energy sources are accessible with the test probes. Measured voltages/currents at accessible points are within ES1 limits."
+  },
+  "62368_mech_impact": {
+    "procedure": "1. Impact test: apply a 0.5 J spring hammer impact to enclosure surfaces, display windows, and accessible fragile parts.\n2. Drop test (portable equipment): drop from 1 m onto hardwood in worst-case orientation(s).\n3. Steady force: apply 250 N to external surfaces, 30 N to handles/controls.\n4. After each test, verify enclosure integrity, no access to hazards, and continued insulation compliance.",
+    "equipment": [
+      "Spring impact hammer (0.5 J calibrated)",
+      "Drop test surface (hardwood on concrete)",
+      "Steady force applicator + force gauge"
+    ],
+    "pass_criteria": "No cracking that exposes hazardous parts. No reduction of creepage/clearance below limits. Insulation resistance and dielectric strength still pass after impact."
+  },
+  "62368_fire": {
+    "procedure": "1. Identify fire enclosures and potential ignition sources (PISPs).\n2. Needle-flame test (EN 60695-11-5): apply 12 mm flame for 30 s to material samples; verify self-extinguishing.\n3. 50 W horizontal/vertical flame test on fire enclosure materials.\n4. Verify material V-rating (e.g. V-0, V-1) per the manufacturer's data and the standard's requirements.",
+    "equipment": [
+      "Needle-flame test apparatus (EN 60695-11-5)",
+      "50 W flame test apparatus (EN 60695-11-10)",
+      "Butane gas supply",
+      "Tissue paper (ignition indicator)",
+      "Timer"
+    ],
+    "pass_criteria": "No flame spread beyond the ignition point. No ignition of tissue paper below the sample. Material V-rating meets or exceeds the standard requirement for the application."
+  },
+  "62368_stability": {
+    "procedure": "1. Place the EUT on a plane inclined at 5\u00b0 from horizontal in the least favourable orientation.\n2. Verify the equipment does not tip over.\n3. For floor-standing equipment, apply a downward force of 200 N at the worst point at a height \u22641 m.",
+    "equipment": [
+      "Tilt platform / inclinable surface",
+      "Force applicator (200 N) + gauge"
+    ],
+    "pass_criteria": "Equipment does not tip over on a 5\u00b0 incline or under the applied force."
+  },
+  "62368_radiation": {
+    "procedure": "1. Identify any radiation sources: lasers (verify Class 1), X-ray, UV, or high-intensity optical/audible sources.\n2. Laser: verify Class 1 classification per EN 60825-1 (accessible emission below Class 1 AEL).\n3. X-ray: verify dose rate does not exceed 1 \u00b5Sv/h at 100 mm.\n4. Sound: measure A-weighted sound power if potentially hazardous.",
+    "equipment": [
+      "Laser power meter / energy meter",
+      "X-ray dosimeter",
+      "Sound level meter (Class 1)"
+    ],
+    "pass_criteria": "Lasers are Class 1 (or compliant with declared class). X-ray dose rate \u22641 \u00b5Sv/h at 100 mm. Sound pressure levels within declared/safe limits. Often N/A for products without radiation sources."
+  },
+  "62368_battery": {
+    "procedure": "1. Identify battery type (Li-ion, NiMH, etc.) and the applicable cell standard (e.g. EN IEC 62133-2 for Li-ion).\n2. Verify battery protection circuit (overcharge, over-discharge, over-current, short-circuit).\n3. Conduct abnormal tests: external short-circuit, overcharge, forced discharge.\n4. Verify no fire, explosion, or electrolyte leakage.",
+    "equipment": [
+      "Battery analyser / charge-discharge tester",
+      "Short-circuit test fixture",
+      "Thermocouples",
+      "Fire-resistant test chamber"
+    ],
+    "pass_criteria": "No fire, explosion or electrolyte leakage during abnormal battery tests. Battery meets the applicable cell/battery standard (EN IEC 62133)."
+  },
+  "62368_connectors": {
+    "procedure": "1. Verify mains plugs, appliance couplers and connectors are approved types.\n2. Check dimensions and configuration against the relevant standard (e.g. EN 60320 for appliance couplers).\n3. Verify polarity, temperature rating and mechanical engagement.\n4. For user-accessible signal ports, verify no hazardous voltage is present.",
+    "equipment": [
+      "Connector gauges / go-no-go gauges",
+      "Dimensional measuring tools",
+      "Voltage probe"
+    ],
+    "pass_criteria": "Connectors are approved/certified types. Dimensions and ratings comply with the relevant connector standard. No hazardous voltage on accessible signal pins."
+  },
+  "60335_marking": {
+    "procedure": "1. Inspect the rating plate for: rated voltage, frequency, power input, manufacturer, model/type.\n2. Verify required warnings are present (e.g. 'Disconnect before cleaning', IP rating if declared).\n3. Rub test: mark with water for 15 s then petroleum spirit for 15 s \u2014 verify legibility.",
+    "equipment": [
+      "Visual inspection checklist",
+      "Cloth + water",
+      "Cloth + petroleum spirit"
+    ],
+    "pass_criteria": "All required markings present and legible after rubbing. Instructions provided with the appliance."
+  },
+  "60335_live_access": {
+    "procedure": "1. Use the IEC 61032 test finger (probe B) to probe all openings.\n2. Apply the finger with up to 20 N force.\n3. Verify no live parts (including parts \u226424 V if high impedance) are accessible.\n4. For openings >20 mm, also use the small test probe (probe 13).",
+    "equipment": [
+      "Jointed test finger (IEC 61032 probe B)",
+      "Small test probe (probe 13)",
+      "Force gauge"
+    ],
+    "pass_criteria": "No live parts accessible to the test finger/probe."
+  },
+  "60335_power_input": {
+    "procedure": "1. Measure steady-state power/current input at rated voltage.\n2. Test at both min and max rated voltage.\n3. For motor equipment, verify starting under load at 0.85\u00d7 rated voltage.\n4. Compare measured input with marked rating.",
+    "equipment": [
+      "Variable AC supply",
+      "Power analyser / wattmeter",
+      "True RMS ammeter"
+    ],
+    "pass_criteria": "Measured input \u2264 marked value +10% (or per the standard's tolerance). Motors start correctly at reduced voltage."
+  },
+  "60335_heating": {
+    "procedure": "1. Operate the appliance under normal conditions at 1.06\u00d7 rated voltage (worst case for heating) until steady state.\n2. Attach thermocouples to windings, accessible parts, internal wiring, and surrounding surfaces.\n3. Record ambient temperature (20 \u00b15 \u00b0C).\n4. Calculate temperature rises above ambient and compare to the standard limits.",
+    "equipment": [
+      "Thermocouples + data logger",
+      "Variable AC supply",
+      "Resistance measuring bridge (for winding resistance method)",
+      "Ambient temperature monitor"
+    ],
+    "pass_criteria": "Temperature rises do not exceed the limits in Table 3 of EN 60335-1 for the applicable material/component class (T-points)."
+  },
+  "60335_leakage": {
+    "procedure": "1. At operating temperature (immediately after heating test), measure leakage current between live parts and accessible metal.\n2. Use the standard measuring circuit (RC network simulating body impedance).\n3. Test at 1.06\u00d7 rated voltage.\n4. Immediately after leakage test, perform electric strength (hi-pot) test at the specified voltage for 60 s.",
+    "equipment": [
+      "Leakage current tester",
+      "Variable AC supply at 1.06\u00d7 rated voltage",
+      "Dielectric strength / hi-pot tester"
+    ],
+    "pass_criteria": "Leakage current \u2264 limit (0.25-0.75 mA depending on class). Dielectric strength test passed \u2014 no breakdown."
+  },
+  "60335_transient": {
+    "procedure": "1. Apply impulse voltage surges (1.2/50 \u00b5s) to the mains input at increasing levels.\n2. Test between phase-neutral and phase-earth.\n3. Verify insulation withstands the declared overvoltage category impulse.",
+    "equipment": [
+      "Impulse voltage generator (1.2/50 \u00b5s)",
+      "Oscilloscope"
+    ],
+    "pass_criteria": "No flashover or insulation breakdown at the impulse voltage level for the declared overvoltage category."
+  },
+  "60335_moisture": {
+    "procedure": "1. Spillage test: pour 200 mL water onto surfaces where liquid could accumulate; verify no ingress affecting safety.\n2. IP test: if an IP rating is declared, test per EN 60529 (e.g. IPX4 splash nozzle).\n3. Damp heat: expose to 93% RH at 20-30 \u00b0C for 48 h, then immediately measure leakage current and electric strength.",
+    "equipment": [
+      "Spillage apparatus",
+      "IP test equipment (per EN 60529)",
+      "Humidity chamber (93% RH)",
+      "Leakage current + hi-pot tester"
+    ],
+    "pass_criteria": "No liquid ingress affecting safety. After damp heat, leakage current \u2264 limit and electric strength test passes."
+  },
+  "60335_abnormal": {
+    "procedure": "1. Identify and apply abnormal operating conditions one at a time: stalled motor, shorted thermostat, blocked ventilation, locked moving parts, shorted capacitor, open thermal cut-out.\n2. Operate at rated voltage until steady state or until a protective device operates.\n3. Monitor for fire, smoke, flame, or temperature exceeding limits.\n4. After the test, verify dielectric strength and that insulation is not impaired.",
+    "equipment": [
+      "Thermocouples + data logger",
+      "Variable AC supply",
+      "Motor lock / fault injection tools",
+      "Fire detection (tissue paper indicator)"
+    ],
+    "pass_criteria": "No fire or flame. Temperature of non-metallic parts supporting live parts does not exceed limits. No loss of insulation. Protective devices function correctly."
+  },
+  "60335_stability": {
+    "procedure": "1. Place the appliance on a surface inclined at 10\u00b0 (or 5\u00b0 for appliances with heaters) in the least favourable position.\n2. Verify the appliance does not tip over.\n3. For tall/heavy appliances, apply a horizontal force at the top edge.",
+    "equipment": [
+      "Tilt platform (adjustable to 10\u00b0)",
+      "Force applicator + gauge"
+    ],
+    "pass_criteria": "Appliance does not tip over on the specified incline."
+  },
+  "60335_mech_strength": {
+    "procedure": "1. Impact test: apply 0.5 J spring hammer blows to enclosure surfaces.\n2. Drop test (hand-held): drop from 70 cm onto a hardwood surface.\n3. Verify no damage that reduces creepage/clearance or exposes live parts.",
+    "equipment": [
+      "Spring impact hammer (0.5 J)",
+      "Drop test surface (hardwood on concrete)"
+    ],
+    "pass_criteria": "No cracking that exposes live parts or reduces creepage/clearance below limits. Dielectric strength still passes."
+  },
+  "60335_structure": {
+    "procedure": "1. Inspect internal construction: fasteners, routing of wiring, separation of circuits.\n2. Verify components are securely mounted and cannot loosen.\n3. Check that moving parts cannot damage wiring or create hazards.\n4. Verify adequate separation between live parts and accessible/metal parts.",
+    "equipment": [
+      "Visual inspection checklist",
+      "Feeler gauges",
+      "Dimensional measuring tools"
+    ],
+    "pass_criteria": "Construction meets the structural requirements of the standard. No accessible hazards under foreseeable misuse."
+  },
+  "60335_wiring": {
+    "procedure": "1. Inspect internal wiring: conductor sizing, insulation type, routing away from sharp edges/heat.\n2. Cord anchorage: apply pull force (30 N for light, 60 N for others) then torque; verify no displacement.\n3. Verify strain relief prevents pulling on internal terminations.",
+    "equipment": [
+      "Pull force tester",
+      "Torque wrench",
+      "Visual inspection tools"
+    ],
+    "pass_criteria": "Internal wiring correct gauge and insulation. Cord anchorage withstands pull/torque without displacement. No strain on internal connections."
+  },
+  "60335_earth": {
+    "procedure": "1. Measure resistance between the earth terminal and any accessible metal parts.\n2. Use a test current of 25 A (or per standard) at \u226412 V.\n3. Verify the resistance is low enough for effective earthing.",
+    "equipment": [
+      "Earth continuity tester (25 A, \u226412 V)",
+      "Milliohmmeter"
+    ],
+    "pass_criteria": "Earth continuity resistance \u22640.1 \u03a9 (for Class I appliances) between the earth pin and accessible metal."
+  },
+  "60335_clearance": {
+    "procedure": "1. Measure minimum creepage (along surfaces) and clearance (through air) distances between live parts of different voltage and accessible/earthed parts.\n2. Account for pollution degree and overvoltage category.\n3. Compare with the standard's minimum distance tables.",
+    "equipment": [
+      "Calibrated digital calipers",
+      "Feeler gauges",
+      "Measuring microscope"
+    ],
+    "pass_criteria": "All measured distances \u2265 minimum values required by the standard for the declared overvoltage category and pollution degree."
+  },
+  "60335_heat_fire": {
+    "procedure": "1. Ball-pressure test: apply a 20 N steel ball (5 mm dia.) to insulating material at 75 \u00b0C above max operating temp (min 125 \u00b0C) for 1 h; measure impression diameter.\n2. Glow-wire test: apply glow wire at 550 \u00b0C (or 650/750/850 \u00b0C depending on application) for 30 s.\n3. Verify no sustained ignition; tissue paper below does not ignite.",
+    "equipment": [
+      "Ball-pressure test apparatus (EN 60695-10-2)",
+      "Glow-wire test apparatus (EN 60695-11-1)",
+      "Steel ball (5 mm, 20 N)",
+      "Tissue paper",
+      "Timer"
+    ],
+    "pass_criteria": "Ball-pressure impression diameter \u22642 mm. Glow-wire: no sustained flame, burning drops do not ignite tissue paper, self-extinguishing within 30 s of glow wire removal."
+  },
+  "55032_conducted": {
+    "procedure": "1. Connect the EUT mains port to a LISN (Line Impedance Stabilisation Network, 50 \u00b5H/50 \u03a9).\n2. Place the EUT on a non-conductive table 40 cm from the vertical reference plane and 80 cm from the floor.\n3. Operate the EUT in the mode producing maximum emission.\n4. Sweep the receiver from 150 kHz to 30 MHz on both Line and Neutral.\n5. Measure quasi-peak (QP) and average detectors.",
+    "equipment": [
+      "EMI receiver or spectrum analyser (CISPR 16-1-1 compliant)",
+      "LISN (50 \u00b5H/50 \u03a9, EN 55016-1-2)",
+      "Limiter / transient limiter",
+      "50 \u03a9 coaxial cables"
+    ],
+    "pass_criteria": "Conducted disturbance voltage on mains port below Class A or Class B limits (per EN 55032 Table A.2/A.3). Class B: 66-56 dB\u00b5V QP, 56-46 dB\u00b5V avg (150 kHz-500 kHz), decreasing with frequency."
+  },
+  "55032_conducted_dc": {
+    "procedure": "1. For DC ports, telecom ports and network ports, use the appropriate coupling network (ISN or impedance probe).\n2. Measure conducted common-mode disturbance from 150 kHz to 30 MHz.\n3. Sweep on each accessible port >3 m cable length.",
+    "equipment": [
+      "EMI receiver (CISPR 16-1-1)",
+      "ISN (Impedance Stabilisation Network) or CDN",
+      "Limiter"
+    ],
+    "pass_criteria": "Conducted disturbance below the applicable limit for the port type per EN 55032."
+  },
+  "55032_radiated_low": {
+    "procedure": "1. Place the EUT on a turntable in a semi-anechoic chamber (SAC) or at an OATS.\n2. Use a broadband antenna (biconical/bilog) at 3 m or 10 m distance.\n3. Rotate the turntable 360\u00b0 and vary antenna height 1-4 m to find the maximum emission.\n4. Sweep the receiver from 30 MHz to 1 GHz using quasi-peak detector.\n5. Operate EUT in the mode producing maximum emission.",
+    "equipment": [
+      "Semi-anechoic chamber or OATS",
+      "EMI receiver (CISPR 16-1-1)",
+      "Bilog or biconical+log-periodic antenna",
+      "Antenna positioner (height scan)",
+      "Turntable"
+    ],
+    "pass_criteria": "Radiated emission below Class A or Class B limits per EN 55032 Table A.4/A.5. Class B (3 m): 40 dB\u00b5V/m at 30-230 MHz, 47 dB\u00b5V/m at 230-1000 MHz (QP)."
+  },
+  "55032_radiated_high": {
+    "procedure": "1. For EUTs with internal clock >108 MHz, measure above 1 GHz.\n2. Use a broadband horn antenna in an SAC or FAR.\n3. Sweep from 1 GHz to 6 GHz using peak detector (then QP if near limit).\n4. Vary table rotation and antenna height/polarisation for maximum.",
+    "equipment": [
+      "Semi-anechoic chamber or FAR",
+      "EMI receiver (CISPR 16-1-1)",
+      "Double-ridge horn antenna (1-18 GHz)",
+      "Turntable",
+      "Antenna positioner"
+    ],
+    "pass_criteria": "Radiated emission below the 1-6 GHz limits per EN 55032 (Class A: 56-60 dB\u00b5V/m; Class B: 50-54 dB\u00b5V/m average, varying with frequency band)."
+  },
+  "55014_conducted": {
+    "procedure": "1. Connect EUT mains port to an artificial mains network (V-network, 50 \u00b5H/50 \u03a9).\n2. Sweep receiver from 148 kHz to 30 MHz on Line and Neutral.\n3. Measure quasi-peak and average.\n4. For appliances with switching/regulators, also measure continuous disturbance.",
+    "equipment": [
+      "EMI receiver (CISPR 16-1-1)",
+      "Artificial mains network / V-network (50 \u00b5H/50 \u03a9)",
+      "Limiter"
+    ],
+    "pass_criteria": "Continuous conducted disturbance within EN 55014-1 Table 1 limits (e.g. 66-56 dB\u00b5V QP at 150-500 kHz, decreasing to 56-60 dB\u00b5V at 5-30 MHz)."
+  },
+  "55014_disturbance_power": {
+    "procedure": "1. Use the absorption clamp method per EN 55014-1 / CISPR 16-2-2.\n2. Clamp around the mains lead, slide along the cable to find maximum.\n3. Measure from 30 MHz to 300 MHz.\n4. Determine disturbance power by substitution.",
+    "equipment": [
+      "Absorption clamp (CISPR 16-1-3)",
+      "EMI receiver (CISPR 16-1-1)",
+      "Clutch/slide track for positioning"
+    ],
+    "pass_criteria": "Disturbance power within EN 55014-1 Table 2 limits (e.g. 45-55 dBpW QP, decreasing with frequency)."
+  },
+  "55014_clicks": {
+    "procedure": "1. Identify switching operations that produce discontinuous disturbance (thermostats, programmers, switches).\n2. Measure click amplitude and duration using quasi-peak detector.\n3. Determine click rate (N) and apply the higher allowable limit.\n4. Record the four highest clicks in the operating cycle.",
+    "equipment": [
+      "EMI receiver with click analyser (CISPR 16-1-1)",
+      "Artificial mains network",
+      "Click analyser / amplitude analyser"
+    ],
+    "pass_criteria": "Each click within the applicable limit (related to click rate N per EN 55014-1 Clause 4.2.3). Click duration \u2264200 ms; interval \u2265200 ms."
+  },
+  "61000_3_2_harmonics": {
+    "procedure": "1. Connect the EUT to a clean AC supply (distortion <0.9% at 50 Hz).\n2. Measure harmonic current up to the 40th harmonic using a harmonic analyser.\n3. Classify the equipment (Class A/B/C/D) based on type and power.\n4. Test at rated voltage; for variable loads, use the steady-state condition producing maximum harmonics.",
+    "equipment": [
+      "Power analyser with harmonic measurement (EN 61000-4-7 compliant)",
+      "Clean AC source (low distortion)",
+      "Current probe / shunt"
+    ],
+    "pass_criteria": "Harmonic currents within the Class A/B/C/D limits of EN 61000-3-2. E.g. Class A: 3rd harmonic \u22642.30 A, 5th \u22641.14 A, etc. Equipment <75 W is generally exempt (except lighting Class C/D)."
+  },
+  "61000_3_3_flicker": {
+    "procedure": "1. Connect the EUT to a clean AC supply with defined reference impedance (Zref).\n2. Measure voltage fluctuations on the AC mains.\n3. Calculate Pst (short-term flicker) over 10 min and Plt (long-term flicker) over 2 h.\n4. Record dmax (maximum relative voltage change), dc and d(t).",
+    "equipment": [
+      "Flickermeter (EN 61000-4-15 compliant)",
+      "Reference impedance network (EN 61000-3-3 Annex A)",
+      "Clean AC source"
+    ],
+    "pass_criteria": "Plt \u22641.0 (Pst \u22641.0 for observation period \u226410 min). dmax \u22644%, dc \u22643.3%, d(t) \u22643% for >200 ms."
+  },
+  "61000_4_2_esd": {
+    "procedure": "1. Apply electrostatic discharges using an ESD simulator.\n2. Contact discharge: \u00b14 kV to conductive accessible parts and coupling plane.\n3. Air discharge: \u00b18 kV to insulating surfaces and slots.\n4. Apply \u226510 single discharges at each point (positive and negative).\n5. Monitor EUT for functional degradation during and after discharge.",
+    "equipment": [
+      "ESD simulator / gun (EN 61000-4-2)",
+      "Ground reference plane (HCP)",
+      "Coupling planes (VCP) with bleed resistors",
+      "Insulating support (0.1 m)"
+    ],
+    "pass_criteria": "No loss of function, no unintended operation, no corruption of data. Performance criteria A (no degradation) or B (self-recovering) per the product standard."
+  },
+  "61000_4_3_radiated": {
+    "procedure": "1. Place the EUT in an anechoic chamber on a non-conductive table 0.8 m above the ground plane.\n2. Generate a uniform electromagnetic field using a signal generator, amplifier, and transmit antenna.\n3. Field uniformity verified within -0/+6 dB over a 1.5\u00d71.5 m area (or per standard).\n4. Sweep 80 MHz to 1 GHz at 3 V/m (residential) or 10 V/m (industrial), 80% AM at 1 kHz.\n5. Extend to 6 GHz where required (>1 GHz: test specific spot frequencies).",
+    "equipment": [
+      "Semi-anechoic chamber (SAC)",
+      "Signal generator + RF power amplifier",
+      "Transmit antenna (log-periodic / horn)",
+      "Field probe / field monitor",
+      "Isotropic field sensor"
+    ],
+    "pass_criteria": "No loss of function during the test. Performance criteria A (normal operation) or B (temporary degradation, self-recovering) per the product standard."
+  },
+  "61000_4_4_eft": {
+    "procedure": "1. Apply electrical fast transients (burst) to the EUT via a coupling/decoupling network (CDN).\n2. Power ports: \u00b12 kV at 5 kHz repetition rate (or per standard level).\n3. Signal/control ports >3 m: \u00b11 kV via capacitive coupling clamp.\n4. Apply for 2 min positive and 2 min negative on each line.\n5. Monitor EUT operation throughout.",
+    "equipment": [
+      "EFT/burst generator (EN 61000-4-4)",
+      "Coupling/decoupling network (CDN)",
+      "Capacitive coupling clamp",
+      "Ground reference plane"
+    ],
+    "pass_criteria": "No loss of function or corruption. Performance criteria A or B (self-recovering temporary degradation) per the product standard."
+  },
+  "61000_4_5_surge": {
+    "procedure": "1. Apply 1.2/50 \u00b5s voltage surges via a coupling/decoupling network to the mains port.\n2. Line-to-line (differential mode): \u00b11 kV (Level 2).\n3. Line-to-earth (common mode): \u00b12 kV (Level 3).\n4. Apply 5 positive and 5 negative surges at each phase angle (0\u00b0, 90\u00b0, 180\u00b0, 270\u00b0).\n5. Monitor EUT operation during and after surges.",
+    "equipment": [
+      "Combination wave generator (1.2/50 \u00b5s, EN 61000-4-5)",
+      "Coupling/decoupling network (CDN)",
+      "Phase shifter / synchronisation unit"
+    ],
+    "pass_criteria": "No loss of function, no damage. Performance criteria B (temporary degradation acceptable if self-recovering) per the product standard."
+  },
+  "61000_4_6_conducted": {
+    "procedure": "1. Inject conducted RF disturbance onto signal/DC ports using a coupling/decoupling network (CDN) or bulk current injection (BCI) clamp.\n2. Sweep 150 kHz to 80 MHz.\n3. Level: 3 V (residential) or 10 V (industrial), 80% AM at 1 kHz.\n4. Test each port with cables >3 m.\n5. Monitor EUT operation throughout the sweep.",
+    "equipment": [
+      "Signal generator + RF amplifier",
+      "Coupling/decoupling network (CDN) or EM clamp",
+      "Attenuator / 6 dB pad",
+      "RF voltmeter / current probe"
+    ],
+    "pass_criteria": "No loss of function. Performance criteria A (normal operation) per the product standard."
+  },
+  "61000_4_8_mag": {
+    "procedure": "1. Place the EUT in a uniform magnetic field generated by an induction coil.\n2. Apply 50 Hz / 60 Hz field at the specified level (3 A/m for residential, 30 A/m for industrial).\n3. Expose the EUT for at least 1 minute in each of 3 orthogonal orientations.\n4. Monitor EUT operation.",
+    "equipment": [
+      "Magnetic field induction coil (1\u00d71 m or 1\u00d71.26 m)",
+      "AC power source for coil",
+      "Magnetic field probe/meter"
+    ],
+    "pass_criteria": "No loss of function. Performance criteria A. Often only required for equipment susceptible to magnetic fields (CRT,Hall sensors, microphones, etc.)."
+  },
+  "61000_4_11_dips": {
+    "procedure": "1. Apply voltage dips and short interruptions to the EUT mains supply.\n2. 30% reduction for 25 periods (500 ms) \u2014 5 repetitions.\n3. 60% reduction for 10 periods (200 ms) \u2014 5 repetitions.\n4. 95% reduction (interruption) for 250 periods (5 s) \u2014 verify recovery.\n5. Synchronise dips at 0\u00b0 crossing. Monitor EUT operation.",
+    "equipment": [
+      "Voltage dip/interruption generator (EN 61000-4-11)",
+      "Power quality analyser / oscilloscope"
+    ],
+    "pass_criteria": "For 30%/60% dips: performance criteria B/C acceptable (may stop, must not be damaged, can be recovered by operator). For interruptions: criteria C acceptable (stop is OK, no damage)."
+  },
+  "328_max_power": {
+    "procedure": "1. Place the EUT in transmit mode at maximum duty cycle and highest power setting.\n2. Measure conducted output power using a power meter/spectrum analyser via a calibrated RF port.\n3. Add the maximum antenna gain to determine EIRP.\n4. If no test port: use radiated measurement in an anechoic chamber with substitution method (per EN 300 328 Annex).",
+    "equipment": [
+      "Spectrum analyser or RF power meter",
+      "Calibrated test antenna or conducted RF coupler",
+      "Anechoic chamber (for radiated method)",
+      "Reference substitution antenna"
+    ],
+    "pass_criteria": "Maximum EIRP \u226420 dBm (100 mW) per EN 300 328."
+  },
+  "328_psd": {
+    "procedure": "1. Measure the power spectral density (power per MHz bandwidth).\n2. Use the spectrum analyser with 1 MHz resolution bandwidth.\n3. Transmit at maximum power with widest modulation bandwidth.\n4. Record the maximum PSD across the occupied band.",
+    "equipment": [
+      "Spectrum analyser (1 MHz RBW)",
+      "RF test coupler or chamber"
+    ],
+    "pass_criteria": "PSD \u226410 dBm/MHz EIRP per EN 300 328."
+  },
+  "328_duty_cycle": {
+    "procedure": "1. Operate the EUT in transmit mode with typical traffic pattern.\n2. Measure the transmit duty cycle over a defined observation period.\n3. Determine accumulated transmit time and media utilisation.\n4. Verify compliance with adaptive frequency hopping or listen-before-talk requirements.",
+    "equipment": [
+      "Spectrum analyser (zero-span mode) or power meter",
+      "Logic analyser / RF detector (optional)"
+    ],
+    "pass_criteria": "Duty cycle and media utilisation comply with the limits/requirements in EN 300 328 (e.g. <10% or specific LBT thresholds for non-adaptive equipment)."
+  },
+  "328_freq": {
+    "procedure": "1. Measure the nominal centre frequency of the transmitted signal.\n2. Subject the EUT to environmental extremes (temperature: -20 to +55 \u00b0C; supply voltage extremes).\n3. Measure frequency drift under each condition.",
+    "equipment": [
+      "Frequency counter or spectrum analyser",
+      "Environmental chamber (temperature)",
+      "Variable power supply (voltage extremes)"
+    ],
+    "pass_criteria": "Centre frequency within the 2400-2483.5 MHz band. Frequency drift within the limits specified in EN 300 328 under all environmental conditions."
+  },
+  "328_bandwidth": {
+    "procedure": "1. Measure the 99% occupied bandwidth of the transmitted signal.\n2. Use the spectrum analyser with appropriate RBW/VBW.\n3. Verify the occupied bandwidth is within the permitted limits.",
+    "equipment": [
+      "Spectrum analyser (with occupied bandwidth measurement function)"
+    ],
+    "pass_criteria": "99% occupied bandwidth \u226420 MHz (for wideband FHSS: \u22645 MHz hop channel). Signal remains within 2400-2483.5 MHz."
+  },
+  "328_tx_spurious": {
+    "procedure": "1. Operate the EUT in transmit mode at maximum power.\n2. Sweep the spectrum analyser from 30 MHz to 12.75 GHz.\n3. Measure spurious emission levels in the spurious domain (outside the operating band).\n4. Use peak detector for pre-scan, then average/Quasi-Peak on identified emissions.",
+    "equipment": [
+      "Spectrum analyser (up to \u226512.75 GHz)",
+      "Test antenna or conducted coupler",
+      "Low-noise amplifier (optional)"
+    ],
+    "pass_criteria": "TX spurious emissions within EN 300 328 limits: \u2264-36 dBm/MHz (30 MHz - 1 GHz), \u2264-30 dBm/MHz (1-12.75 GHz) in restricted bands."
+  },
+  "328_rx_spurious": {
+    "procedure": "1. Operate the EUT in receive/idle mode (no transmission).\n2. Sweep the spectrum analyser from 30 MHz to 12.75 GHz.\n3. Measure spurious emission levels radiated or conducted from the receiver.",
+    "equipment": [
+      "Spectrum analyser (up to \u226512.75 GHz)",
+      "Test antenna or conducted coupler"
+    ],
+    "pass_criteria": "RX spurious emissions \u2264-57 dBm (conducted) or \u2264-47 dBm/MHz (radiated) per EN 300 328."
+  },
+  "328_blocking": {
+    "procedure": "1. Operate the EUT in receive mode with a wanted signal at a defined level (e.g. 3 dB above sensitivity).\n2. Inject an unwanted CW signal at specified offset frequencies.\n3. Increase the unwanted signal level until PER/CRC exceeds 10-24% (throughput drops).\n4. Repeat at multiple offset frequencies.",
+    "equipment": [
+      "Two signal generators",
+      "RF combiner",
+      "Wanted signal source (modulated)",
+      "PER/CRC measurement system"
+    ],
+    "pass_criteria": "Receiver blocking meets the adjacent channel and out-of-band rejection limits specified in EN 300 328."
+  },
+  "893_power": {
+    "procedure": "1. Measure EIRP for each operating channel and sub-band.\n2. Use conducted power measurement + antenna gain, or radiated substitution in a chamber.\n3. Verify TPC (transmit power control) reduces power where required (e.g. 5250-5350 MHz).",
+    "equipment": [
+      "Spectrum analyser or RF power meter",
+      "Anechoic chamber (radiated method)",
+      "Reference antenna for substitution"
+    ],
+    "pass_criteria": "EIRP within the sub-band limit (e.g. 200 mW 23 dBm for 5150-5250 MHz; 1 W 30 dBm for 5250-5350 MHz with TPC)."
+  },
+  "893_psd": {
+    "procedure": "1. Measure maximum PSD (dBm/MHz) in each operating sub-band.\n2. Use spectrum analyser with 1 MHz RBW.",
+    "equipment": [
+      "Spectrum analyser (1 MHz RBW)"
+    ],
+    "pass_criteria": "PSD within the sub-band limit per EN 301 893 (e.g. \u226410 dBm/MHz EIRP for some bands)."
+  },
+  "893_tx_unwanted": {
+    "procedure": "1. Operate EUT at maximum power in transmit mode.\n2. Sweep spurious emissions 30 MHz to 26 GHz.\n3. Measure out-of-band and spurious domain emissions.",
+    "equipment": [
+      "Spectrum analyser (up to \u226526 GHz)",
+      "Test antenna or conducted coupler"
+    ],
+    "pass_criteria": "TX unwanted emissions within the masks and limits specified in EN 301 893."
+  },
+  "893_rx_spurious": {
+    "procedure": "1. Operate EUT in receive mode.\n2. Sweep spurious emissions 30 MHz to 26 GHz.",
+    "equipment": [
+      "Spectrum analyser (up to \u226526 GHz)",
+      "Test antenna or conducted coupler"
+    ],
+    "pass_criteria": "RX spurious emissions within EN 301 893 limits."
+  },
+  "893_blocking": {
+    "procedure": "1. Apply wanted signal to receiver; inject unwanted CW signals at specified offsets.\n2. Measure PER/throughput threshold.\n3. Test at co-channel and adjacent channel offsets.",
+    "equipment": [
+      "Two signal generators",
+      "RF combiner",
+      "PER measurement system"
+    ],
+    "pass_criteria": "Adjacent channel selectivity and blocking meet EN 301 893 requirements."
+  },
+  "893_dfs": {
+    "procedure": "1. For equipment operating in 5250-5350 MHz or 5470-5725 MHz: simulate radar signals.\n2. Inject test radar patterns (per EN 301 893 Annex) at various frequencies.\n3. Verify the EUT detects the radar and vacates the channel within the specified time.\n4. Test channel-move time, detection probability and non-occupancy.",
+    "equipment": [
+      "Radar signal simulator",
+      "Signal generator",
+      "Spectrum analyser",
+      "Channel monitoring system"
+    ],
+    "pass_criteria": "DFS detects radar patterns with \u2265 specified probability. Channel move time \u226410 s. Channel unavailable period \u226530 min after radar detection."
+  },
+  "893_tpc": {
+    "procedure": "1. Verify transmit power control functionality.\n2. Measure maximum EIRP with TPC active and inactive.\n3. Confirm the device can reduce power by at least 3 dB when required.",
+    "equipment": [
+      "Spectrum analyser or power meter",
+      "Test coupler"
+    ],
+    "pass_criteria": "TPC reduces EIRP by \u22653 dB from maximum when required. Compliance with sub-band-specific TPC requirements."
+  },
+  "893_adaptivity": {
+    "procedure": "1. Verify channel access mechanism (listen-before-talk / frame-based equipment).\n2. Test that the EUT detects occupied channels and defers transmission.\n3. Measure channel occupancy time and hold-off behaviour.",
+    "equipment": [
+      "Signal generator (to simulate occupied channel)",
+      "Spectrum analyser",
+      "Timing measurement system"
+    ],
+    "pass_criteria": "Channel access mechanism complies with EN 301 893 adaptivity requirements (LBT thresholds, occupancy limits)."
+  },
+  "220_freq_error": {
+    "procedure": "1. Measure carrier centre frequency under nominal conditions.\n2. Subject to environmental extremes (temperature, supply voltage).\n3. Measure frequency error at each condition.",
+    "equipment": [
+      "Frequency counter or spectrum analyser",
+      "Environmental chamber",
+      "Variable power supply"
+    ],
+    "pass_criteria": "Frequency error within the permitted tolerance for the specific sub-band and channel spacing per EN 300 220."
+  },
+  "220_bandwidth": {
+    "procedure": "1. Measure 99% occupied bandwidth or 6 dB / 10 dB bandwidth of the modulated signal.",
+    "equipment": [
+      "Spectrum analyser (with bandwidth measurement function)"
+    ],
+    "pass_criteria": "Occupied bandwidth within the permitted channel width for the sub-band per EN 300 220."
+  },
+  "220_power": {
+    "procedure": "1. Measure conducted output power (or radiated ERP if no port).\n2. Calculate ERP/EIRP including antenna gain.\n3. Verify duty cycle limits where applicable.",
+    "equipment": [
+      "RF power meter or spectrum analyser",
+      "Test antenna / chamber (radiated)"
+    ],
+    "pass_criteria": "ERP/EIRP within the sub-band limit (e.g. 10 mW, 25 mW, 500 mW depending on band and duty cycle)."
+  },
+  "220_tx_spurious": {
+    "procedure": "1. Transmit at maximum power. Sweep 30 MHz to 1 GHz (or 12.75 GHz if applicable).\n2. Measure spurious domain emissions.",
+    "equipment": [
+      "Spectrum analyser",
+      "Test antenna or coupler"
+    ],
+    "pass_criteria": "TX spurious emissions within EN 300 220 limits (e.g. \u2264-36 dBm for 47-74 MHz, \u2264-54 dBm for 174-230 MHz, etc.)."
+  },
+  "220_rx_spurious": {
+    "procedure": "1. Operate EUT in receive mode. Sweep 30 MHz to 1 GHz.\n2. Measure spurious emissions from the receiver.",
+    "equipment": [
+      "Spectrum analyser",
+      "Test antenna or coupler"
+    ],
+    "pass_criteria": "RX spurious emissions within EN 300 220 limits (e.g. \u2264-57 dBm \u22641 GHz, \u2264-47 dBm >1 GHz)."
+  },
+  "220_blocking": {
+    "procedure": "1. Apply wanted signal to receiver at defined sensitivity level.\n2. Inject unwanted CW signal at adjacent and out-of-band frequencies.\n3. Measure rejection performance.",
+    "equipment": [
+      "Two signal generators",
+      "RF combiner",
+      "PER/BER measurement"
+    ],
+    "pass_criteria": "Receiver blocking meets the rejection limits per EN 300 220 for the relevant category."
+  },
+  "220_freq_stability": {
+    "procedure": "1. Measure centre frequency at nominal, then at temperature extremes (-20 to +55 \u00b0C or per declared range).\n2. Measure at supply voltage extremes.\n3. Calculate total frequency drift.",
+    "equipment": [
+      "Frequency counter / spectrum analyser",
+      "Environmental chamber",
+      "Variable power supply"
+    ],
+    "pass_criteria": "Frequency stability within the permitted tolerance under all environmental conditions per EN 300 220."
+  },
+  "62479_power": {
+    "procedure": "1. Measure total radiated power (TRP) or maximum EIRP of the radio.\n2. If \u226420 mW at all times and the device is held >20 cm from the body, it qualifies for the low-power exclusion.\n3. Document the power measurement and distance of use.\n4. No further RF exposure testing required.",
+    "equipment": [
+      "RF power measurement system (conducted or radiated TRP)",
+      "Calibrated antenna / chamber"
+    ],
+    "pass_criteria": "Total radiated power \u226420 mW (13 dBm) \u2192 exemption from SAR/distance assessment per EN 62479/EN 50663."
+  },
+  "62479_sar": {
+    "procedure": "1. For body-worn or close-proximity devices >20 mW: perform SAR measurement.\n2. Use a phantom (head or flat/body) filled with tissue-equivalent liquid.\n3. Scan the electric field within the phantom using a robot-mounted probe.\n4. Measure SAR at the declared operating power and worst-case channel(s).\n5. Test all applicable frequencies and configurations (head, body, limb).",
+    "equipment": [
+      "SAR measurement system (robotic E-field probe)",
+      "Head/body phantoms",
+      "Tissue-equivalent liquid",
+      "Tissue dielectric parametric measurement kit",
+      "DASY or equivalent SAR system"
+    ],
+    "pass_criteria": "SAR \u22642.0 W/kg (10 g averaged) for head/body (EU limits). \u22644.0 W/kg for limbs. Must be tested by an accredited SAR laboratory."
+  },
+  "62479_distance": {
+    "procedure": "1. For devices used >20 cm from the body with power >20 mW: calculate the minimum safe distance using EN 62311 distance-based method.\n2. Determine the exclusion zone based on EIRP and frequency.\n3. Verify the intended use distance exceeds the calculated exclusion zone.\n4. If the exclusion zone cannot be met, SAR testing is required instead.",
+    "equipment": [
+      "RF power measurement (EIRP)",
+      "Calculation per EN 62311 / EN 62479 distance formulas"
+    ],
+    "pass_criteria": "Minimum use distance \u2265 calculated exclusion zone distance. Documented compliance with ICNIRP/council limits at the intended use distance."
+  },
+  "489_conducted": {
+    "procedure": "1. Connect the EUT DC/power port to an artificial mains network or DC LISN.\n2. Sweep conducted emission 150 kHz to 30 MHz.\n3. Measure quasi-peak and average.",
+    "equipment": [
+      "EMI receiver (CISPR 16-1-1)",
+      "DC LISN or artificial mains network",
+      "Limiter"
+    ],
+    "pass_criteria": "Conducted emission below EN 301 489-1 limits (typically same as EN 55032 Class A/B)."
+  },
+  "489_conducted_mains": {
+    "procedure": "1. Connect AC mains port to LISN (50 \u00b5H/50 \u03a9).\n2. Sweep conducted emission 150 kHz to 30 MHz on L and N.\n3. Measure quasi-peak and average.",
+    "equipment": [
+      "EMI receiver (CISPR 16-1-1)",
+      "LISN (50 \u00b5H/50 \u03a9)",
+      "Limiter"
+    ],
+    "pass_criteria": "Conducted emission below EN 301 489-1 limits for AC mains port."
+  },
+  "489_radiated": {
+    "procedure": "1. Measure radiated emission in standby/receive mode and dedicated Tx mode.\n2. Use anechoic chamber, 3 m or 10 m, antenna 30 MHz to 6 GHz.\n3. Rotate table and scan antenna height for maximum.",
+    "equipment": [
+      "Semi-anechoic chamber",
+      "EMI receiver",
+      "Broadband antenna (bilog + horn)",
+      "Turntable",
+      "Antenna positioner"
+    ],
+    "pass_criteria": "Radiated spurious emission below EN 301 489-1 limits in both standby and Tx modes."
+  },
+  "55014_2_esd": {
+    "procedure": "1. Apply electrostatic discharges using an ESD simulator.\n2. Contact discharge: \u00b14 kV to conductive accessible parts and coupling plane.\n3. Air discharge: \u00b18 kV to insulating surfaces and slots.\n4. Apply \u226510 single discharges at each point (positive and negative).\n5. Monitor EUT for functional degradation during and after discharge.",
+    "equipment": [
+      "ESD simulator / gun (EN 61000-4-2)",
+      "Ground reference plane (HCP)",
+      "Coupling planes (VCP) with bleed resistors",
+      "Insulating support (0.1 m)"
+    ],
+    "pass_criteria": "No loss of function, no unintended operation, no corruption of data. Performance criteria A (no degradation) or B (self-recovering) per the product standard."
+  },
+  "55014_2_radiated": {
+    "procedure": "1. Place the EUT in an anechoic chamber on a non-conductive table 0.8 m above the ground plane.\n2. Generate a uniform electromagnetic field using a signal generator, amplifier, and transmit antenna.\n3. Field uniformity verified within -0/+6 dB over a 1.5\u00d71.5 m area (or per standard).\n4. Sweep 80 MHz to 1 GHz at 3 V/m (residential) or 10 V/m (industrial), 80% AM at 1 kHz.\n5. Extend to 6 GHz where required (>1 GHz: test specific spot frequencies).",
+    "equipment": [
+      "Semi-anechoic chamber (SAC)",
+      "Signal generator + RF power amplifier",
+      "Transmit antenna (log-periodic / horn)",
+      "Field probe / field monitor",
+      "Isotropic field sensor"
+    ],
+    "pass_criteria": "No loss of function during the test. Performance criteria A (normal operation) or B (temporary degradation, self-recovering) per the product standard."
+  },
+  "55014_2_eft": {
+    "procedure": "1. Apply electrical fast transients (burst) to the EUT via a coupling/decoupling network (CDN).\n2. Power ports: \u00b12 kV at 5 kHz repetition rate (or per standard level).\n3. Signal/control ports >3 m: \u00b11 kV via capacitive coupling clamp.\n4. Apply for 2 min positive and 2 min negative on each line.\n5. Monitor EUT operation throughout.",
+    "equipment": [
+      "EFT/burst generator (EN 61000-4-4)",
+      "Coupling/decoupling network (CDN)",
+      "Capacitive coupling clamp",
+      "Ground reference plane"
+    ],
+    "pass_criteria": "No loss of function or corruption. Performance criteria A or B (self-recovering temporary degradation) per the product standard."
+  },
+  "55014_2_surge": {
+    "procedure": "1. Apply 1.2/50 \u00b5s voltage surges via a coupling/decoupling network to the mains port.\n2. Line-to-line (differential mode): \u00b11 kV (Level 2).\n3. Line-to-earth (common mode): \u00b12 kV (Level 3).\n4. Apply 5 positive and 5 negative surges at each phase angle (0\u00b0, 90\u00b0, 180\u00b0, 270\u00b0).\n5. Monitor EUT operation during and after surges.",
+    "equipment": [
+      "Combination wave generator (1.2/50 \u00b5s, EN 61000-4-5)",
+      "Coupling/decoupling network (CDN)",
+      "Phase shifter / synchronisation unit"
+    ],
+    "pass_criteria": "No loss of function, no damage. Performance criteria B (temporary degradation acceptable if self-recovering) per the product standard."
+  },
+  "55014_2_conducted": {
+    "procedure": "1. Inject conducted RF disturbance onto signal/DC ports using a coupling/decoupling network (CDN) or bulk current injection (BCI) clamp.\n2. Sweep 150 kHz to 80 MHz.\n3. Level: 3 V (residential) or 10 V (industrial), 80% AM at 1 kHz.\n4. Test each port with cables >3 m.\n5. Monitor EUT operation throughout the sweep.",
+    "equipment": [
+      "Signal generator + RF amplifier",
+      "Coupling/decoupling network (CDN) or EM clamp",
+      "Attenuator / 6 dB pad",
+      "RF voltmeter / current probe"
+    ],
+    "pass_criteria": "No loss of function. Performance criteria A (normal operation) per the product standard."
+  },
+  "55014_2_dips": {
+    "procedure": "1. Apply voltage dips and short interruptions to the EUT mains supply.\n2. 30% reduction for 25 periods (500 ms) \u2014 5 repetitions.\n3. 60% reduction for 10 periods (200 ms) \u2014 5 repetitions.\n4. 95% reduction (interruption) for 250 periods (5 s) \u2014 verify recovery.\n5. Synchronise dips at 0\u00b0 crossing. Monitor EUT operation.",
+    "equipment": [
+      "Voltage dip/interruption generator (EN 61000-4-11)",
+      "Power quality analyser / oscilloscope"
+    ],
+    "pass_criteria": "For 30%/60% dips: performance criteria B/C acceptable (may stop, must not be damaged, can be recovered by operator). For interruptions: criteria C acceptable (stop is OK, no damage)."
+  },
+  "gen_imm_esd": {
+    "procedure": "1. Apply electrostatic discharges using an ESD simulator.\n2. Contact discharge: \u00b14 kV to conductive accessible parts and coupling plane.\n3. Air discharge: \u00b18 kV to insulating surfaces and slots.\n4. Apply \u226510 single discharges at each point (positive and negative).\n5. Monitor EUT for functional degradation during and after discharge.",
+    "equipment": [
+      "ESD simulator / gun (EN 61000-4-2)",
+      "Ground reference plane (HCP)",
+      "Coupling planes (VCP) with bleed resistors",
+      "Insulating support (0.1 m)"
+    ],
+    "pass_criteria": "No loss of function, no unintended operation, no corruption of data. Performance criteria A (no degradation) or B (self-recovering) per the product standard."
+  },
+  "gen_imm_radiated": {
+    "procedure": "1. Place the EUT in an anechoic chamber on a non-conductive table 0.8 m above the ground plane.\n2. Generate a uniform electromagnetic field using a signal generator, amplifier, and transmit antenna.\n3. Field uniformity verified within -0/+6 dB over a 1.5\u00d71.5 m area (or per standard).\n4. Sweep 80 MHz to 1 GHz at 3 V/m (residential) or 10 V/m (industrial), 80% AM at 1 kHz.\n5. Extend to 6 GHz where required (>1 GHz: test specific spot frequencies).",
+    "equipment": [
+      "Semi-anechoic chamber (SAC)",
+      "Signal generator + RF power amplifier",
+      "Transmit antenna (log-periodic / horn)",
+      "Field probe / field monitor",
+      "Isotropic field sensor"
+    ],
+    "pass_criteria": "No loss of function during the test. Performance criteria A (normal operation) or B (temporary degradation, self-recovering) per the product standard."
+  },
+  "gen_imm_eft": {
+    "procedure": "1. Apply electrical fast transients (burst) to the EUT via a coupling/decoupling network (CDN).\n2. Power ports: \u00b12 kV at 5 kHz repetition rate (or per standard level).\n3. Signal/control ports >3 m: \u00b11 kV via capacitive coupling clamp.\n4. Apply for 2 min positive and 2 min negative on each line.\n5. Monitor EUT operation throughout.",
+    "equipment": [
+      "EFT/burst generator (EN 61000-4-4)",
+      "Coupling/decoupling network (CDN)",
+      "Capacitive coupling clamp",
+      "Ground reference plane"
+    ],
+    "pass_criteria": "No loss of function or corruption. Performance criteria A or B (self-recovering temporary degradation) per the product standard."
+  },
+  "gen_imm_surge": {
+    "procedure": "1. Apply 1.2/50 \u00b5s voltage surges via a coupling/decoupling network to the mains port.\n2. Line-to-line (differential mode): \u00b11 kV (Level 2).\n3. Line-to-earth (common mode): \u00b12 kV (Level 3).\n4. Apply 5 positive and 5 negative surges at each phase angle (0\u00b0, 90\u00b0, 180\u00b0, 270\u00b0).\n5. Monitor EUT operation during and after surges.",
+    "equipment": [
+      "Combination wave generator (1.2/50 \u00b5s, EN 61000-4-5)",
+      "Coupling/decoupling network (CDN)",
+      "Phase shifter / synchronisation unit"
+    ],
+    "pass_criteria": "No loss of function, no damage. Performance criteria B (temporary degradation acceptable if self-recovering) per the product standard."
+  },
+  "gen_imm_conducted": {
+    "procedure": "1. Inject conducted RF disturbance onto signal/DC ports using a coupling/decoupling network (CDN) or bulk current injection (BCI) clamp.\n2. Sweep 150 kHz to 80 MHz.\n3. Level: 3 V (residential) or 10 V (industrial), 80% AM at 1 kHz.\n4. Test each port with cables >3 m.\n5. Monitor EUT operation throughout the sweep.",
+    "equipment": [
+      "Signal generator + RF amplifier",
+      "Coupling/decoupling network (CDN) or EM clamp",
+      "Attenuator / 6 dB pad",
+      "RF voltmeter / current probe"
+    ],
+    "pass_criteria": "No loss of function. Performance criteria A (normal operation) per the product standard."
+  },
+  "gen_imm_dips": {
+    "procedure": "1. Apply voltage dips and short interruptions to the EUT mains supply.\n2. 30% reduction for 25 periods (500 ms) \u2014 5 repetitions.\n3. 60% reduction for 10 periods (200 ms) \u2014 5 repetitions.\n4. 95% reduction (interruption) for 250 periods (5 s) \u2014 verify recovery.\n5. Synchronise dips at 0\u00b0 crossing. Monitor EUT operation.",
+    "equipment": [
+      "Voltage dip/interruption generator (EN 61000-4-11)",
+      "Power quality analyser / oscilloscope"
+    ],
+    "pass_criteria": "For 30%/60% dips: performance criteria B/C acceptable (may stop, must not be damaged, can be recovered by operator). For interruptions: criteria C acceptable (stop is OK, no damage)."
+  },
+  "generic_conducted": {
+    "procedure": "1. Connect the EUT mains port to a LISN (Line Impedance Stabilisation Network, 50 \u00b5H/50 \u03a9).\n2. Place the EUT on a non-conductive table 40 cm from the vertical reference plane and 80 cm from the floor.\n3. Operate the EUT in the mode producing maximum emission.\n4. Sweep the receiver from 150 kHz to 30 MHz on both Line and Neutral.\n5. Measure quasi-peak (QP) and average detectors.",
+    "equipment": [
+      "EMI receiver or spectrum analyser (CISPR 16-1-1 compliant)",
+      "LISN (50 \u00b5H/50 \u03a9, EN 55016-1-2)",
+      "Limiter / transient limiter",
+      "50 \u03a9 coaxial cables"
+    ],
+    "pass_criteria": "Conducted disturbance voltage on mains port below Class A or Class B limits (per EN 55032 Table A.2/A.3). Class B: 66-56 dB\u00b5V QP, 56-46 dB\u00b5V avg (150 kHz-500 kHz), decreasing with frequency."
+  },
+  "generic_radiated": {
+    "procedure": "1. Place the EUT on a turntable in a semi-anechoic chamber (SAC) or at an OATS.\n2. Use a broadband antenna (biconical/bilog) at 3 m or 10 m distance.\n3. Rotate the turntable 360\u00b0 and vary antenna height 1-4 m to find the maximum emission.\n4. Sweep the receiver from 30 MHz to 1 GHz using quasi-peak detector.\n5. Operate EUT in the mode producing maximum emission.",
+    "equipment": [
+      "Semi-anechoic chamber or OATS",
+      "EMI receiver (CISPR 16-1-1)",
+      "Bilog or biconical+log-periodic antenna",
+      "Antenna positioner (height scan)",
+      "Turntable"
+    ],
+    "pass_criteria": "Radiated emission below Class A or Class B limits per EN 55032 Table A.4/A.5. Class B (3 m): 40 dB\u00b5V/m at 30-230 MHz, 47 dB\u00b5V/m at 230-1000 MHz (QP)."
+  },
+  "generic_harmonics": {
+    "procedure": "1. Connect the EUT to a clean AC supply (distortion <0.9% at 50 Hz).\n2. Measure harmonic current up to the 40th harmonic using a harmonic analyser.\n3. Classify the equipment (Class A/B/C/D) based on type and power.\n4. Test at rated voltage; for variable loads, use the steady-state condition producing maximum harmonics.",
+    "equipment": [
+      "Power analyser with harmonic measurement (EN 61000-4-7 compliant)",
+      "Clean AC source (low distortion)",
+      "Current probe / shunt"
+    ],
+    "pass_criteria": "Harmonic currents within the Class A/B/C/D limits of EN 61000-3-2. E.g. Class A: 3rd harmonic \u22642.30 A, 5th \u22641.14 A, etc. Equipment <75 W is generally exempt (except lighting Class C/D)."
+  },
+  "489_esd": {
+    "procedure": "1. Apply electrostatic discharges using an ESD simulator.\n2. Contact discharge: \u00b14 kV to conductive accessible parts and coupling plane.\n3. Air discharge: \u00b18 kV to insulating surfaces and slots.\n4. Apply \u226510 single discharges at each point (positive and negative).\n5. Monitor EUT for functional degradation during and after discharge.",
+    "equipment": [
+      "ESD simulator / gun (EN 61000-4-2)",
+      "Ground reference plane (HCP)",
+      "Coupling planes (VCP) with bleed resistors",
+      "Insulating support (0.1 m)"
+    ],
+    "pass_criteria": "No loss of function, no unintended operation, no corruption of data. Performance criteria A (no degradation) or B (self-recovering) per the product standard."
+  },
+  "489_radiated_imm": {
+    "procedure": "1. Place the EUT in an anechoic chamber on a non-conductive table 0.8 m above the ground plane.\n2. Generate a uniform electromagnetic field using a signal generator, amplifier, and transmit antenna.\n3. Field uniformity verified within -0/+6 dB over a 1.5\u00d71.5 m area (or per standard).\n4. Sweep 80 MHz to 1 GHz at 3 V/m (residential) or 10 V/m (industrial), 80% AM at 1 kHz.\n5. Extend to 6 GHz where required (>1 GHz: test specific spot frequencies).",
+    "equipment": [
+      "Semi-anechoic chamber (SAC)",
+      "Signal generator + RF power amplifier",
+      "Transmit antenna (log-periodic / horn)",
+      "Field probe / field monitor",
+      "Isotropic field sensor"
+    ],
+    "pass_criteria": "No loss of function during the test. Performance criteria A (normal operation) or B (temporary degradation, self-recovering) per the product standard."
+  },
+  "489_eft": {
+    "procedure": "1. Apply electrical fast transients (burst) to the EUT via a coupling/decoupling network (CDN).\n2. Power ports: \u00b12 kV at 5 kHz repetition rate (or per standard level).\n3. Signal/control ports >3 m: \u00b11 kV via capacitive coupling clamp.\n4. Apply for 2 min positive and 2 min negative on each line.\n5. Monitor EUT operation throughout.",
+    "equipment": [
+      "EFT/burst generator (EN 61000-4-4)",
+      "Coupling/decoupling network (CDN)",
+      "Capacitive coupling clamp",
+      "Ground reference plane"
+    ],
+    "pass_criteria": "No loss of function or corruption. Performance criteria A or B (self-recovering temporary degradation) per the product standard."
+  },
+  "489_surge": {
+    "procedure": "1. Apply 1.2/50 \u00b5s voltage surges via a coupling/decoupling network to the mains port.\n2. Line-to-line (differential mode): \u00b11 kV (Level 2).\n3. Line-to-earth (common mode): \u00b12 kV (Level 3).\n4. Apply 5 positive and 5 negative surges at each phase angle (0\u00b0, 90\u00b0, 180\u00b0, 270\u00b0).\n5. Monitor EUT operation during and after surges.",
+    "equipment": [
+      "Combination wave generator (1.2/50 \u00b5s, EN 61000-4-5)",
+      "Coupling/decoupling network (CDN)",
+      "Phase shifter / synchronisation unit"
+    ],
+    "pass_criteria": "No loss of function, no damage. Performance criteria B (temporary degradation acceptable if self-recovering) per the product standard."
+  },
+  "489_conducted_imm": {
+    "procedure": "1. Inject conducted RF disturbance onto signal/DC ports using a coupling/decoupling network (CDN) or bulk current injection (BCI) clamp.\n2. Sweep 150 kHz to 80 MHz.\n3. Level: 3 V (residential) or 10 V (industrial), 80% AM at 1 kHz.\n4. Test each port with cables >3 m.\n5. Monitor EUT operation throughout the sweep.",
+    "equipment": [
+      "Signal generator + RF amplifier",
+      "Coupling/decoupling network (CDN) or EM clamp",
+      "Attenuator / 6 dB pad",
+      "RF voltmeter / current probe"
+    ],
+    "pass_criteria": "No loss of function. Performance criteria A (normal operation) per the product standard."
+  },
+  "489_dips": {
+    "procedure": "1. Apply voltage dips and short interruptions to the EUT mains supply.\n2. 30% reduction for 25 periods (500 ms) \u2014 5 repetitions.\n3. 60% reduction for 10 periods (200 ms) \u2014 5 repetitions.\n4. 95% reduction (interruption) for 250 periods (5 s) \u2014 verify recovery.\n5. Synchronise dips at 0\u00b0 crossing. Monitor EUT operation.",
+    "equipment": [
+      "Voltage dip/interruption generator (EN 61000-4-11)",
+      "Power quality analyser / oscilloscope"
+    ],
+    "pass_criteria": "For 30%/60% dips: performance criteria B/C acceptable (may stop, must not be damaged, can be recovered by operator). For interruptions: criteria C acceptable (stop is OK, no damage)."
+  },
+  "62841_marking": {
+    "procedure": "1. Inspect the rating plate for: rated voltage, frequency, power input, manufacturer, model/type.\n2. Verify required warnings are present (e.g. 'Disconnect before cleaning', IP rating if declared).\n3. Rub test: mark with water for 15 s then petroleum spirit for 15 s \u2014 verify legibility.",
+    "equipment": [
+      "Visual inspection checklist",
+      "Cloth + water",
+      "Cloth + petroleum spirit"
+    ],
+    "pass_criteria": "All required markings present and legible after rubbing. Instructions provided with the appliance."
+  },
+  "62841_shock": {
+    "procedure": "1. Use the IEC 61032 test finger (probe B) to probe all openings.\n2. Apply the finger with up to 20 N force.\n3. Verify no live parts (including parts \u226424 V if high impedance) are accessible.\n4. For openings >20 mm, also use the small test probe (probe 13).",
+    "equipment": [
+      "Jointed test finger (IEC 61032 probe B)",
+      "Small test probe (probe 13)",
+      "Force gauge"
+    ],
+    "pass_criteria": "No live parts accessible to the test finger/probe."
+  },
+  "62841_heating": {
+    "procedure": "1. Operate the appliance under normal conditions at 1.06\u00d7 rated voltage (worst case for heating) until steady state.\n2. Attach thermocouples to windings, accessible parts, internal wiring, and surrounding surfaces.\n3. Record ambient temperature (20 \u00b15 \u00b0C).\n4. Calculate temperature rises above ambient and compare to the standard limits.",
+    "equipment": [
+      "Thermocouples + data logger",
+      "Variable AC supply",
+      "Resistance measuring bridge (for winding resistance method)",
+      "Ambient temperature monitor"
+    ],
+    "pass_criteria": "Temperature rises do not exceed the limits in Table 3 of EN 60335-1 for the applicable material/component class (T-points)."
+  },
+  "62841_leakage": {
+    "procedure": "1. At operating temperature (immediately after heating test), measure leakage current between live parts and accessible metal.\n2. Use the standard measuring circuit (RC network simulating body impedance).\n3. Test at 1.06\u00d7 rated voltage.\n4. Immediately after leakage test, perform electric strength (hi-pot) test at the specified voltage for 60 s.",
+    "equipment": [
+      "Leakage current tester",
+      "Variable AC supply at 1.06\u00d7 rated voltage",
+      "Dielectric strength / hi-pot tester"
+    ],
+    "pass_criteria": "Leakage current \u2264 limit (0.25-0.75 mA depending on class). Dielectric strength test passed \u2014 no breakdown."
+  },
+  "62841_moisture": {
+    "procedure": "1. Spillage test: pour 200 mL water onto surfaces where liquid could accumulate; verify no ingress affecting safety.\n2. IP test: if an IP rating is declared, test per EN 60529 (e.g. IPX4 splash nozzle).\n3. Damp heat: expose to 93% RH at 20-30 \u00b0C for 48 h, then immediately measure leakage current and electric strength.",
+    "equipment": [
+      "Spillage apparatus",
+      "IP test equipment (per EN 60529)",
+      "Humidity chamber (93% RH)",
+      "Leakage current + hi-pot tester"
+    ],
+    "pass_criteria": "No liquid ingress affecting safety. After damp heat, leakage current \u2264 limit and electric strength test passes."
+  },
+  "62841_abnormal": {
+    "procedure": "1. Identify and apply abnormal operating conditions one at a time: stalled motor, shorted thermostat, blocked ventilation, locked moving parts, shorted capacitor, open thermal cut-out.\n2. Operate at rated voltage until steady state or until a protective device operates.\n3. Monitor for fire, smoke, flame, or temperature exceeding limits.\n4. After the test, verify dielectric strength and that insulation is not impaired.",
+    "equipment": [
+      "Thermocouples + data logger",
+      "Variable AC supply",
+      "Motor lock / fault injection tools",
+      "Fire detection (tissue paper indicator)"
+    ],
+    "pass_criteria": "No fire or flame. Temperature of non-metallic parts supporting live parts does not exceed limits. No loss of insulation. Protective devices function correctly."
+  },
+  "62841_mechanical": {
+    "procedure": "1. Impact test: apply 0.5 J spring hammer blows to enclosure surfaces.\n2. Drop test (hand-held): drop from 70 cm onto a hardwood surface.\n3. Verify no damage that reduces creepage/clearance or exposes live parts.",
+    "equipment": [
+      "Spring impact hammer (0.5 J)",
+      "Drop test surface (hardwood on concrete)"
+    ],
+    "pass_criteria": "No cracking that exposes live parts or reduces creepage/clearance below limits. Dielectric strength still passes."
+  },
+  "62841_earth": {
+    "procedure": "1. Measure resistance between the earth terminal and any accessible metal parts.\n2. Use a test current of 25 A (or per standard) at \u226412 V.\n3. Verify the resistance is low enough for effective earthing.",
+    "equipment": [
+      "Earth continuity tester (25 A, \u226412 V)",
+      "Milliohmmeter"
+    ],
+    "pass_criteria": "Earth continuity resistance \u22640.1 \u03a9 (for Class I appliances) between the earth pin and accessible metal."
+  },
+  "62841_clearance": {
+    "procedure": "1. Measure minimum creepage (along surfaces) and clearance (through air) distances between live parts of different voltage and accessible/earthed parts.\n2. Account for pollution degree and overvoltage category.\n3. Compare with the standard's minimum distance tables.",
+    "equipment": [
+      "Calibrated digital calipers",
+      "Feeler gauges",
+      "Measuring microscope"
+    ],
+    "pass_criteria": "All measured distances \u2265 minimum values required by the standard for the declared overvoltage category and pollution degree."
+  },
+  "62841_heat_fire": {
+    "procedure": "1. Ball-pressure test: apply a 20 N steel ball (5 mm dia.) to insulating material at 75 \u00b0C above max operating temp (min 125 \u00b0C) for 1 h; measure impression diameter.\n2. Glow-wire test: apply glow wire at 550 \u00b0C (or 650/750/850 \u00b0C depending on application) for 30 s.\n3. Verify no sustained ignition; tissue paper below does not ignite.",
+    "equipment": [
+      "Ball-pressure test apparatus (EN 60695-10-2)",
+      "Glow-wire test apparatus (EN 60695-11-1)",
+      "Steel ball (5 mm, 20 N)",
+      "Tissue paper",
+      "Timer"
+    ],
+    "pass_criteria": "Ball-pressure impression diameter \u22642 mm. Glow-wire: no sustained flame, burning drops do not ignite tissue paper, self-extinguishing within 30 s of glow wire removal."
+  },
+  "60598_shock": {
+    "procedure": "1. Use the IEC 61032 test finger (probe B) to probe all openings.\n2. Apply the finger with up to 20 N force.\n3. Verify no live parts (including parts \u226424 V if high impedance) are accessible.\n4. For openings >20 mm, also use the small test probe (probe 13).",
+    "equipment": [
+      "Jointed test finger (IEC 61032 probe B)",
+      "Small test probe (probe 13)",
+      "Force gauge"
+    ],
+    "pass_criteria": "No live parts accessible to the test finger/probe."
+  },
+  "60598_earth": {
+    "procedure": "1. Measure resistance between the earth terminal and any accessible metal parts.\n2. Use a test current of 25 A (or per standard) at \u226412 V.\n3. Verify the resistance is low enough for effective earthing.",
+    "equipment": [
+      "Earth continuity tester (25 A, \u226412 V)",
+      "Milliohmmeter"
+    ],
+    "pass_criteria": "Earth continuity resistance \u22640.1 \u03a9 (for Class I appliances) between the earth pin and accessible metal."
+  },
+  "60598_insulation": {
+    "procedure": "1. Identify the insulation barrier to test (e.g. mains to SELV, mains to accessible).\n2. Short together all terminals on each side of the barrier.\n3. Apply the specified test voltage (e.g. 1500 V AC for basic insulation mains\u2192accessible; verify against Table for the working voltage).\n4. Ramp to full voltage and hold for 60 seconds.\n5. Monitor for breakdown (flashover) or excessive leakage current.",
+    "equipment": [
+      "Dielectric strength / hi-pot tester (AC/DC)",
+      "Insulation tester"
+    ],
+    "pass_criteria": "No dielectric breakdown or flashover during the 60-second test. Leakage current below the limit specified by the standard."
+  },
+  "60598_heat_fire": {
+    "procedure": "1. Ball-pressure test: apply a 20 N steel ball (5 mm dia.) to insulating material at 75 \u00b0C above max operating temp (min 125 \u00b0C) for 1 h; measure impression diameter.\n2. Glow-wire test: apply glow wire at 550 \u00b0C (or 650/750/850 \u00b0C depending on application) for 30 s.\n3. Verify no sustained ignition; tissue paper below does not ignite.",
+    "equipment": [
+      "Ball-pressure test apparatus (EN 60695-10-2)",
+      "Glow-wire test apparatus (EN 60695-11-1)",
+      "Steel ball (5 mm, 20 N)",
+      "Tissue paper",
+      "Timer"
+    ],
+    "pass_criteria": "Ball-pressure impression diameter \u22642 mm. Glow-wire: no sustained flame, burning drops do not ignite tissue paper, self-extinguishing within 30 s of glow wire removal."
+  },
+  "60598_ip": {
+    "procedure": "1. Spillage test: pour 200 mL water onto surfaces where liquid could accumulate; verify no ingress affecting safety.\n2. IP test: if an IP rating is declared, test per EN 60529 (e.g. IPX4 splash nozzle).\n3. Damp heat: expose to 93% RH at 20-30 \u00b0C for 48 h, then immediately measure leakage current and electric strength.",
+    "equipment": [
+      "Spillage apparatus",
+      "IP test equipment (per EN 60529)",
+      "Humidity chamber (93% RH)",
+      "Leakage current + hi-pot tester"
+    ],
+    "pass_criteria": "No liquid ingress affecting safety. After damp heat, leakage current \u2264 limit and electric strength test passes."
+  },
+  "60598_thermal": {
+    "procedure": "1. Operate the appliance under normal conditions at 1.06\u00d7 rated voltage (worst case for heating) until steady state.\n2. Attach thermocouples to windings, accessible parts, internal wiring, and surrounding surfaces.\n3. Record ambient temperature (20 \u00b15 \u00b0C).\n4. Calculate temperature rises above ambient and compare to the standard limits.",
+    "equipment": [
+      "Thermocouples + data logger",
+      "Variable AC supply",
+      "Resistance measuring bridge (for winding resistance method)",
+      "Ambient temperature monitor"
+    ],
+    "pass_criteria": "Temperature rises do not exceed the limits in Table 3 of EN 60335-1 for the applicable material/component class (T-points)."
+  },
+  "mach_risk": {
+    "procedure": "1. Determine the limits of the machine (intended use, reasonably foreseeable misuse, lifecycle).\n2. Identify all hazards: mechanical (crushing, shearing, entanglement, cutting), electrical, thermal, noise, vibration, radiation, materials/substances, ergonomic, environment.\n3. Estimate risk for each hazard (severity of harm, probability/frequency of exposure, possibility of avoidance).\n4. Evaluate risk against tolerability criteria.\n5. Apply risk reduction (3-step method): (a) inherently safe design, (b) safeguarding/protective devices, (c) information for use.\n6. Re-assess residual risk after each measure; iterate until risk is adequately reduced.",
+    "equipment": [
+      "Risk assessment template / software (e.g. SAPHIRE, Safexpert)",
+      "Technical file documentation",
+      "Hazard checklist (EN ISO 12100 Annex B)",
+      "Design drawings and schematics"
+    ],
+    "pass_criteria": "All identified hazards have been assessed. Risk reduction measures applied per the 3-step method. Residual risk is adequately reduced and acceptable. Risk assessment documented in the technical file."
+  },
+  "mach_safeguarding": {
+    "procedure": "1. Identify all hazard zones requiring guards (point of operation, power transmission, moving parts).\n2. Verify guards are correctly selected (fixed, movable, adjustable, interlocking) for each hazard.\n3. Test guard integrity: apply foreseeable forces and confirm they cannot be displaced or bypassed.\n4. For interlocked guards: verify opening the guard stops/strips drive to the hazard.\n5. Verify guards do not create new hazards (sharp edges, pinch points, restricted visibility).",
+    "equipment": [
+      "Force gauge (for guard integrity testing)",
+      "Dimensional measuring tools",
+      "Functional test rig"
+    ],
+    "pass_criteria": "All hazard zones are guarded appropriately. Guards withstand foreseeable forces without displacement. Interlocks prevent operation when guards are open. No new hazards introduced."
+  },
+  "mach_estop": {
+    "procedure": "1. Verify each emergency stop device is red with a yellow background, clearly visible and accessible.\n2. Test Cat 0 (immediate removal of power): verify the hazard stops immediately.\n3. Test Cat 1 (controlled stop then power removal): verify controlled deceleration to zero.\n4. Test Cat 2 (controlled stop, power maintained): verify controlled stop with holding power.\n5. Verify reset requires deliberate manual action (not automatic).\n6. Verify the e-stop overrides all other commands and modes.",
+    "equipment": [
+      "Oscilloscope / timing measurement (for stop time)",
+      "Force gauge (for actuation force)",
+      "Electrical test equipment"
+    ],
+    "pass_criteria": "E-stop devices accessible and clearly marked. Stop category (0/1/2) achieves safe stop within required time. Reset is manual and deliberate. E-stop overrides all functions."
+  },
+  "mach_control": {
+    "procedure": "1. Identify all safety functions (e-stop, guard monitoring, two-hand control, speed monitoring, etc.).\n2. Determine the required Performance Level (PLr) for each safety function using the risk graph (EN ISO 13849-1).\n3. Design and document the safety architecture (Category B, 1-4).\n4. Calculate achieved PL from: MTTFd (mean time to dangerous failure), DC (diagnostic coverage), CCF (common cause failure).\n5. Verify achieved PL >= PLr.",
+    "equipment": [
+      "Safety analysis software (e.g. SISTEMA, PAScal, proSET)",
+      "Component reliability data (MTTFd values)",
+      "Diagnostic test procedures",
+      "FMEA/FMEDA analysis tools"
+    ],
+    "pass_criteria": "Achieved Performance Level >= required PLr for each safety function. Safety architecture correctly categorised. MTTFd, DC and CCF meet requirements. Validation plan complete."
+  },
+  "mach_noise": {
+    "procedure": "1. Set up in accordance with EN ISO 11202 (sound pressure) and EN ISO 3744/3746 (sound power).\n2. Place microphones at the operator position(s) and at specified positions around the machine.\n3. Operate the machine under the specified load and speed conditions.\n4. Measure A-weighted sound pressure level (LpA) at each position.\n5. Determine sound power level (LWA) from surface measurement.\n6. If noise >80 dB(A): declare on the machine and in instructions.",
+    "equipment": [
+      "Sound level meter / analyser (Class 1, EN 61672)",
+      "Calibrator (EN 60942)",
+      "Microphones + preamps",
+      "Reflecting surface / test environment"
+    ],
+    "pass_criteria": "A-weighted sound pressure level at operator position declared. Sound power level determined. If LpA > 80 dB(A), warning on machine; if > 85 dB(A), hearing protection information required."
+  },
+  "mach_instructions": {
+    "procedure": "1. Verify the instructions contain all required information per EN ISO 12100 Annex I.\n2. Check for: description of machine, intended use, technical specifications, safe transport/handling, commissioning, operation, cleaning, maintenance.\n3. Verify residual risks are described with required protective measures.\n4. Verify noise/vibration data is declared.\n5. Verify the machine marking includes CE/UKCA, type, serial number, year of construction, and essential safety information.",
+    "equipment": [
+      "Document review checklist",
+      "Technical file"
+    ],
+    "pass_criteria": "Instructions complete per EN ISO 12100/Annex I. All required safety information present. Machine correctly marked with CE/UKCA, identification and essential data."
+  },
+  "60204_supply": {
+    "procedure": "1. Verify the incoming supply circuit has a disconnecting device (switch-disconnector) that is lockable in the OFF position.\n2. Verify overcurrent protection (fuses or circuit breakers) on all circuits.\n3. Verify short-circuit protection rating is adequate for the fault current.\n4. Check supply conductor sizing for the declared current.\n5. Verify the off-position of the disconnect is clearly identified.",
+    "equipment": [
+      "Insulation tester / multimeter",
+      "Torque wrench",
+      "Dimensional verification of conductors"
+    ],
+    "pass_criteria": "Disconnect device present, lockable, correctly rated. Overcurrent and short-circuit protection adequate. Supply conductors correctly sized."
+  },
+  "60204_earth": {
+    "procedure": "1. Identify all exposed conductive parts requiring protective earthing.\n2. Measure protective bonding circuit continuity from the earth terminal to all exposed conductive parts.\n3. Use a test current appropriate to the rating (25 A or per standard).\n4. Verify the PE conductor sizing and integrity of connections.",
+    "equipment": [
+      "Earth continuity tester (low-resistance, high-current)",
+      "Milliohmmeter"
+    ],
+    "pass_criteria": "Protective bonding circuit continuity resistance <= limit (typically 0.1-0.3 ohm depending on circuit). All exposed conductive parts effectively earthed."
+  },
+  "60204_emergency": {
+    "procedure": "1. Verify emergency stop circuits are independent of other control circuits.\n2. Verify the supply disconnecting device can be locked in the OFF position.\n3. Test emergency switching functions operate correctly.\n4. Verify that emergency devices override all other functions.",
+    "equipment": [
+      "Functional test equipment",
+      "Electrical test meter"
+    ],
+    "pass_criteria": "Emergency stop circuits operate independently. Supply disconnect lockable. Emergency functions override all other controls."
+  },
+  "60204_enclosure": {
+    "procedure": "1. Verify enclosure IP rating is appropriate for the environment (e.g. IP54 for industrial, IP20 for clean indoor).\n2. Test IP rating if declared (EN 60529).\n3. Verify protection against direct contact with live parts.\n4. Verify mechanical integrity of the enclosure.",
+    "equipment": [
+      "IP test equipment (EN 60529)",
+      "Test finger/probes",
+      "Impact test apparatus"
+    ],
+    "pass_criteria": "Enclosure meets declared IP rating. No accessible live parts. Enclosure mechanically sound."
+  },
+  "60204_temp": {
+    "procedure": "1. Measure insulation resistance between all live parts and earth (>= 1 Mohm with 500 V DC test).\n2. Perform dielectric strength test at the specified voltage for 1 minute.\n3. Verify no breakdown or flashover.",
+    "equipment": [
+      "Insulation tester (500 V / 1000 V)",
+      "Dielectric strength / hi-pot tester"
+    ],
+    "pass_criteria": "Insulation resistance >= 1 Mohm. Dielectric strength test passed without breakdown."
+  },
+  "60204_marking": {
+    "procedure": "1. Verify the electrical equipment is marked with: voltage, frequency, current, protection class, IP rating.\n2. Verify warning labels are present where required.\n3. Verify the technical documentation includes circuit diagrams, component list, and operating instructions.",
+    "equipment": [
+      "Document review checklist",
+      "Visual inspection"
+    ],
+    "pass_criteria": "All required markings present. Warning labels correct. Technical documentation complete."
+  },
+  "control_pl": {
+    "procedure": "1. For each safety function, determine the required Performance Level (PLr) using the EN ISO 13849-1 risk graph (S=severity, F=frequency, P=possibility of avoidance).\n2. Design the safety architecture and select components.\n3. Calculate: MTTFd (mean time to dangerous failure), DCavg (average diagnostic coverage), Category (B, 1-4), CCF (common cause failure >= 65 points).\n4. Determine achieved PL using Annex K.\n5. Verify achieved PL >= PLr. Document in the technical file.",
+    "equipment": [
+      "Safety analysis software (SISTEMA, PAScal, proSET)",
+      "Component FMEDA data (MTTFd)",
+      "Design schematics"
+    ],
+    "pass_criteria": "Achieved PL >= PLr for every safety function. CCF >= 65 points. DCavg and MTTFd meet category requirements."
+  },
+  "interlock_test": {
+    "procedure": "1. Verify interlocking device selection is appropriate for the risk (coding, key interlock, RFID).\n2. Test that opening the guard either: stops the machine (Cat 0/1/2), or prevents start.\n3. Test fault behaviour: simulate failure of the interlock and verify the safety function is maintained.\n4. Test the number of actuations (reliability/MTTFd).\n5. Verify interlocks cannot be easily defeated.",
+    "equipment": [
+      "Functional test rig",
+      "Fault injection tools",
+      "Cycle counter",
+      "Force gauge"
+    ],
+    "pass_criteria": "Interlock prevents machine operation when guard is open. Fault behaviour maintains safety. Device cannot be easily defeated. Reliability data supports the required PL."
+  },
+  "guard_strength": {
+    "procedure": "1. Apply the test forces specified in EN ISO 14120 Table 1 (e.g. 1000 N for fixed guards, 1350 N for movable guards).\n2. Apply the force for 5 seconds.\n3. Verify the guard retains its position, does not deform beyond limits, and is not displaced.\n4. Verify gaps do not increase beyond safety distance limits.",
+    "equipment": [
+      "Force applicator + calibrated force gauge",
+      "Dimensional measuring tools"
+    ],
+    "pass_criteria": "Guard withstands the specified force without displacement or deformation beyond limits. No access to hazard zones created."
+  },
+  "energy_isolation": {
+    "procedure": "1. Identify all energy sources (electrical, pneumatic, hydraulic, mechanical/stored energy, thermal).\n2. Verify each can be isolated by a device that can be locked (lockout/tagout).\n3. Verify energy dissipation (e.g. residual pressure release valves, capacitor discharge).\n4. Test that after isolation and dissipation, the machine is in a zero-energy state.\n5. Verify warning signs indicating isolation requirements.",
+    "equipment": [
+      "Energy isolation verification procedure",
+      "Pressure/voltage measurement",
+      "Lockout/tagout devices"
+    ],
+    "pass_criteria": "All energy sources can be isolated and locked. Stored energy is dissipated to zero-energy state. Warning signs present."
+  },
+  "espe_test": {
+    "procedure": "1. Mount the ESPE (light curtain) at the calculated safety distance.\n2. Test detection: pass test pieces of specified diameter through the sensing field at various positions.\n3. Measure response time and verify it meets the requirement for the safety distance.\n4. Test muting functions if applicable.\n5. Simulate faults (lamp failure, misalignment) and verify safe state.",
+    "equipment": [
+      "ESPE test rods/pieces (various diameters)",
+      "Timing measurement system",
+      "Fault injection tools"
+    ],
+    "pass_criteria": "ESPE detects all specified test pieces. Response time adequate for the safety distance. Faults detected and safe state maintained."
+  },
+  "pressure_sensitive_test": {
+    "procedure": "1. Apply calibrated test pieces to the pressure-sensitive surface at various points.\n2. Measure the actuation force at each point.\n3. Verify actuation within the specified force range (e.g. <= 150 N for mats, <= 80 N for edges).\n4. Measure response time and effective detection zone.",
+    "equipment": [
+      "Calibrated test pieces/weights",
+      "Force gauge",
+      "Timing measurement"
+    ],
+    "pass_criteria": "Activation force within specified limits at all points. Response time adequate. Effective detection zone covers the required area."
+  },
+  "crush_gap": {
+    "procedure": "1. Identify all gaps where body parts could be crushed between moving and fixed parts.\n2. Measure each gap with calibrated gauges.\n3. Compare against EN 349 minimum gap values (e.g. >= 25 mm for fingers, >= 100 mm for hands, >= 500 mm for arms, >= 300 mm for feet/legs).",
+    "equipment": [
+      "Calibrated gap gauges / pins",
+      "Dimensional measuring tools"
+    ],
+    "pass_criteria": "All measured gaps >= minimum values in EN 349 for the relevant body part."
+  },
+  "emission_assessment": {
+    "procedure": "1. Identify hazardous substances emitted by the machine (dust, fumes, gases, vapours).\n2. Measure emission rates under normal operating conditions.\n3. Compare against exposure limits (workplace exposure limits).\n4. Verify containment, extraction, or reduction measures are effective.",
+    "equipment": [
+      "Emission sampling equipment",
+      "Gas/ dust analyser",
+      "Air sampling pumps + filters"
+    ],
+    "pass_criteria": "Emission rates measured and documented. Exposure at the operator position below relevant workplace limits. Control measures effective."
+  },
+  "explosion_risk": {
+    "procedure": "1. Determine if an explosive atmosphere can arise (dust, gas, vapour).\n2. Identify all potential ignition sources (electrical, mechanical sparks, hot surfaces, static electricity).\n3. Assess the likelihood and consequences of ignition.\n4. Apply protection methods: avoidance of explosive atmosphere, avoidance of ignition sources, or limiting the effects of explosion.",
+    "equipment": [
+      "Ignition source assessment per EN 1127-1",
+      "ATEX classification tools",
+      "Temperature measurement"
+    ],
+    "pass_criteria": "Explosion risk assessed and documented. Protection measures applied per EN 1127-1 and relevant ATEX standards."
+  },
+  "fire_risk": {
+    "procedure": "1. Identify combustible materials and ignition sources.\n2. Assess the likelihood and spread of fire.\n3. Verify fire prevention measures (material selection, heat management, separation).\n4. Verify fire detection/suppression where required.",
+    "equipment": [
+      "Fire risk assessment template",
+      "Material flammability data",
+      "Temperature measurement"
+    ],
+    "pass_criteria": "Fire risk assessed and documented. Prevention measures adequate. No unacceptable fire risk remaining."
+  },
+  "ergonomic_force": {
+    "procedure": "1. Measure the operating forces for all manual controls (levers, buttons, handwheels).\n2. Compare against EN 1005-3 recommended limits (population percentile, force type).\n3. Assess working postures per EN 1005-4.\n4. Assess manual handling requirements per EN 1005-2.",
+    "equipment": [
+      "Force gauge (for operating force measurement)",
+      "Posture assessment tools (e.g. RULA, REBA)",
+      "Manual handling assessment tools"
+    ],
+    "pass_criteria": "Operating forces within EN 1005-3 recommended limits. Working postures acceptable per EN 1005-4. Manual handling requirements within limits."
+  },
+  "safety_distance_calc": {
+    "procedure": "1. Measure the stopping performance time of the machine (total time to stop the hazard after a stop signal).\n2. Calculate the minimum safety distance (S) using EN ISO 13855 formula: S = (K x T) + C, where K is approach speed, T is total stopping time, C is intrusion distance.\n3. Add the reach distance per EN ISO 13857 for overhead/side reaching.\n4. Verify the installed safeguard distance >= calculated minimum.",
+    "equipment": [
+      "Stop time measurement system",
+      "Approach speed data",
+      "Safety distance calculation spreadsheet"
+    ],
+    "pass_criteria": "Installed safeguard distance >= calculated minimum safety distance for all approach directions."
+  },
+  "control_validation": {
+    "procedure": "1. Develop a validation plan covering all safety functions.\n2. For each safety function: analyse the design (by inspection and review), then test by injecting faults and observing behaviour.\n3. Verify MTTFd, DC, CCF, and PL as designed.\n4. Record all test results and deviations.\n5. Issue a validation report.",
+    "equipment": [
+      "Validation plan and test procedures",
+      "Fault injection tools",
+      "Measurement instruments",
+      "SISTEMA or equivalent software"
+    ],
+    "pass_criteria": "All safety functions validated to their specified Performance Level. Fault behaviour correct. Validation report complete and in the technical file."
+  }
+}

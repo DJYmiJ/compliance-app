@@ -1,0 +1,503 @@
+{
+  "version": "0.1.0",
+  "last_updated": "2026-06-16",
+  "currency_note": "Harmonised standards and directive references should be re-verified against the Official Journal / GOV.UK before reliance. Update this file as new harmonised standards are cited.",
+  "directives": [
+    {
+      "id": "LVD",
+      "name": "Low Voltage Directive",
+      "ce": {
+        "ref": "Directive 2014/35/EU",
+        "title": "Low Voltage Directive (recast)"
+      },
+      "ukca": {
+        "ref": "The Electrical Equipment (Safety) Regulations 2016 (SI 2016/1101)",
+        "title": "Electrical Equipment (Safety) Regulations 2016"
+      },
+      "summary": "Requires electrical equipment to be designed and manufactured so it is safe to place on the market. Applies to equipment with a rated voltage of 50-1000 V AC or 75-1500 V DC (i.e. typically mains-connected equipment).",
+      "essential_requirements": [
+        "Annex I: general conditions; protection against hazards arising from the equipment (electrical and non-electrical).",
+        "Annex I: information for safety, marking and instructions to be provided with the equipment.",
+        "Annex I: protection against hazards caused by external influences expected in normal use."
+      ],
+      "applies_when": {
+        "all": [
+          {
+            "field": "is_electrical",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "machinery_takes_precedence",
+            "op": "ne",
+            "value": true
+          },
+          {
+            "field": "has_radio",
+            "op": "eq",
+            "value": false
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "field": "ac_voltage",
+                    "op": "gte",
+                    "value": 50
+                  },
+                  {
+                    "field": "ac_voltage",
+                    "op": "lte",
+                    "value": 1000
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "field": "dc_voltage",
+                    "op": "gte",
+                    "value": 75
+                  },
+                  {
+                    "field": "dc_voltage",
+                    "op": "lte",
+                    "value": 1500
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "exclusions_note": "Out of scope: radio equipment (RED Art 3.1(a) covers safety from 0V - do NOT list LVD separately on the DoC for radio products); industrial machinery (Machinery Directive takes precedence via EN 60204-1); equipment for explosive atmospheres, radiology & radiotherapy, lifts, electricity meters, residential plugs/socket-outlets.",
+      "conformity": {
+        "route": "Module A - Internal Production Control (self-certification)",
+        "notified_body": "Not required. LVD has NO Notified Body involvement (the old NB role was abolished in 2014/35/EU). The manufacturer self-certifies.",
+        "doc": "EU Declaration of Conformity + technical file"
+      }
+    },
+    {
+      "id": "EMC",
+      "name": "Electromagnetic Compatibility (EMC) Directive",
+      "ce": {
+        "ref": "Directive 2014/30/EU",
+        "title": "EMC Directive (recast)"
+      },
+      "ukca": {
+        "ref": "The Electromagnetic Compatibility Regulations 2016 (SI 2016/1091)",
+        "title": "Electromagnetic Compatibility Regulations 2016"
+      },
+      "summary": "Requires equipment to be designed so that (a) the electromagnetic disturbance it generates does not exceed levels preventing radio/telecom and other equipment operating as intended, and (b) it has a level of immunity to expected electromagnetic disturbance.",
+      "essential_requirements": [
+        "Protection requirements (Art. 6): limited emissions and adequate immunity, with fixed installation obligations.",
+        "Information requirements: instructions for the user and information for fixed installations."
+      ],
+      "applies_when": {
+        "all": [
+          {
+            "field": "is_electrical",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "field": "has_radio",
+            "op": "eq",
+            "value": false
+          }
+        ]
+      },
+      "exclusions_note": "Out of scope (Art. 1(2)): radio equipment covered by the RED (EMC is assessed under RED Art. 3.1b via EN 301 489), automotive, marine, aeronautical equipment, and custom-built evaluation kits. When RED applies, do NOT list the EMC Directive on the Declaration of Conformity - RED covers EMC.",
+      "conformity": {
+        "route": "Module A - Internal Production Control (self-certification)",
+        "notified_body": "Not required. Self-certification.",
+        "doc": "EU Declaration of Conformity + technical file + EMC test reports"
+      }
+    },
+    {
+      "id": "RED",
+      "name": "Radio Equipment Directive",
+      "ce": {
+        "ref": "Directive 2014/53/EU",
+        "title": "Radio Equipment Directive"
+      },
+      "ukca": {
+        "ref": "The Radio Equipment Regulations 2017 (SI 2017/1206)",
+        "title": "Radio Equipment Regulations 2017"
+      },
+      "summary": "Applies to electrical and electronic equipment that intentionally emits and/or receives radio waves for radio communication or radiodetermination. It consolidates three essential requirements: safety, EMC, and efficient use of the radio spectrum.",
+      "essential_requirements": [
+        "Art. 3.1a: protection of health & safety of persons (applies REGARDLESS of voltage - even battery/low-voltage radio devices).",
+        "Art. 3.1b: adequate electromagnetic compatibility (EMC).",
+        "Art. 3.1c: effective use of radio spectrum so as to avoid harmful interference (spectrum testing)."
+      ],
+      "applies_when": {
+        "all": [
+          {
+            "field": "has_radio",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "exclusions_note": "Out of scope (Art. 1): radio equipment used by radio amateurs (unless a commercially available kit), equipment on the market list in Art. 1, and certain marine/aeronautical equipment. Receive-only equipment (e.g. TV tuners, GNSS receivers) IS in scope of RED.",
+      "conformity": {
+        "route": "Self-certification when harmonised standards applied in full; otherwise NB assessment of technical documentation (Annex VI)",
+        "notified_body": "Not required if full compliance with harmonised standards is demonstrated. If NOT using harmonised standards, a Notified Body must assess.",
+        "doc": "EU Declaration of Conformity + technical file + radio test reports"
+      }
+    },
+    {
+      "id": "ROHS",
+      "name": "Restriction of Hazardous Substances (RoHS)",
+      "ce": {
+        "ref": "Directive 2011/65/EU (as amended)",
+        "title": "RoHS 2 Directive"
+      },
+      "ukca": {
+        "ref": "The Restriction of the Use of Certain Hazardous Substances Regulations 2012 (SI 2012/3032)",
+        "title": "UK RoHS Regulations"
+      },
+      "summary": "Restricts the use of hazardous substances (lead, mercury, cadmium, hexavalent chromium, PBB, PBDE and four phthalates) in electrical and electronic equipment (EEE). Requires technical documentation and a Declaration of Conformity.",
+      "essential_requirements": [
+        "Annex II: maximum concentration values (0.1% by weight in homogeneous materials, except cadmium at 0.01%).",
+        "Annex III/IV: application exemptions and their review dates.",
+        "EN IEC 63000: technical documentation requirements for RoHS assessment."
+      ],
+      "applies_when": {
+        "all": [
+          {
+            "field": "is_electrical",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "exclusions_note": "Out of scope (Art. 2(4)): means of transport for persons/goods, large-scale fixed industrial tools (EIMT), large-capacity power generation equipment, equipment specifically designed for military/aerospace, and active implantable medical devices. Annex III contains substance application exemptions (e.g. lead in solder, mercury in lamps) - these are time-limited and reviewed periodically. Check current exemption status in the Official Journal.",
+      "conformity": {
+        "route": "Self-certification (self-declaration)",
+        "notified_body": "Not required.",
+        "doc": "EU Declaration of Conformity + technical documentation (material declarations per EN IEC 63000)"
+      }
+    },
+    {
+      "id": "MACHINERY",
+      "name": "Machinery (Regulation)",
+      "ce": {
+        "ref": "Regulation (EU) 2023/1230 (applies from 14 Jan 2027; Directive 2006/42/EC until then)",
+        "title": "Machinery Regulation / Directive"
+      },
+      "ukca": {
+        "ref": "Supply of Machinery (Safety) Regulations 2008 (SI 2008/1597)",
+        "title": "UK Machinery Regulations"
+      },
+      "summary": "Applies to machinery (assemblies of linked parts with at least one moving part, driven by power other than human/animal effort), interchangeable equipment, safety components, lifting accessories, and partly completed machinery. Requires a risk assessment and conformity to Essential Health & Safety Requirements (EHSR).",
+      "essential_requirements": [
+        "Annex I: Essential Health & Safety Requirements (EHSR) for design and construction.",
+        "Risk assessment per EN ISO 12100 is mandatory.",
+        "Annex III: technical file contents; Annex IV: high-risk machinery requiring Notified Body involvement.",
+        "Electrical safety of machinery is addressed by EN 60204-1 (harmonised under both Machinery and LVD)."
+      ],
+      "applies_when": {
+        "all": [
+          {
+            "field": "has_moving_parts",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "exclusions_note": "Out of scope (Art. 3): vehicles, seagoing vessels, mobile offshore units, aircraft, certain agricultural equipment covered by sector-specific rules. Human-powered-only tools (no power-driven moving parts) are NOT machinery.",
+      "conformity": {
+        "route": "Self-certification (Module A) for non-Annex IV; NB type-examination (Annex IX) or full QA (Annex X) for Annex IV machinery",
+        "notified_body": "REQUIRED for Annex IV high-risk machinery (circular saws, hand-fed presses, chain saws, etc.). Not required otherwise.",
+        "doc": "EU Declaration of Conformity + technical file + risk assessment; for Annex IV: NB certificate required"
+      }
+    },
+    {
+      "id": "WEEE",
+      "name": "Waste Electrical & Electronic Equipment (WEEE)",
+      "ce": {
+        "ref": "Directive 2012/19/EU",
+        "title": "WEEE Directive"
+      },
+      "ukca": {
+        "ref": "The Waste Electrical and Electronic Equipment Regulations 2013 (SI 2013/3113)",
+        "title": "UK WEEE Regulations"
+      },
+      "summary": "Establishes producer responsibility for the collection, recycling and recovery of waste EEE. Requires the crossed-out wheeled bin marking on the product, producer registration with a compliance scheme, and design considerations for dismantling/recycling.",
+      "essential_requirements": [
+        "Article 14 / Annex IX: consumer information on separate collection.",
+        "Annex VII: selective treatment of materials and components.",
+        "Producer registration and reporting obligations."
+      ],
+      "applies_when": {
+        "all": [
+          {
+            "field": "is_electrical",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "exclusions_note": "Applies to all EEE within the scope categories (Annex III). Not a safety-testing directive - compliance is primarily administrative and marking-based.",
+      "conformity": {
+        "route": "Producer registration (NOT a CE marking directive)",
+        "notified_body": "Not applicable - administrative producer responsibility scheme.",
+        "doc": "Producer registration + crossed-out wheeled bin marking"
+      }
+    },
+    {
+      "id": "GPSR",
+      "name": "General Product Safety Regulation",
+      "ce": {
+        "ref": "Regulation (EU) 2023/988 (GPSR; replaced GPSD Directive 2001/95/EC from 13 Dec 2024)",
+        "title": "General Product Safety Regulation"
+      },
+      "ukca": {
+        "ref": "General Product Safety Regulations 2005 (SI 2005/1803)",
+        "title": "UK General Product Safety Regulations"
+      },
+      "summary": "Catch-all safety regulation for consumer products. Applies to all products intended for consumers or likely to be used by consumers, even if not covered by specific sectoral legislation. When a product is below LVD voltage thresholds and has no radio, GPSR is the PRIMARY safety legislation.",
+      "essential_requirements": [
+        "Art. 5: products must be safe (no risk beyond the minimum acceptable under normal/foreseeable use).",
+        "Art. 7: risk assessment required; manufacturers must identify hazards and assess risks.",
+        "Art. 11: traceability - product identification, batch/serial number, manufacturer details.",
+        "Art. 13: technical documentation demonstrating safety.",
+        "Art. 16: warnings and instructions for safe use."
+      ],
+      "applies_when": {
+        "all": [
+          {
+            "field": "is_consumer_product",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "exclusions_note": "GPSR applies alongside other safety directives. Where LVD or RED already covers safety (Art. 3.1a), GPSR supplements but is not the primary safety mechanism. For products below LVD voltage thresholds with no radio (e.g. battery-powered toys, SELV equipment), GPSR is the primary safety legislation.",
+      "conformity": {
+        "route": "Self-assessment of safety",
+        "notified_body": "Not required.",
+        "doc": "Technical documentation + risk assessment + traceability marking"
+      }
+    },
+    {
+      "id": "BATTERY",
+      "name": "Batteries Regulation",
+      "ce": {
+        "ref": "Regulation (EU) 2023/1542",
+        "title": "EU Batteries Regulation"
+      },
+      "ukca": {
+        "ref": "Batteries and Accumulators (Placing on the Market) Regulations 2008 (SI 2008/2164, as amended)",
+        "title": "UK Batteries Regulations"
+      },
+      "summary": "Applies to all batteries and accumulators placed on the EU market. Covers sustainability, safety, labelling, due diligence, and battery passport requirements. New requirements include carbon footprint declarations, recycled content minimums, and battery passports (phased in from 2027). CE marked under this regulation.",
+      "essential_requirements": [
+        "Art. 7-10: sustainability and safety requirements (carbon footprint, recycled content, performance/durability)",
+        "Art. 13: labelling requirements (capacity, chemistry, separate collection symbol, CE mark)",
+        "Art. 38-44: battery management systems, due diligence, conformity assessment",
+        "Art. 65-78: battery passport (QR code, composition, supply chain) - applies from Feb 2027",
+        "Harmonised standards being developed under Mandate M/579"
+      ],
+      "applies_when": {
+        "all": [
+          {
+            "field": "has_battery",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "exclusions_note": "Applies to ALL batteries regardless of chemistry (Li-ion, NiMH, lead-acid, etc.) and all EEE containing batteries. The 2006 Battery Directive (2006/66/EC) was replaced by this Regulation from 18 Feb 2024. New requirements phase in over several years.",
+      "conformity": {
+        "route": "Self-assessment for most batteries; Notified Body for certain high-risk types",
+        "notified_body": "Required for vehicle (EV) batteries and certain industrial batteries requiring safety verification. Not required for portable batteries.",
+        "doc": "EU Declaration of Conformity + technical documentation + CE marking"
+      }
+    },
+    {
+      "id": "PACKAGING",
+      "name": "Packaging & Packaging Waste Regulation (PPWR)",
+      "ce": {
+        "ref": "Regulation (EU) 2025/40 (PPWR)",
+        "title": "Packaging and Packaging Waste Regulation"
+      },
+      "ukca": {
+        "ref": "Producer Responsibility Obligations (Packaging Waste) Regulations 2007 (as amended)",
+        "title": "UK Packaging Waste Regulations"
+      },
+      "summary": "Applies to ALL packaging placed on the EU market. Covers recyclability, recycled content, minimum packaging (avoiding overpackaging), reusable packaging, and labelling. Key new requirements: packaging must be recyclable by 2030, minimum recycled content from 2030, and mandatory sorting/recycling labels.",
+      "essential_requirements": [
+        "Art. 6: packaging must be minimised (no unnecessary packaging / empty space)",
+        "Art. 7: recyclability requirements (must be recyclable at scale by 2030/2035)",
+        "Art. 8: recycled content minimums for plastic packaging (from 2030)",
+        "Art. 12-13: reusable packaging requirements and refill obligations",
+        "Art. 14: hazardous substances in packaging below maximum concentration values (similar to packaging waste directive)",
+        "Art. 50-52: packaging labelling (material identification, separate collection, recycling instructions)",
+        "Art. 58: deposit return systems (DRS) for single-use beverage containers"
+      ],
+      "applies_when": {
+        "all": [
+          {
+            "field": "is_consumer_product",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "exclusions_note": "Applies to ALL packaging placed on the market - sales/primary, grouped/secondary, and transport/tertiary packaging. Not a CE marking directive in the traditional sense, but compliance is mandatory. Key deadlines: 2030 for recyclability, recycled content and minimisation requirements.",
+      "conformity": {
+        "route": "Self-declaration + technical documentation. Extended Producer Responsibility (EPR) registration.",
+        "notified_body": "Not applicable. Self-declaration of conformity.",
+        "doc": "Technical documentation + declaration of compliance + EPR registration + labelling"
+      }
+    },
+    {
+      "id": "ECODESIGN",
+      "name": "Ecodesign for Sustainable Products Regulation (ESPR)",
+      "ce": {
+        "ref": "Regulation (EU) 2024/1781",
+        "title": "Ecodesign for Sustainable Products Regulation"
+      },
+      "ukca": {
+        "ref": "Eco-Design for Energy-Related Products Regulations 2010 (SI 2010/2617)",
+        "title": "UK Eco-Design Regulations"
+      },
+      "summary": "Replaces the EcoDesign Directive (2009/125/EC). Applies to almost all physical products on the EU market. Sets requirements for durability, reparability, recyclability, energy efficiency, recycled content, and Digital Product Passports. Product-specific requirements are set via delegated acts.",
+      "essential_requirements": [
+        "Art. 5: ecodesign requirements (durability, reliability, reusability, reparability, recyclability)",
+        "Art. 7: Digital Product Passport (DPP) - phased in per product category",
+        "Art. 9: substances of concern reporting",
+        "Annex I: product parameters for ecodesign",
+        "Energy efficiency requirements via delegated acts (lighting, motors, displays, etc.)"
+      ],
+      "applies_when": {
+        "all": [
+          {
+            "field": "is_electrical",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "exclusions_note": "Applies to nearly all physical products. Energy-related product specific requirements continue under existing EcoDesign regulations (lighting, power supplies, displays, motors, etc.) until replaced by ESPR delegated acts. Digital Product Passports phase in from 2027.",
+      "conformity": {
+        "route": "Self-assessment against product-specific delegated acts",
+        "notified_body": "Not required.",
+        "doc": "EU Declaration of Conformity + technical documentation"
+      }
+    },
+    {
+      "id": "TOYS",
+      "name": "Toys Safety Directive",
+      "ce": {
+        "ref": "Directive 2009/48/EC",
+        "title": "Toys Safety Directive"
+      },
+      "ukca": {
+        "ref": "The Toys (Safety) Regulations 2011 (SI 2011/1881)",
+        "title": "UK Toys Safety Regulations"
+      },
+      "summary": "Applies to products designed or intended for use in play by children under 14. Covers physical, mechanical, flammability, chemical, electrical, and hygiene safety. Requires CE marking and technical documentation.",
+      "essential_requirements": [
+        "Annex II: essential safety requirements (mechanical, flammability, chemical, electrical, hygiene, radioactivity)",
+        "Chemical: restricted substances (19 heavy metals, phthalates, bisphenol A)",
+        "EN 71 series: harmonised standards for toy safety testing"
+      ],
+      "applies_when": {
+        "all": [
+          {
+            "field": "product_type",
+            "op": "eq",
+            "value": "toy"
+          }
+        ]
+      },
+      "exclusions_note": "Only applies to products designed for play by children under 14. The intended_user field should be set to 'consumer' for toys.",
+      "conformity": {
+        "route": "Self-assessment (Module A) for non-SNP products; Module B+C2 or Module B+D for specific products (Annex II section III)",
+        "notified_body": "Required for certain toy types (chemical toys, cribs, etc.) listed in Annex II section III.",
+        "doc": "EC Declaration of Conformity + technical file + type/EC type-examination certificate (for Annex III products)"
+      }
+    },
+    {
+      "id": "ATEX",
+      "name": "ATEX (Equipment for Explosive Atmospheres)",
+      "ce": {
+        "ref": "Directive 2014/34/EU",
+        "title": "ATEX Equipment Directive"
+      },
+      "ukca": {
+        "ref": "The Equipment and Protective Systems Intended for Use in Potentially Explosive Atmospheres Regulations 2016 (SI 2016/1107)",
+        "title": "UK ATEX Regulations"
+      },
+      "summary": "Applies to equipment and protective systems intended for use in potentially explosive atmospheres. Requires assessment of ignition hazards and categorisation into equipment groups/categories.",
+      "essential_requirements": [
+        "Annex I: essential health and safety requirements (EHSRs)",
+        "Equipment categories: I (mining), II (surface) with M1/M2 and 1/2/3 zones",
+        "EN 60079 series / EN 1127-1: harmonised standards for explosive atmosphere equipment"
+      ],
+      "applies_when": {
+        "all": [
+          {
+            "field": "product_type",
+            "op": "eq",
+            "value": "industrial_equipment"
+          },
+          {
+            "field": "intended_user",
+            "op": "eq",
+            "value": "industrial"
+          }
+        ]
+      },
+      "exclusions_note": "Only applies to equipment specifically designed for use in explosive atmospheres (Zone 0/1/2 gas, Zone 20/21/22 dust). Most consumer products are NOT in scope. Requires Notified Body involvement for Categories 1 and M1.",
+      "conformity": {
+        "route": "Module A (Cat 2/3/M2) self-assessment; Module B+D or B+F (Cat 1/M1) with Notified Body",
+        "notified_body": "REQUIRED for Category 1 (Zone 0/20) and Category M1 equipment.",
+        "doc": "EU Declaration of Conformity + technical file + ATEX marking (CE + Ex symbol + category)"
+      }
+    },
+    {
+      "id": "PPE",
+      "name": "Personal Protective Equipment (PPE) Regulation",
+      "ce": {
+        "ref": "Regulation (EU) 2016/425",
+        "title": "PPE Regulation"
+      },
+      "ukca": {
+        "ref": "The Personal Protective Equipment (Enforcement) Regulations 2018 (SI 2018/390)",
+        "title": "UK PPE Regulations"
+      },
+      "summary": "Applies to personal protective equipment designed for protection against risks. Covers categories from simple (Category I) to complex (Category III, life-threatening risks). Includes smart PPE with electronic components.",
+      "essential_requirements": [
+        "Annex II: essential health and safety requirements (intrinsic protection, ergonomics, comfort, information)",
+        "Categories: I (minimal risks), II (intermediate), III (complex/mortal risks)",
+        "EN harmonised standards per PPE type (head, eye, hearing, respiratory, fall, etc.)"
+      ],
+      "applies_when": {
+        "all": [
+          {
+            "field": "product_type",
+            "op": "eq",
+            "value": "other"
+          },
+          {
+            "field": "intended_user",
+            "op": "eq",
+            "value": "professional"
+          }
+        ]
+      },
+      "exclusions_note": "Only applies to products whose PRIMARY function is personal protection. A smartwatch is NOT PPE, but a smart hard hat IS. Category III requires Notified Body involvement and ongoing quality assurance.",
+      "conformity": {
+        "route": "Module A (Cat I self-cert); Module B+D/C2 or B+E (Cat II/III) with Notified Body",
+        "notified_body": "REQUIRED for Category II and III PPE.",
+        "doc": "EU Declaration of Conformity + technical file + type-examination certificate (Cat II/III)"
+      }
+    }
+  ]
+}

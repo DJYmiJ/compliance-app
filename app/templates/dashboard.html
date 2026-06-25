@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — {{ app_name }}{% endblock %}
+{% block content %}
+
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+  <div>
+    <h2 style="margin:0">Your product assessments</h2>
+    <div class="meta" style="color:var(--muted);font-size:.85rem">Create a project, then track tests, add results and upload reports.</div>
+  </div>
+  <a class="btn btn-primary" href="/projects/new">+ New product assessment</a>
+</div>
+
+{% if projects %}
+  <div class="card">
+    {% for row in projects %}
+      {% set p = row.project %}
+      {% set s = row.summary %}
+      <div class="proj">
+        <div>
+          <a href="/projects/{{ p.id }}" class="nm" style="color:var(--ink);text-decoration:none">{{ p.name }}</a>
+          <div class="meta">{{ p.updated_at|fmt }} · {{ row.product.product_type }} · {{ row.product.power_source }}
+            {% if row.product.wireless_technologies %}· {{ row.product.wireless_technologies|join(", ") }}{% endif %}
+          </div>
+          <div class="badges">
+            <span class="tag tag-apply">{{ s.directives_applicable }} directives</span>
+            <span class="tag tag-apply">{{ s.standards_total }} standards</span>
+            <span class="tag tag-apply">{{ s.tests_total }} tests</span>
+            {% if row.total %}
+              <span class="tag st-passed">{{ row.passed }}/{{ row.total }} tracked</span>
+            {% endif %}
+          </div>
+        </div>
+        <div style="text-align:right">
+          <a class="btn btn-ghost btn-sm" href="/projects/{{ p.id }}/edit">Edit</a>
+          <form method="post" action="/projects/{{ p.id }}/delete" style="display:inline"
+                onsubmit="return confirm('Delete this project and all its test data?')">
+            <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+          </form>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card empty">No projects yet. Click <strong>+ New product assessment</strong> to get started.</div>
+{% endif %}
+
+{% endblock %}

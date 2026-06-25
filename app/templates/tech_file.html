@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block title %}Technical File — {{ project.name }}{% endblock %}
+{% block content %}
+
+<div class="breadcrumb">
+  <a href="/">Dashboard</a> /
+  <a href="/projects/{{ project.id }}">{{ project.name }}</a> /
+  Technical File
+</div>
+
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+  <div>
+    <h2 style="margin:0 0 4px">📁 Technical Construction File</h2>
+    <div style="font-size:.85rem;color:var(--muted)">Build the complete technical documentation required for CE/UKCA compliance.</div>
+  </div>
+  <div style="display:flex;gap:8px">
+    <a class="btn btn-ghost btn-sm" href="/projects/{{ project.id }}/doc" target="_blank">📄 DoC</a>
+    <a class="btn btn-ghost btn-sm" href="/projects/{{ project.id }}">Back to project</a>
+  </div>
+</div>
+
+{% set complete = items|selectattr('status','equalto','complete')|list|length %}
+{% set total = items|length %}
+<div class="summary">
+  <div class="stat"><div class="n">{{ complete }}/{{ total }}</div><div class="l">Sections complete</div></div>
+  <div class="stat"><div class="n">{{ report.summary.directives_applicable }}</div><div class="l">Directives</div></div>
+  <div class="stat"><div class="n">{{ report.summary.standards_total }}</div><div class="l">Standards</div></div>
+  <div class="stat"><div class="n">{{ report.summary.tests_total }}</div><div class="l">Tests</div></div>
+</div>
+{% if total %}
+<div class="progress" style="margin-top:8px"><span style="width:{{ (complete/total*100)|round }}%"></span></div>
+{% endif %}
+
+<div class="card" style="margin-top:16px">
+  <h2>Product summary (auto-generated)</h2>
+  <div class="formgrid">
+    <div><label>Product name</label><div style="font-size:.9rem">{{ product.product_name }}</div></div>
+    <div><label>Product type</label><div style="font-size:.9rem">{{ product.product_type }}</div></div>
+    <div><label>Power source</label><div style="font-size:.9rem">{{ product.power_source }}</div></div>
+    <div><label>Equipment class</label><div style="font-size:.9rem">{{ product.equipment_class }}</div></div>
+    {% if product.ac_voltage %}<div><label>AC voltage</label><div style="font-size:.9rem">{{ product.ac_voltage }} V</div></div>{% endif %}
+    {% if product.dc_voltage %}<div><label>DC voltage</label><div style="font-size:.9rem">{{ product.dc_voltage }} V</div></div>{% endif %}
+    {% if product.max_power_w %}<div><label>Max power</label><div style="font-size:.9rem">{{ product.max_power_w }} W</div></div>{% endif %}
+    {% if product.frequency_hz %}<div><label>Frequency</label><div style="font-size:.9rem">{{ product.frequency_hz }} Hz</div></div>{% endif %}
+  </div>
+  {% if product.wireless_technologies %}
+  <div style="margin-top:10px"><label>Wireless technologies</label><div style="font-size:.9rem">{{ product.wireless_technologies|join(", ") }}</div></div>
+  {% endif %}
+
+  <div style="margin-top:14px">
+    <label>Applicable directives &amp; standards</label>
+    {% for dr in report.applicable_directives %}
+    <div style="padding:6px 0;border-top:1px solid var(--line);font-size:.86rem">
+      <strong>{{ dr.name }}</strong> —
+      {% for st in dr.standards %}{{ st.title }}{% if not loop.last %}, {% endif %}{% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% for item in items %}
+<div class="card" id="item-{{ item.id }}" style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+  <div style="flex:1;min-width:300px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h2 style="margin:0">{{ item.section_name }}</h2>
+      <span class="tag st-{{ item.status }}">{{ item.status|replace('_',' ') }}</span>
+    </div>
+    {% if item.description %}<div style="font-size:.84rem;color:var(--muted);margin-top:2px">{{ item.description }}</div>{% endif %}
+
+    {% if item.attachments %}
+    <div style="margin-top:8px">
+      {% for a in item.attachments %}
+      <div class="attach">
+        <span style="flex:1">📎 {{ a.filename }} <span style="color:var(--muted);font-size:.8rem">· {{ (a.size_bytes/1024)|round(1) }} KB · {{ a.uploaded_at|fmt }}</span></span>
+        <button class="btn btn-primary btn-sm" onclick="viewFile('{{ a.filename }}', '/projects/{{ project.id }}/techfile/{{ item.id }}/view/{{ a.id }}')">👁 View</button>
+        <a class="btn btn-ghost btn-sm" href="/projects/{{ project.id }}/techfile/{{ item.id }}/attachment/{{ a.id }}">⬇ Download</a>
+        <form method="post" action="/projects/{{ project.id }}/techfile/{{ item.id }}/attachment/{{ a.id }}/delete" style="display:inline" onsubmit="return confirm('Delete this file?')">
+          <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <form method="post" action="/projects/{{ project.id }}/techfile/{{ item.id }}" style="margin-top:10px">
+      <label>Notes / content for this section</label>
+      <textarea name="content" style="min-height:60px" placeholder="Document the approach, reference documents, or paste content...">{{ item.content or '' }}</textarea>
+      <div class="grid2" style="margin-top:6px">
+        <div>
+          <label>Status</label>
+          <select name="status">
+            <option value="pending" {{ 'selected' if item.status=='pending' }}>Pending</option>
+            <option value="in_progress" {{ 'selected' if item.status=='in_progress' }}>In progress</option>
+            <option value="complete" {{ 'selected' if item.status=='complete' }}>Complete</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:flex-end">
+          <button type="submit" class="btn btn-primary btn-sm">Save section</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div style="width:240px">
+    <label>Upload documents</label>
+    <form method="post" action="/projects/{{ project.id }}/techfile/{{ item.id }}/upload" enctype="multipart/form-data" style="display:flex;flex-direction:column;gap:8px">
+      <input type="file" name="file" required>
+      <button type="submit" class="btn btn-primary btn-sm">Upload file</button>
+    </form>
+  </div>
+</div>
+{% endfor %}
+
+{# ---- File viewer modal ---- #}
+<div id="fileModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:2000;overflow-y:auto" onclick="if(event.target===this)closeFile()">
+  <div style="max-width:90%;max-height:90vh;margin:30px auto;display:flex;flex-direction:column;align-items:center">
+    <div style="background:#fff;padding:8px 16px;border-radius:8px 8px 0 0;width:100%;max-width:900px;display:flex;justify-content:space-between;align-items:center">
+      <strong id="fileModalTitle">File</strong>
+      <button onclick="closeFile()" style="background:none;border:none;font-size:1.4rem;cursor:pointer">×</button>
+    </div>
+    <div id="fileModalContent" style="background:#fff;width:100%;max-width:900px;border-radius:0 0 8px 8px;overflow:hidden"></div>
+  </div>
+</div>
+
+<script>
+function getFileExt(filename) {
+  return filename.split('.').pop().toLowerCase();
+}
+
+function viewFile(filename, url) {
+  document.getElementById('fileModalTitle').textContent = filename;
+  const content = document.getElementById('fileModalContent');
+  const ext = getFileExt(filename);
+  let html = '';
+
+  if (['jpg','jpeg','png','gif','webp','bmp','svg'].includes(ext)) {
+    html = '<div style="text-align:center;padding:20px"><img src="' + url + '" style="max-width:100%;max-height:75vh" alt="' + filename + '"></div>';
+  } else if (ext === 'pdf') {
+    html = '<object data="' + url + '" type="application/pdf" style="width:100%;height:75vh;border:none"><div style="padding:40px;text-align:center"><div style="font-size:3rem">📄</div><p>Your browser cannot display this PDF inline.</p><a href="' + url.replace('/view/','/attachment/') + '" class="btn btn-primary">⬇ Download PDF</a></div></object>';
+  } else if (['txt','csv','log','json','xml','md'].includes(ext)) {
+    html = '<div id="textContent" style="padding:20px;font-family:monospace;font-size:.8rem;white-space:pre-wrap;max-height:75vh;overflow-y:auto">Loading...</div>';
+    fetch(url).then(r => r.text()).then(t => {
+      document.getElementById('textContent').textContent = t;
+    }).catch(() => {
+      document.getElementById('textContent').textContent = 'Could not load file.';
+    });
+  } else {
+    html = '<div style="padding:40px;text-align:center"><div style="font-size:3rem">📎</div><p>Preview not available for this file type.</p><a href="' + url + '" class="btn btn-primary">Download</a></div>';
+  }
+
+  content.innerHTML = html;
+  document.getElementById('fileModal').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeFile() {
+  document.getElementById('fileModal').style.display = 'none';
+  document.getElementById('fileModalContent').innerHTML = '';
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeFile();
+});
+</script>
+
+{% endblock %}

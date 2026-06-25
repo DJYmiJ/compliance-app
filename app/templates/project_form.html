@@ -1,0 +1,285 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — {{ app_name }}{% endblock %}
+{% block content %}
+
+<div class="card">
+  <h2>{{ title }}</h2>
+  <div style="color:var(--muted);font-size:.85rem;margin:-8px 0 4px">
+    Enter the product's characteristics. The more detail you provide, the more accurately the tool can filter and tailor the test requirements.
+    Look for the <span class="help-icon">?</span> hints next to each field.
+  </div>
+  <form method="post" action="{{ action }}" id="productForm">
+
+    <label>Product name <span class="help-icon" title="{{ help.product_type }}">?</span></label>
+    <input type="text" name="product_name" value="{{ product.product_name if product else '' }}" placeholder="e.g. Smart WiFi Plug">
+
+    <div class="formgrid">
+      <div>
+        <label>Product type <span class="help-icon" title="{{ help.product_type }}">?</span></label>
+        <select name="product_type" id="product_type">
+          {% for it in schema.product_types %}
+            <option value="{{ it.id }}" {{ 'selected' if product and product.product_type==it.id }}>{{ it.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label>Specific product / Part 2 standard <span class="help-icon" title="{{ help.specific_product }}">?</span></label>
+        <select name="specific_product" id="specific_product">
+          <option value="">(none — use generic Part 1 only)</option>
+        </select>
+        <div id="part2_hint" style="font-size:.78rem;color:var(--muted);margin-top:4px"></div>
+      </div>
+    </div>
+
+    {# ---- Power & voltage ---- #}
+    <label class="section-label">⚡ Supply &amp; voltage</label>
+    <div class="formgrid">
+      <div>
+        <label>Power source <span class="help-icon" title="{{ help.power_source }}">?</span></label>
+        <select name="power_source" id="power_source">
+          {% for it in schema.power_sources %}
+            <option value="{{ it.id }}" {{ 'selected' if product and product.power_source==it.id }}>{{ it.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label>Supply type <span class="help-icon" title="{{ help.voltage_type }}">?</span></label>
+        <div class="radio-row">
+          <label class="radio-lbl"><input type="radio" name="voltage_type" value="ac" id="vt_ac" {{ 'checked' if (not product) or product.voltage_type!='dc' }}> AC</label>
+          <label class="radio-lbl"><input type="radio" name="voltage_type" value="dc" id="vt_dc" {{ 'checked' if product and product.voltage_type=='dc' }}> DC</label>
+        </div>
+      </div>
+    </div>
+    <div class="formgrid">
+      <div id="ac_field">
+        <label>AC voltage (V) <span class="help-icon" title="{{ help.ac_voltage }}">?</span> <span style="color:var(--muted);font-weight:400;text-transform:none">— LVD: 50-1000</span></label>
+        <input type="number" step="any" name="ac_voltage" value="{{ product.ac_voltage if product and product.ac_voltage is not none else '' }}" placeholder="e.g. 230">
+      </div>
+      <div id="dc_field" style="display:none">
+        <label>DC voltage (V) <span class="help-icon" title="{{ help.dc_voltage }}">?</span> <span style="color:var(--muted);font-weight:400;text-transform:none">— LVD: 75-1500</span></label>
+        <input type="number" step="any" name="dc_voltage" value="{{ product.dc_voltage if product and product.dc_voltage is not none else '' }}" placeholder="e.g. 48">
+      </div>
+      <div>
+        <label>Max power (W) <span class="help-icon" title="{{ help.max_power_w }}">?</span></label>
+        <input type="number" step="any" name="max_power_w" value="{{ product.max_power_w if product and product.max_power_w is not none else '' }}" placeholder="e.g. 10">
+      </div>
+    </div>
+    <div class="formgrid">
+      <div>
+        <label>Supply frequency <span class="help-icon" title="{{ help.frequency_hz }}">?</span></label>
+        <select name="frequency_hz" id="freq_field">
+          {% for it in schema.frequencies %}
+            <option value="{{ it.id }}" {{ 'selected' if product and product.frequency_hz==it.id }}>{{ it.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label>Highest internal clock (MHz) <span class="help-icon" title="{{ help.max_internal_frequency_mhz }}">?</span></label>
+        <input type="number" step="any" name="max_internal_frequency_mhz" value="{{ product.max_internal_frequency_mhz if product and product.max_internal_frequency_mhz is not none else '' }}" placeholder="e.g. 2400">
+      </div>
+    </div>
+
+    {# ---- Classification ---- #}
+    <label class="section-label">🏷️ Classification</label>
+    <div class="formgrid">
+      <div>
+        <label>Equipment safety class <span class="help-icon" title="{{ help.equipment_class }}">?</span></label>
+        <select name="equipment_class">
+          {% for it in schema.equipment_classes %}
+            <option value="{{ it.id }}" {{ 'selected' if product and product.equipment_class==it.id }}>{{ it.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label>Intended user <span class="help-icon" title="{{ help.intended_user }}">?</span></label>
+        <select name="intended_user" id="intended_user">
+          {% for it in schema.intended_users %}
+            <option value="{{ it.id }}" {{ 'selected' if product and product.intended_user==it.id }}>{{ it.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="formgrid">
+      <div>
+        <label>Environment <span class="help-icon" title="{{ help.environment }}">?</span></label>
+        <select name="environment">
+          {% for it in schema.environments %}
+            <option value="{{ it.id }}" {{ 'selected' if product and product.environment==it.id }}>{{ it.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label>Moving parts (driven by) <span class="help-icon" title="{{ help.moving_parts_power }}">?</span></label>
+        <select name="moving_parts_power" id="moving_parts">
+          {% for it in schema.moving_parts_power %}
+            <option value="{{ it.id }}" {{ 'selected' if product and product.moving_parts_power==it.id }}>{{ it.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    {# ---- RoHS category ---- #}
+    <div class="formgrid">
+      <div>
+        <label>RoHS equipment category <span class="help-icon" title="{{ help.rohs_category }}">?</span></label>
+        <select name="rohs_category" id="rohs_category">
+          {% for it in schema.rohs_categories %}
+            <option value="{{ it.id }}" {{ 'selected' if product and product.rohs_category==it.id }}>{{ it.label }}</option>
+          {% endfor %}
+        </select>
+        <div id="rohs_hint" style="font-size:.78rem;margin-top:4px"></div>
+      </div>
+    </div>
+
+    {# ---- Battery ---- #}
+    <label class="section-label" style="margin-top:14px">🔋 Battery details</label>
+    <div class="formgrid">
+      <div>
+        <label>Battery type <span class="help-icon" title="{{ help.battery_type }}">?</span></label>
+        <select name="battery_type" id="battery_type">
+          {% for it in schema.battery_types %}
+            <option value="{{ it.id }}" {{ 'selected' if product and product.battery_type==it.id }}>{{ it.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label>Capacity (kWh) <span class="help-icon" title="{{ help.battery_capacity_kwh }}">?</span></label>
+        <input type="number" step="any" name="battery_capacity_kwh" value="{{ product.battery_capacity_kwh if product and product.battery_capacity_kwh is not none else '' }}" placeholder="e.g. 0.05 (50Wh = 0.05kWh)">
+      </div>
+    </div>
+
+    {# ---- Packaging ---- #}
+    <label class="section-label" style="margin-top:14px">📦 Packaging details</label>
+    <div class="formgrid">
+      <div>
+        <label>Packaging type <span class="help-icon" title="{{ help.packaging_type }}">?</span></label>
+        <select name="packaging_type">
+          {% for it in schema.packaging_types %}
+            <option value="{{ it.id }}" {{ 'selected' if product and product.packaging_type==it.id }}>{{ it.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label>Primary material <span class="help-icon" title="{{ help.packaging_material }}">?</span></label>
+        <select name="packaging_material">
+          {% for it in schema.packaging_materials %}
+            <option value="{{ it.id }}" {{ 'selected' if product and product.packaging_material==it.id }}>{{ it.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    {# ---- Characteristics ---- #}
+    <label class="section-label">🔧 Product characteristics</label>
+    <div class="checks">
+      <label><input type="checkbox" name="has_heating_elements" {{ 'checked' if product and product.has_heating_elements }}> Has heating elements <span class="help-inline" title="{{ help.has_heating_elements }}">?</span></label>
+      <label><input type="checkbox" name="outdoor_rated" {{ 'checked' if product and product.outdoor_rated }}> Outdoor / weather rated <span class="help-inline" title="{{ help.outdoor_rated }}">?</span></label>
+      <label><input type="checkbox" name="wired_signal_ports" {{ 'checked' if (not product) or product.wired_signal_ports }}> Wired signal ports (&gt;3 m) <span class="help-inline" title="{{ help.wired_signal_ports }}">?</span></label>
+      <label><input type="checkbox" name="body_worn" {{ 'checked' if product and product.body_worn }}> Body-worn device <span class="help-inline" title="{{ help.body_worn }}">?</span></label>
+      <label><input type="checkbox" name="has_battery" {{ 'checked' if product and product.has_battery }}> Contains battery <span class="help-inline" title="{{ help.has_battery }}">?</span></label>
+    </div>
+
+    <label class="section-label" style="margin-top:14px">📡 Wireless technologies <span class="help-inline" title="{{ help.wireless_technologies }}">?</span></label>
+    <div class="checks" id="wireless_checks">
+      {% for it in schema.wireless_technologies %}
+        <label><input type="checkbox" name="wireless_technologies" value="{{ it.id }}"
+          {{ 'checked' if product and it.id in product.wireless_technologies }}> {{ it.label }}</label>
+      {% endfor %}
+    </div>
+
+    <div class="btnrow">
+      <button type="submit" class="btn btn-primary">Continue → see requirements</button>
+      <a class="btn btn-ghost" href="/">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<script>
+const PART2_GROUPS = {{ part2_groups | tojson }};
+const selectedSpecific = "{{ product.specific_product if product else '' }}";
+const rohsCategories = {{ schema.rohs_categories | tojson }};
+
+// ---- AC/DC toggle ----
+function toggleVoltage() {
+  const isAC = document.getElementById('vt_ac').checked;
+  document.getElementById('ac_field').style.display = isAC ? '' : 'none';
+  document.getElementById('dc_field').style.display = isAC ? 'none' : '';
+  document.getElementById('freq_field').closest('div').style.opacity = isAC ? '1' : '0.5';
+}
+document.querySelectorAll('input[name=voltage_type]').forEach(r => r.addEventListener('change', toggleVoltage));
+
+// ---- RoHS category hint ----
+function updateRohsHint() {
+  const sel = document.getElementById('rohs_category');
+  const hint = document.getElementById('rohs_hint');
+  const cat = rohsCategories.find(c => c.id === sel.value);
+  if (!cat) { hint.textContent = ''; return; }
+  if (!cat.in_scope) {
+    hint.innerHTML = '<span style="color:var(--amber)">⚠ This category may be EXEMPT from RoHS. The assessment will flag this — verify the exclusion applies.</span>';
+  } else if (cat.id === '8' || cat.id === '9') {
+    hint.innerHTML = '<span style="color:var(--brand)">Categories 8 &amp; 9 have specific scope rules. In scope since 2014/2017 respectively.</span>';
+  } else if (cat.id === 'unknown') {
+    hint.innerHTML = '<span style="color:var(--muted)">Select a category to help determine RoHS scope.</span>';
+  } else {
+    hint.innerHTML = '<span style="color:var(--green)">✓ In RoHS scope — restricted substance compliance required.</span>';
+  }
+}
+document.getElementById('rohs_category').addEventListener('change', updateRohsHint);
+
+// ---- Part 2 dropdown filtering ----
+function hasRadioChecked() {
+  return document.querySelectorAll('#wireless_checks input:checked').length > 0;
+}
+function rebuildPart2Dropdown() {
+  const pt = document.getElementById('product_type').value;
+  const radio = hasRadioChecked();
+  const sel = document.getElementById('specific_product');
+  const hint = document.getElementById('part2_hint');
+  const cur = sel.value || selectedSpecific;
+  sel.innerHTML = '<option value="">(none — use generic Part 1 only)</option>';
+  let n = 0;
+  for (const g of PART2_GROUPS) {
+    let rel;
+    if (g.is_radio) rel = radio;
+    else if (g.product_types && g.product_types.length) rel = g.product_types.includes(pt);
+    else rel = false;
+    if (!rel) continue;
+    const og = document.createElement('optgroup');
+    og.label = g.parent_title + ' (' + g.directive + ')';
+    for (const o of g.options) {
+      const opt = document.createElement('option');
+      opt.value = o.id;
+      const sc = o.scope.length > 55 ? o.scope.substring(0,55)+'…' : o.scope;
+      opt.textContent = o.title + ' — ' + sc;
+      og.appendChild(opt);
+      n++;
+    }
+    sel.appendChild(og);
+  }
+  if (cur && [...sel.options].some(o => o.value === cur)) sel.value = cur;
+  hint.textContent = n === 0
+    ? (radio ? 'No product-specific Part 2 for this type. Generic standards will apply.'
+             : 'Select a product type or tick a wireless technology to see Part 2 standards.')
+    : n + ' specific standard(s) available — pick one if applicable.';
+}
+document.getElementById('product_type').addEventListener('change', rebuildPart2Dropdown);
+document.querySelectorAll('#wireless_checks input').forEach(cb => cb.addEventListener('change', rebuildPart2Dropdown));
+
+// ---- Power source → voltage type hint ----
+function syncPowerSource() {
+  const ps = document.getElementById('power_source').value;
+  if (['ac_mains'].includes(ps)) {
+    document.getElementById('vt_ac').checked = true;
+  } else if (['dc_mains','ac_adapter','usb_powered','poe','battery'].includes(ps)) {
+    document.getElementById('vt_dc').checked = true;
+  }
+  toggleVoltage();
+}
+document.getElementById('power_source').addEventListener('change', syncPowerSource);
+
+// ---- Init ----
+toggleVoltage();
+rebuildPart2Dropdown();
+updateRohsHint();
+</script>
+{% endblock %}

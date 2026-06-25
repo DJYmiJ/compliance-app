@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}Standards Browser{% endblock %}
+{% block content %}
+
+<div class="breadcrumb"><a href="/">Dashboard</a> / <a href="/admin">Admin</a> / Standards Browser</div>
+
+<div class="card">
+  <h2>📚 Standards Browser</h2>
+  <div style="color:var(--muted);font-size:.85rem;margin:-8px 0 16px">
+    All standards in the system. Click column headers to sort. Use search to filter.
+  </div>
+
+  {# ---- Filter tabs ---- #}
+  <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+    <a href="/admin/standards" class="btn {{ 'btn-primary' if not selected_directive else 'btn-ghost' }} btn-sm">All ({{ totals.all }})</a>
+    {% for dir in directives %}
+    <a href="/admin/standards?directive={{ dir.id }}" class="btn {{ 'btn-primary' if selected_directive == dir.id else 'btn-ghost' }} btn-sm">
+      {{ dir.id }} ({{ totals[dir.id] or 0 }})
+    </a>
+    {% endfor %}
+  </div>
+
+  {# ---- Search ---- #}
+  <form method="get" action="/admin/standards" style="margin-bottom:16px">
+    {% if selected_directive %}<input type="hidden" name="directive" value="{{ selected_directive }}">{% endif %}
+    <div style="display:flex;gap:10px">
+      <input type="text" name="q" value="{{ query or '' }}" placeholder="Search by standard number or title..." style="flex:1">
+      <button type="submit" class="btn btn-primary btn-sm">Search</button>
+      {% if query %}<a href="/admin/standards{% if selected_directive %}?directive={{ selected_directive }}{% endif %}" class="btn btn-ghost btn-sm">Clear</a>{% endif %}
+    </div>
+  </form>
+
+  {# ---- Status filter ---- #}
+  <div style="display:flex;gap:12px;margin-bottom:12px;font-size:.82rem;align-items:center">
+    <span style="color:var(--muted)">Filter by status:</span>
+    <label><input type="checkbox" id="filter-current" checked onchange="applyFilters()"> Current</label>
+    <label><input type="checkbox" id="filter-expiring" checked onchange="applyFilters()"> Expiring</label>
+    <label><input type="checkbox" id="filter-withdrawn" checked onchange="applyFilters()"> Withdrawn</label>
+    <label><input type="checkbox" id="filter-with-tests" onchange="applyFilters()"> Only with test lists</label>
+  </div>
+
+  {# ---- Results table ---- #}
+  <div style="overflow-x:auto">
+  <table id="std-table" style="width:100%;border-collapse:collapse;font-size:.82rem">
+    <thead>
+    <tr style="background:var(--grey-bg)">
+      <th class="sortable" onclick="sortTable(0)" style="padding:6px 10px;text-align:left;width:180px">Standard ↕</th>
+      <th class="sortable" onclick="sortTable(1)" style="padding:6px 10px;text-align:left">Title ↕</th>
+      <th class="sortable" onclick="sortTable(2)" style="padding:6px 10px;width:60px">Dir ↕</th>
+      <th class="sortable" onclick="sortTable(3,'num')" style="padding:6px 10px;width:70px">Tests ↕</th>
+      <th class="sortable" onclick="sortTable(4,'date')" style="padding:6px 10px;width:100px">Effective ↕</th>
+      <th class="sortable" onclick="sortTable(5,'date')" style="padding:6px 10px;width:100px">Withdraws ↕</th>
+      <th class="sortable" onclick="sortTable(6)" style="padding:6px 10px;width:70px">Source ↕</th>
+      <th class="sortable" onclick="sortTable(7)" style="padding:6px 10px;width:60px">Status ↕</th>
+    </tr>
+    </thead>
+    <tbody id="std-body">
+    {% for std in standards %}
+    <tr class="std-row" data-status="{{ 'withdrawn' if std.withdrawn else ('expiring' if std.date_of_withdrawal else 'current') }}" data-tests="{{ std.test_count }}" style="border-bottom:1px solid var(--line)" {% if std.withdrawn %}style="opacity:.6"{% endif %}>
+      <td style="padding:6px 10px"><strong>{{ std.display_name }}</strong></td>
+      <td style="padding:6px 10px;color:var(--muted)">{{ std.title_text[:80] }}{% if std.title_text|length > 80 %}…{% endif %}</td>
+      <td style="padding:6px 10px">{{ std.directive }}</td>
+      <td style="padding:6px 10px;text-align:center" class="sort-num">{{ std.test_count }}</td>
+      <td style="padding:6px 10px" class="sort-date">{{ std.date_of_effect or '—' }}</td>
+      <td style="padding:6px 10px{% if std.withdrawn %};color:var(--red){% endif %}" class="sort-date">{{ std.date_of_withdrawal or '—' }}</td>
+      <td style="padding:6px 10px"><span class="tag {{ 'tag-apply' if std.source == 'curated' else 'tag-na' }}">{{ std.source_short }}</span></td>
+      <td style="padding:6px 10px">
+        {% if std.withdrawn %}
+          <span class="tag" style="background:var(--red-bg);color:var(--red)">W/D</span>
+        {% elif std.date_of_withdrawal %}
+          <span class="tag st-progress">Exp</span>
+        {% else %}
+          <span class="tag st-passed">Cur</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="8" style="padding:20px;text-align:center;color:var(--muted)">No standards found matching your filter.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+
+  <div style="margin-top:12px;font-size:.8rem;color:var(--muted)">
+    Showing <span id="visible-count">{{ standards|length }}</span> of {{ totals.all }} standards.
+    Cur = curated (has test lists), OJ = from Official Journal upload, P2 = Part 2.
+    W/D = withdrawn, Exp = expiring, Cur = current.
+    Click any column header to sort ascending/descending.
+  </div>
+
+  <div style="margin-top:16px">
+    <a class="btn btn-ghost" href="/admin">← Back to Admin</a>
+  </div>
+</div>
+
+<style>
+.sortable{cursor:pointer;user-select:none}
+.sortable:hover{color:var(--brand)}
+.sortable.sorted-asc::after{content:" ▲";color:var(--brand)}
+.sortable.sorted-desc::after{content:" ▼";color:var(--brand)}
+</style>
+
+<script>
+let sortCol = -1;
+let sortAsc = true;
+
+function sortTable(col, type) {
+  const tbody = document.getElementById('std-body');
+  const rows = Array.from(tbody.querySelectorAll('.std-row'));
+  
+  if (sortCol === col) {
+    sortAsc = !sortAsc;
+  } else {
+    sortCol = col;
+    sortAsc = true;
+  }
+  
+  // Update header indicators
+  document.querySelectorAll('.sortable').forEach(th => {
+    th.classList.remove('sorted-asc', 'sorted-desc');
+  });
+  const ths = document.querySelectorAll('.sortable');
+  if (ths[col]) {
+    ths[col].classList.add(sortAsc ? 'sorted-asc' : 'sorted-desc');
+  }
+  
+  rows.sort((a, b) => {
+    let va = a.cells[col].textContent.trim();
+    let vb = b.cells[col].textContent.trim();
+    
+    if (type === 'num') {
+      va = parseInt(va.replace(/\D/g, '')) || 0;
+      vb = parseInt(vb.replace(/\D/g, '')) || 0;
+    } else if (type === 'date') {
+      va = va === '—' ? '0000-00-00' : va;
+      vb = vb === '—' ? '0000-00-00' : vb;
+    }
+    
+    if (va < vb) return sortAsc ? -1 : 1;
+    if (va > vb) return sortAsc ? 1 : -1;
+    return 0;
+  });
+  
+  rows.forEach(r => tbody.appendChild(r));
+}
+
+function applyFilters() {
+  const showCurrent = document.getElementById('filter-current').checked;
+  const showExpiring = document.getElementById('filter-expiring').checked;
+  const showWithdrawn = document.getElementById('filter-withdrawn').checked;
+  const onlyWithTests = document.getElementById('filter-with-tests').checked;
+  
+  let visible = 0;
+  document.querySelectorAll('.std-row').forEach(row => {
+    const status = row.dataset.status;
+    const tests = parseInt(row.dataset.tests);
+    
+    let show = true;
+    if (status === 'current' && !showCurrent) show = false;
+    if (status === 'expiring' && !showExpiring) show = false;
+    if (status === 'withdrawn' && !showWithdrawn) show = false;
+    if (onlyWithTests && tests === 0) show = false;
+    
+    row.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  
+  document.getElementById('visible-count').textContent = visible;
+}
+</script>
+
+{% endblock %}

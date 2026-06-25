@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Admin — Standards Management{% endblock %}
+{% block content %}
+
+<div class="breadcrumb"><a href="/">Dashboard</a> / Admin</div>
+
+<div class="card">
+  <h2>🔧 Standards Management</h2>
+  <div style="color:var(--muted);font-size:.85rem;margin:-8px 0 16px">
+    Upload the latest Official Journal / designated standards lists to keep the system current.
+    The parser extracts standard references, dates of effect, withdrawal dates, and successor standards.
+  </div>
+
+  {% if request.query_params.get('imported') %}
+  <div class="warnings" style="background:var(--green-bg);border-color:#86efac;color:#14532d">
+    <strong>✓ Import complete:</strong> {{ request.query_params.get('imported') }} standards processed,
+    {{ request.query_params.get('dates', '0') }} with date information.
+  </div>
+  {% endif %}
+  {% if error %}
+  <div class="warnings"><strong>Error:</strong> {{ error }}</div>
+  {% endif %}
+
+  <h3 class="section-label">Upload Official Journal / Designated Standards</h3>
+  <form method="post" action="/admin/upload-oj" enctype="multipart/form-data" style="margin-bottom:20px">
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <input type="file" name="file" accept=".xls,.xlsx,.xlsm,.ods" required style="flex:1;min-width:250px">
+      <button type="submit" class="btn btn-primary">📊 Parse &amp; Import</button>
+    </div>
+    <div style="font-size:.8rem;color:var(--muted);margin-top:6px">
+      Accepts .xlsx / .xls files from the EU Official Journal (summary list) or GOV.UK designated standards.
+      The parser detects columns automatically (Reference, Title, Date of publication, Date of withdrawal, etc.).
+    </div>
+  </form>
+
+  <div style="background:var(--blue-bg);border:1px solid #bfdbfe;border-radius:8px;padding:12px 14px;margin-bottom:16px">
+    <strong>Where to get the files:</strong>
+    <ul style="margin:6px 0 0;padding-left:18px;font-size:.84rem">
+      <li><strong>EU LVD:</strong> <a href="https://single-market-economy.ec.europa.eu/single-market/goods/european-standards/harmonised-standards/low-voltage-lvd_en" target="_blank">ec.europa.eu → LVD harmonised standards</a> → download the XLS summary list</li>
+      <li><strong>UK designated standards:</strong> <a href="https://www.gov.uk/government/publications/designated-standards" target="_blank">gov.uk → designated standards</a> → download per-regulation Excel files</li>
+      <li><strong>Other directives:</strong> Use the EU harmonised standards index for EMC, RED, RoHS, Machinery, etc.</li>
+    </ul>
+  </div>
+
+  <h3 class="section-label">Standards by source</h3>
+  <table style="width:100%;border-collapse:collapse;font-size:.86rem">
+    <tr style="background:var(--grey-bg)"><th style="padding:6px 12px;text-align:left">Source</th><th style="padding:6px 12px">Total</th><th style="padding:6px 12px">With dates</th></tr>
+    {% for src in source_counts %}
+    <tr style="border-bottom:1px solid var(--line)">
+      <td style="padding:6px 12px">{{ src.source }}</td>
+      <td style="padding:6px 12px;text-align:center">{{ src.count }}</td>
+      <td style="padding:6px 12px;text-align:center">{{ src.with_dates }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  {% if revisions %}
+  <h3 class="section-label">Import history</h3>
+  <table style="width:100%;border-collapse:collapse;font-size:.82rem">
+    <tr style="background:var(--grey-bg)"><th style="padding:5px 10px;text-align:left">File</th><th style="padding:5px 10px">Source</th><th style="padding:5px 10px">Count</th><th style="padding:5px 10px">Date</th></tr>
+    {% for rev in revisions %}
+    <tr style="border-bottom:1px solid var(--line)">
+      <td style="padding:5px 10px">{{ rev.name }}</td>
+      <td style="padding:5px 10px">{{ rev.source }}</td>
+      <td style="padding:5px 10px;text-align:center">{{ rev.count }}</td>
+      <td style="padding:5px 10px">{{ rev.imported_at|fmt }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+    <a class="btn btn-primary" href="/admin/standards">📚 Standards Browser</a>
+    <a class="btn btn-primary" href="/admin/calendar">📅 Compliance Calendar</a>
+    <a class="btn btn-ghost" href="/admin/timeline">📋 Timeline List</a>
+    <form method="post" action="/admin/clear-oj" style="display:inline" onsubmit="return confirm('Delete ALL standards imported via OJ upload? This cannot be undone.')">
+      <button class="btn btn-danger btn-sm" type="submit">🗑 Clear OJ imports</button>
+    </form>
+    <a class="btn btn-ghost" href="/">Back to Dashboard</a>
+  </div>
+</div>
+
+{% endblock %}

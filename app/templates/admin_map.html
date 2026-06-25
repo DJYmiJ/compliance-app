@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Column Mapping — Import Standards
+<script>
+document.querySelectorAll('input[name=directive_mode]').forEach(r => {
+  r.addEventListener('change', () => {
+    const sel = document.getElementById('directive_select');
+    sel.disabled = document.getElementById('dm_file').checked;
+  });
+});
+</script>
+
+{% endblock %}
+{% block content %}
+
+<div class="breadcrumb"><a href="/">Dashboard</a> / <a href="/admin">Admin</a> / Column Mapping</div>
+
+<div class="card">
+  <h2>📊 Map Columns — {{ filename }}</h2>
+  <div style="color:var(--muted);font-size:.85rem;margin:-8px 0 4px">
+    Found {{ num_rows }} data rows. Select which column contains each piece of data.
+  </div>
+  <div style="background:var(--amber-bg);border:1px solid #fcd34d;border-radius:8px;padding:8px 12px;margin:8px 0 16px;font-size:.82rem;color:var(--amber)">
+    <strong>⚠ Important:</strong> "Date of start of presumption" = when the standard became effective.
+    "Date of withdrawal" = when it EXPIRES (end of presumption). These are DIFFERENT columns — select carefully!
+  </div>
+
+  {# ---- Column preview FIRST so the user can see what's in each column ---- #}
+  <h3 class="section-label">📋 Your file's columns (review before mapping)</h3>
+  <table style="width:100%;border-collapse:collapse;font-size:.82rem;margin-bottom:20px">
+    <tr style="background:var(--grey-bg)">
+      <th style="padding:6px 10px;width:30px">#</th>
+      <th style="padding:6px 10px;text-align:left">Column header</th>
+      <th style="padding:6px 10px;text-align:left">Sample values</th>
+    </tr>
+    {% for col in columns %}
+    <tr style="border-bottom:1px solid var(--line)">
+      <td style="padding:6px 10px;font-weight:700;color:var(--brand)">{{ col.index }}</td>
+      <td style="padding:6px 10px"><strong>{{ col.header }}</strong></td>
+      <td style="padding:6px 10px;color:var(--muted)">{{ col.samples | join(" &nbsp;|&nbsp; ") }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  {# ---- Mapping form ---- #}
+  <form method="post" action="/admin/preview-diff">
+    <input type="hidden" name="filename" value="{{ filename }}">
+    <input type="hidden" name="header_row_idx" value="{{ header_row_idx }}">
+
+    <h3 class="section-label">Assign columns to fields</h3>
+    <table style="width:100%;border-collapse:collapse;font-size:.88rem">
+      <tr style="background:var(--grey-bg)">
+        <th style="padding:8px 12px;text-align:left;width:250px">Field</th>
+        <th style="padding:8px 12px;text-align:left">Which column?</th>
+      </tr>
+      {% for field_id, field_label in fields %}
+      <tr style="border-bottom:1px solid var(--line)">
+        <td style="padding:8px 12px">
+          <strong>{{ field_label }}</strong>
+          {% if field_id == 'standard_ref' %}<span style="color:var(--red)">*</span>{% endif %}
+          {% if field_id == 'date_effect' %}
+            <div style="font-size:.76rem;color:var(--green)">When the standard became usable</div>
+          {% elif field_id == 'date_withdrawal' %}
+            <div style="font-size:.76rem;color:var(--red)">When the standard EXPIRES (often empty for current standards)</div>
+          {% endif %}
+        </td>
+        <td style="padding:8px 12px">
+          <select name="{{ field_id }}" style="width:100%">
+            <option value="">— skip / not in file —</option>
+            {% for col in columns %}
+            <option value="{{ col.index }}" {{ 'selected' if guesses[field_id] is defined and guesses[field_id] == col.index }}>
+              [{{ col.index }}] {{ col.header }}
+            </option>
+            {% endfor %}
+          </select>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <h3 class="section-label">Target Directive</h3>
+    <div style="background:var(--blue-bg);border:1px solid #bfdbfe;border-radius:8px;padding:12px 16px;margin-bottom:16px">
+      <div style="margin-bottom:8px">
+        <strong>Which directive do these standards belong to?</strong>
+        <div style="font-size:.82rem;color:var(--muted);margin-top:4px">
+          If the file has a Legislation/Directive column, select "From file" and map it above.
+          Otherwise select the directive manually.
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <label><input type="radio" name="directive_mode" value="from_file" id="dm_file" checked> From file (use the Legislation column)</label>
+        <label><input type="radio" name="directive_mode" value="manual" id="dm_manual"> Manually assign all to:</label>
+        <select name="directive_override" id="directive_select" style="width:200px" disabled>
+          {% for dir in directives %}
+          <option value="{{ dir.id }}">{{ dir.name }} ({{ dir.id }})</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="btnrow" style="margin-top:20px">
+      <button type="submit" class="btn btn-primary">✓ Preview changes and import</button>
+      <a class="btn btn-ghost" href="/admin">Cancel</a>
+    </div>
+    <div style="font-size:.8rem;color:var(--muted);margin-top:6px">
+      * Standard reference is required. Leave "skip" for fields not in your file.
+      Only standards with an EN/HD/ETSI reference will be imported.
+    </div>
+  </form>
+</div>
+
+
+<script>
+document.querySelectorAll('input[name=directive_mode]').forEach(r => {
+  r.addEventListener('change', () => {
+    const sel = document.getElementById('directive_select');
+    sel.disabled = document.getElementById('dm_file').checked;
+  });
+});
+</script>
+
+{% endblock %}

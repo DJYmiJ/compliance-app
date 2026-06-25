@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div>
+      <h1>{{ app_name }}</h1>
+      <div class="sub">Identify applicable CE/UKCA directives, harmonised standards &amp; tests</div>
+    </div>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/projects/new">New assessment</a>
+      <a href="/admin">Admin</a>
+      {% if require_auth %}<span style="opacity:.7">Login (soon)</span>{% endif %}
+    </nav>
+  </div>
+</header>
+<div class="wrap"><main>
+  {% block content %}{% endblock %}
+</main></div>
+<div class="footer">
+  <strong>Disclaimer:</strong> Indicative tool only — not a substitute for professional conformity
+  assessment. Always verify standard numbers/limits against the current Official Journal / GOV.UK
+  designated-standards lists. Standards change between editions.
+</div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Compliance Calendar{% endblock %}
+{% block content %}
+
+<div class="breadcrumb"><a href="/">Dashboard</a> / <a href="/admin">Admin</a> / Compliance Calendar</div>
+
+<div class="card">
+  <h2>📅 Compliance Calendar</h2>
+  <div style="color:var(--muted);font-size:.85rem;margin:-8px 0 12px">
+    Red = already withdrawn. Orange = within 3 months. Yellow = within a year. Blue = new/effective.
+  </div>
+
+  {# ---- Navigation ---- #}
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+    <div style="display:flex;gap:8px">
+      <a href="/admin/calendar?offset={{ prev_offset }}" class="btn btn-ghost btn-sm">← Previous {{ 12 }} months</a>
+      <a href="/admin/calendar?offset=0" class="btn btn-ghost btn-sm">Today</a>
+      <a href="/admin/calendar?offset={{ next_offset }}" class="btn btn-ghost btn-sm">Next {{ 12 }} months →</a>
+    </div>
+    <div style="font-size:.86rem;color:var(--muted)">
+      <strong>{{ range_label }}</strong> · {{ total_in_view }} events in view
+    </div>
+  </div>
+
+  {% if past_count %}
+  <div style="background:var(--red-bg);border:1px solid #fca5a5;border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:.86rem;color:#991b1b">
+    <strong>{{ past_count }} standards have already been withdrawn.</strong>
+    These should no longer be cited on new Declarations of Conformity.
+    Use the "Previous" button to navigate to past months.
+  </div>
+  {% endif %}
+
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+    {% for month in months %}
+    <div class="cal-month {{ 'cal-empty' if not month.standards }}">
+      <div class="cal-header {{ 'cal-header-today' if month.year == today[:4]|int and month.month == today[5:7]|int }}">{{ month.label }}</div>
+      {% if month.standards %}
+        {% for std in month.standards %}
+        <div class="cal-event cal-{{ std.status }}" title="{{ std.title }}">
+          <div class="cal-event-type">{{ '🔴' if std.event_type == 'withdrawal' else '🔵' }}</div>
+          <div class="cal-event-date">{{ std.date }}</div>
+          <div class="cal-event-name">{{ std.display }}</div>
+          {% if std.replaced_by %}<div class="cal-event-repl">→ {{ std.replaced_by }}</div>{% endif %}
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="cal-no-events">No events</div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  {# Bottom navigation too #}
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px">
+    <a href="/admin/calendar?offset={{ prev_offset }}" class="btn btn-ghost btn-sm">← Previous 12 months</a>
+    <a href="/admin/calendar?offset=0" class="btn btn-ghost btn-sm">Jump to Today</a>
+    <a href="/admin/calendar?offset={{ next_offset }}" class="btn btn-ghost btn-sm">Next 12 months →</a>
+  </div>
+</div>
+
+<style>
+.cal-month{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0;min-height:120px}
+.cal-header{background:var(--grey-bg);padding:6px 10px;font-weight:700;font-size:.82rem;border-radius:10px 10px 0 0;text-align:center}
+.cal-header-today{background:var(--brand);color:#fff}
+.cal-empty{opacity:.5}
+.cal-no-events{text-align:center;color:var(--muted);font-size:.78rem;padding:16px 0}
+.cal-event{padding:6px 10px;border-top:1px solid var(--line);font-size:.76rem}
+.cal-event-type{font-size:.7rem;float:right}
+.cal-event-date{font-weight:700;color:var(--muted)}
+.cal-event-name{font-weight:600;word-break:break-word}
+.cal-event-repl{color:var(--brand);font-size:.72rem}
+.cal-past{background:var(--red-bg)}
+.cal-past .cal-event-name{text-decoration:line-through;color:var(--red)}
+.cal-urgent{background:var(--amber-bg)}
+.cal-urgent .cal-event-name{color:var(--amber)}
+.cal-soon{background:#fef9c3}
+.cal-new{background:var(--blue-bg)}
+.cal-new .cal-event-name{color:var(--brand)}
+.cal-future{background:transparent}
+@media(max-width:900px){.cal-month{grid-column:span 2}}
+@media(max-width:600px){.cal-month{grid-column:span 1}}
+</style>
+
+{% endblock %}

@@ -1,0 +1,726 @@
+{
+  "_doc": "Machinery directive harmonised standards (Type A/B/C). Type A = foundational risk assessment. Type B = specific safety aspects (own tests). Type C = machine-specific (inherit EN ISO 12100 test set). Verify standard numbers/editions against the current OJ/GOV.UK Machinery list before reliance.",
+  "type_b": [
+    {
+      "id": "EN_ISO_13849_1",
+      "title": "EN ISO 13849-1",
+      "directive": "MACHINERY",
+      "scope": "Safety-related parts of control systems - general principles for design. Determines Performance Level (PLr).",
+      "category": "control"
+    },
+    {
+      "id": "EN_ISO_13849_2",
+      "title": "EN ISO 13849-2",
+      "directive": "MACHINERY",
+      "scope": "Safety-related parts of control systems - validation of Performance Levels.",
+      "category": "control"
+    },
+    {
+      "id": "EN_ISO_13855",
+      "title": "EN ISO 13855",
+      "directive": "MACHINERY",
+      "scope": "Positioning of safeguards with respect to the approach speeds of parts of the human body.",
+      "category": "distances"
+    },
+    {
+      "id": "EN_ISO_13857",
+      "title": "EN ISO 13857",
+      "directive": "MACHINERY",
+      "scope": "Safety distances to prevent hazard zones being reached by upper and lower limbs.",
+      "category": "distances"
+    },
+    {
+      "id": "EN_ISO_14119",
+      "title": "EN ISO 14119",
+      "directive": "MACHINERY",
+      "scope": "Interlocking devices associated with guards - principles for design and selection.",
+      "category": "guards"
+    },
+    {
+      "id": "EN_ISO_14120",
+      "title": "EN ISO 14120",
+      "directive": "MACHINERY",
+      "scope": "Guards - general requirements for the design and construction of fixed and movable guards.",
+      "category": "guards"
+    },
+    {
+      "id": "EN_ISO_14118",
+      "title": "EN ISO 14118",
+      "directive": "MACHINERY",
+      "scope": "Prevention of unexpected start-up - energy isolation and dissipation (lockout/tagout).",
+      "category": "isolation"
+    },
+    {
+      "id": "EN_ISO_13856_1",
+      "title": "EN ISO 13856-1",
+      "directive": "MACHINERY",
+      "scope": "Pressure-sensitive protective devices - general principles for the design and testing of pressure-sensitive mats.",
+      "category": "sensing"
+    },
+    {
+      "id": "EN_ISO_13856_2",
+      "title": "EN ISO 13856-2",
+      "directive": "MACHINERY",
+      "scope": "Pressure-sensitive protective devices - principles for design and testing of pressure-sensitive edges and bars.",
+      "category": "sensing"
+    },
+    {
+      "id": "EN_ISO_13856_3",
+      "title": "EN ISO 13856-3",
+      "directive": "MACHINERY",
+      "scope": "Pressure-sensitive protective devices - principles for design and testing of pressure-sensitive bumpers, plates, wires and similar devices.",
+      "category": "sensing"
+    },
+    {
+      "id": "EN_61496_1",
+      "title": "EN IEC 61496-1",
+      "directive": "MACHINERY",
+      "scope": "Electro-sensitive protective equipment (ESPE) - general requirements and tests (light curtains, laser scanners).",
+      "category": "sensing"
+    },
+    {
+      "id": "EN_61496_2",
+      "title": "EN IEC 61496-2",
+      "directive": "MACHINERY",
+      "scope": "Particular requirements for equipment using active opto-electronic protective devices (AOPD).",
+      "category": "sensing"
+    },
+    {
+      "id": "EN_61496_3",
+      "title": "EN IEC 61496-3",
+      "directive": "MACHINERY",
+      "scope": "Particular requirements for active opto-electronic protective devices responsive to diffuse reflection (AOPDDR).",
+      "category": "sensing"
+    },
+    {
+      "id": "EN_349",
+      "title": "EN 349",
+      "directive": "MACHINERY",
+      "scope": "Minimum gaps to avoid crushing of parts of the human body.",
+      "category": "distances"
+    },
+    {
+      "id": "EN_ISO_14123_1",
+      "title": "EN ISO 14123-1",
+      "directive": "MACHINERY",
+      "scope": "Reduction of risks to health from hazardous substances emitted by machinery - principles and specifications for machinery manufacturers.",
+      "category": "emissions"
+    },
+    {
+      "id": "EN_ISO_14123_2",
+      "title": "EN ISO 14123-2",
+      "directive": "MACHINERY",
+      "scope": "Reduction of risks - methodology of leading to verification procedures.",
+      "category": "emissions"
+    },
+    {
+      "id": "EN_626_1",
+      "title": "EN 626-1",
+      "directive": "MACHINERY",
+      "scope": "Reduction of risk to health from hazardous substances emitted by machinery.",
+      "category": "emissions"
+    },
+    {
+      "id": "EN_1037",
+      "title": "EN 1037",
+      "directive": "MACHINERY",
+      "scope": "Prevention of unexpected start-up.",
+      "category": "isolation"
+    },
+    {
+      "id": "EN_1127_1",
+      "title": "EN 1127-1",
+      "directive": "MACHINERY",
+      "scope": "Explosive atmospheres - explosion prevention and protection - basic concepts and methodology.",
+      "category": "explosive"
+    },
+    {
+      "id": "EN_13478",
+      "title": "EN 13478",
+      "directive": "MACHINERY",
+      "scope": "Fire prevention and fire protection - assessment of fire risk and reduction of fire risk.",
+      "category": "fire"
+    },
+    {
+      "id": "EN_614_1",
+      "title": "EN 614-1",
+      "directive": "MACHINERY",
+      "scope": "Design principles for establishing ergonomic characteristics - terminology and general principles.",
+      "category": "ergonomics"
+    },
+    {
+      "id": "EN_1005_1",
+      "title": "EN 1005-1",
+      "directive": "MACHINERY",
+      "scope": "Human physical performance - terms and definitions.",
+      "category": "ergonomics"
+    },
+    {
+      "id": "EN_1005_2",
+      "title": "EN 1005-2",
+      "directive": "MACHINERY",
+      "scope": "Human physical performance - manual handling of materials and components associated with machinery.",
+      "category": "ergonomics"
+    },
+    {
+      "id": "EN_1005_3",
+      "title": "EN 1005-3",
+      "directive": "MACHINERY",
+      "scope": "Human physical performance - recommended force limits for machinery operation.",
+      "category": "ergonomics"
+    },
+    {
+      "id": "EN_1005_4",
+      "title": "EN 1005-4",
+      "directive": "MACHINERY",
+      "scope": "Human physical performance - evaluation of working postures and movements in relation to machinery.",
+      "category": "ergonomics"
+    },
+    {
+      "id": "EN_1005_5",
+      "title": "EN 1005-5",
+      "directive": "MACHINERY",
+      "scope": "Human physical performance - risk assessment for repetitive handling at high frequency.",
+      "category": "ergonomics"
+    },
+    {
+      "id": "EN_ISO_12100_handbook",
+      "title": "EN ISO/TR 14121-2",
+      "directive": "MACHINERY",
+      "scope": "Risk assessment - practical guidance and examples of methods/tools.",
+      "category": "risk"
+    },
+    {
+      "id": "EN_ISO_19394",
+      "title": "EN ISO 19394",
+      "directive": "MACHINERY",
+      "scope": "Monitoring of guards - principles for design and selection of devices for monitoring guards.",
+      "category": "guards"
+    },
+    {
+      "id": "EN_13862",
+      "title": "EN 13862",
+      "directive": "MACHINERY",
+      "scope": "Mobile and/or driveable work platforms - performance tests.",
+      "category": "lifting"
+    }
+  ],
+  "type_b_tests": {
+    "control_pl": {
+      "name": "Performance Level (PL) assessment of safety control functions",
+      "description": "Determine the required Performance Level (PLr) for each safety function. Calculate the achieved PL from MTTFd, DC, CCF and category. Verify PL achieved >= PLr."
+    },
+    "control_validation": {
+      "name": "Validation of safety control system",
+      "description": "Verify by analysis and testing that the safety-related parts of the control system achieve their specified Performance Level."
+    },
+    "safety_distance_calc": {
+      "name": "Safety distance calculation & verification",
+      "description": "Calculate and verify minimum safety distances from safeguards to the hazard zone based on approach speed, reach distance, and stopping performance."
+    },
+    "interlock_test": {
+      "name": "Interlocking device functional test",
+      "description": "Test that interlocking devices prevent operation when guards are open and allow operation only when guards are closed. Test reliability and fault behaviour."
+    },
+    "guard_strength": {
+      "name": "Guard mechanical strength & position test",
+      "description": "Verify guards withstand foreseeable forces, are correctly positioned, and cannot be easily bypassed."
+    },
+    "energy_isolation": {
+      "name": "Energy isolation & dissipation test (lockout/tagout)",
+      "description": "Verify that energy can be safely isolated and dissipated. Verify the effectiveness of locking devices and that residual energy is released."
+    },
+    "espe_test": {
+      "name": "Electro-sensitive protective equipment (ESPE) functional test",
+      "description": "Test ESPE detection capability, response time, muting functions, and fault detection per EN 61496 series."
+    },
+    "pressure_sensitive_test": {
+      "name": "Pressure-sensitive device activation test",
+      "description": "Test pressure-sensitive mats, edges, and bars for correct actuation force, response time, and effective detection zone."
+    },
+    "crush_gap": {
+      "name": "Minimum gap verification (crushing avoidance)",
+      "description": "Measure and verify that all gaps between moving parts meet minimum values to avoid crushing body parts."
+    },
+    "emission_assessment": {
+      "name": "Hazardous substance emission assessment",
+      "description": "Assess and quantify emissions of hazardous substances. Verify containment, extraction, or reduction measures."
+    },
+    "explosion_risk": {
+      "name": "Explosion risk assessment (ATEX)",
+      "description": "Identify ignition sources, assess explosion risk, and apply appropriate protection methods for equipment in potentially explosive atmospheres."
+    },
+    "fire_risk": {
+      "name": "Fire risk assessment & fire protection",
+      "description": "Assess fire risk considering flammable materials and ignition sources. Verify fire prevention/protection measures."
+    },
+    "ergonomic_force": {
+      "name": "Operating force & ergonomic posture assessment",
+      "description": "Measure operating forces and assess working postures against recommended limits for the intended user population."
+    },
+    "noise_assessment": {
+      "name": "Noise emission measurement & declaration",
+      "description": "Measure A-weighted sound pressure at the operator position and sound power level per EN ISO 11200 series / EN ISO 3740 series."
+    },
+    "vibration_assessment": {
+      "name": "Vibration emission measurement",
+      "description": "Measure hand-arm or whole-body vibration emission values per EN 1032 / EN 12096."
+    }
+  },
+  "type_b_test_map": {
+    "EN_ISO_13849_1": [
+      "control_pl"
+    ],
+    "EN_ISO_13849_2": [
+      "control_validation"
+    ],
+    "EN_ISO_13855": [
+      "safety_distance_calc"
+    ],
+    "EN_ISO_13857": [
+      "safety_distance_calc"
+    ],
+    "EN_ISO_14119": [
+      "interlock_test"
+    ],
+    "EN_ISO_14120": [
+      "guard_strength"
+    ],
+    "EN_ISO_14118": [
+      "energy_isolation"
+    ],
+    "EN_1037": [
+      "energy_isolation"
+    ],
+    "EN_ISO_13856_1": [
+      "pressure_sensitive_test"
+    ],
+    "EN_ISO_13856_2": [
+      "pressure_sensitive_test"
+    ],
+    "EN_ISO_13856_3": [
+      "pressure_sensitive_test"
+    ],
+    "EN_61496_1": [
+      "espe_test"
+    ],
+    "EN_61496_2": [
+      "espe_test"
+    ],
+    "EN_61496_3": [
+      "espe_test"
+    ],
+    "EN_349": [
+      "crush_gap"
+    ],
+    "EN_ISO_14123_1": [
+      "emission_assessment"
+    ],
+    "EN_ISO_14123_2": [
+      "emission_assessment"
+    ],
+    "EN_626_1": [
+      "emission_assessment"
+    ],
+    "EN_1127_1": [
+      "explosion_risk"
+    ],
+    "EN_13478": [
+      "fire_risk"
+    ],
+    "EN_614_1": [
+      "ergonomic_force"
+    ],
+    "EN_1005_2": [
+      "ergonomic_force"
+    ],
+    "EN_1005_3": [
+      "ergonomic_force"
+    ],
+    "EN_1005_4": [
+      "ergonomic_force"
+    ]
+  },
+  "type_c": [
+    {
+      "id": "EN_201",
+      "title": "EN 201",
+      "scope": "Injection moulding machines."
+    },
+    {
+      "id": "EN_422",
+      "title": "EN 422",
+      "scope": "Blow moulding machines for hollow articles."
+    },
+    {
+      "id": "EN_12099",
+      "title": "EN 12099",
+      "scope": "Extrusion lines for plastics and rubber."
+    },
+    {
+      "id": "EN_692",
+      "title": "EN 692",
+      "scope": "Mechanical power presses."
+    },
+    {
+      "id": "EN_693",
+      "title": "EN 693",
+      "scope": "Hydraulic power presses."
+    },
+    {
+      "id": "EN_201_bending",
+      "title": "EN 12622",
+      "scope": "Press brakes for the cold working of sheet metal."
+    },
+    {
+      "id": "EN_1378",
+      "title": "EN 1378",
+      "scope": "Tools for pressing - hydraulic presses for sheet metal."
+    },
+    {
+      "id": "EN_ISO_16089",
+      "title": "EN ISO 16089",
+      "scope": "Stationary grinding machines (surface, cylindrical, tool & cutter)."
+    },
+    {
+      "id": "EN_ISO_23125",
+      "title": "EN ISO 23125",
+      "scope": "Machine tools - turning centres/lathes."
+    },
+    {
+      "id": "EN_ISO_23135",
+      "title": "EN ISO 23135",
+      "scope": "Machine tools - milling machines."
+    },
+    {
+      "id": "EN_12417",
+      "title": "EN 12417",
+      "scope": "Machine tools - drilling machines."
+    },
+    {
+      "id": "EN_12879",
+      "title": "EN 12879",
+      "scope": "Wire and bar drawing machines."
+    },
+    {
+      "id": "EN_1550",
+      "title": "EN 1550",
+      "scope": "Work-holding chucks (machine tools)."
+    },
+    {
+      "id": "EN_940",
+      "title": "EN 940",
+      "scope": "Woodworking machines - multi-side moulding machines."
+    },
+    {
+      "id": "EN_859",
+      "title": "EN 859",
+      "scope": "Woodworking - hand-fed thickness planing machines."
+    },
+    {
+      "id": "EN_860",
+      "title": "EN 860",
+      "scope": "Woodworking - thickness planing machines (one side)."
+    },
+    {
+      "id": "EN_861",
+      "title": "EN 861",
+      "scope": "Woodworking - surface planing and thicknessing machines."
+    },
+    {
+      "id": "EN_848_1",
+      "title": "EN 848-1",
+      "scope": "Woodworking - hand-fed single spindle vertical moulding (routers)."
+    },
+    {
+      "id": "EN_848_2",
+      "title": "EN 848-2",
+      "scope": "Woodworking - numerically controlled (NC) boring machines."
+    },
+    {
+      "id": "EN_1218_1",
+      "title": "EN 1218-1",
+      "scope": "Woodworking - tenoning machines."
+    },
+    {
+      "id": "EN_12779",
+      "title": "EN 12779",
+      "scope": "Woodworking - chip and dust extraction systems."
+    },
+    {
+      "id": "EN_1212",
+      "title": "EN 1212",
+      "scope": "Woodworking - edge banding machines."
+    },
+    {
+      "id": "EN_1870_1",
+      "title": "EN 1870-1",
+      "scope": "Woodworking - circular sawing machines (table saws)."
+    },
+    {
+      "id": "EN_1870_11",
+      "title": "EN 1870-11",
+      "scope": "Woodworking - vertical panel sawing machines."
+    },
+    {
+      "id": "EN_1010_1",
+      "title": "EN 1010-1",
+      "scope": "Printing and paper converting machines - common requirements."
+    },
+    {
+      "id": "EN_1010_2",
+      "title": "EN 1010-2",
+      "scope": "Printing machines - offset printing."
+    },
+    {
+      "id": "EN_1010_3",
+      "title": "EN 1010-3",
+      "scope": "Printing machines - die-cutting."
+    },
+    {
+      "id": "EN_1010_4",
+      "title": "EN 1010-4",
+      "scope": "Printing machines - bookbinding."
+    },
+    {
+      "id": "EN_1010_5",
+      "title": "EN 1010-5",
+      "scope": "Printing machines - corrugated board machines."
+    },
+    {
+      "id": "EN_415_1",
+      "title": "EN 415-1",
+      "scope": "Packaging machines - common requirements."
+    },
+    {
+      "id": "EN_415_2",
+      "title": "EN 415-2",
+      "scope": "Packaging machines - pre-made rigid package packaging."
+    },
+    {
+      "id": "EN_415_3",
+      "title": "EN 415-3",
+      "scope": "Packaging machines - form, fill and seal machines."
+    },
+    {
+      "id": "EN_415_4",
+      "title": "EN 415-4",
+      "scope": "Packaging machines - palletisers and depalletisers."
+    },
+    {
+      "id": "EN_415_5",
+      "title": "EN 415-5",
+      "scope": "Packaging machines - wrapping machines."
+    },
+    {
+      "id": "EN_415_6",
+      "title": "EN 415-6",
+      "scope": "Packaging machines - form, fill and seal machines for sachet packets."
+    },
+    {
+      "id": "EN_617",
+      "title": "EN 617",
+      "scope": "Continuous handling equipment - storage of bulk materials in silos/bunkers."
+    },
+    {
+      "id": "EN_618",
+      "title": "EN 618",
+      "scope": "Continuous handling - fixed belt conveyors and feeders for loose bulk materials."
+    },
+    {
+      "id": "EN_619",
+      "title": "EN 619",
+      "scope": "Continuous handling - mechanical handling of unit loads."
+    },
+    {
+      "id": "EN_620",
+      "title": "EN 620",
+      "scope": "Continuous handling - fixed belt conveyors for loose bulk materials."
+    },
+    {
+      "id": "EN_741",
+      "title": "EN 741",
+      "scope": "Continuous handling - pneumatic handling systems."
+    },
+    {
+      "id": "EN_1726_1",
+      "title": "EN 1726-1",
+      "scope": "Industrial trucks - self-propelled trucks up to 10 t capacity."
+    },
+    {
+      "id": "EN_1551",
+      "title": "EN 1551",
+      "scope": "Industrial trucks - driverless trucks and their systems."
+    },
+    {
+      "id": "EN_16307",
+      "title": "EN 16307",
+      "scope": "Industrial trucks - pedestrian-propelled trucks."
+    },
+    {
+      "id": "EN_1494",
+      "title": "EN 1494",
+      "scope": "Lifting equipment - mobile or movable jacks."
+    },
+    {
+      "id": "EN_1495",
+      "title": "EN 1495",
+      "scope": "Lifting platforms - masts and non-mast vertical lifting platforms."
+    },
+    {
+      "id": "EN_13157",
+      "title": "EN 13157",
+      "scope": "Cranes - safe use of non-fixed lifting equipment."
+    },
+    {
+      "id": "EN_13921",
+      "title": "EN 13921",
+      "scope": "Lifting equipment - attachments for lifting."
+    },
+    {
+      "id": "EN_1677_1",
+      "title": "EN 1677-1",
+      "scope": "Lifting components - forged steel lifting hooks."
+    },
+    {
+      "id": "EN_13414_1",
+      "title": "EN 13414-1",
+      "scope": "Wire rope slings - safety."
+    },
+    {
+      "id": "EN_710",
+      "title": "EN 710",
+      "scope": "Foundry moulding/coremaking machinery and equipment."
+    },
+    {
+      "id": "EN_1249",
+      "title": "EN 1249",
+      "scope": "Foundry equipment - melting and treatment of metal."
+    },
+    {
+      "id": "EN_1672_1",
+      "title": "EN 1672-1",
+      "scope": "Food processing machinery - common requirements."
+    },
+    {
+      "id": "EN_453",
+      "title": "EN 453",
+      "scope": "Food machinery - planetary mixers (dough mixers)."
+    },
+    {
+      "id": "EN_12852",
+      "title": "EN 12852",
+      "scope": "Food machinery - food processors and blenders."
+    },
+    {
+      "id": "EN_1674",
+      "title": "EN 1674",
+      "scope": "Food machinery - dough moulders/reducers."
+    },
+    {
+      "id": "EN_1676",
+      "title": "EN 1676",
+      "scope": "Food machinery - bowl elevators."
+    },
+    {
+      "id": "EN_13321",
+      "title": "EN 13321",
+      "scope": "Food machinery - rotary bowl mixers."
+    },
+    {
+      "id": "EN_12746",
+      "title": "EN 12746",
+      "scope": "Textile machinery - common requirements."
+    },
+    {
+      "id": "EN_12780",
+      "title": "EN 12780",
+      "scope": "Textile machinery - spinning machines."
+    },
+    {
+      "id": "EN_13288",
+      "title": "EN 13288",
+      "scope": "Textile machinery - flax preparation."
+    },
+    {
+      "id": "EN_690",
+      "title": "EN 690",
+      "scope": "Agricultural machinery - fertilizer spreaders."
+    },
+    {
+      "id": "EN_703",
+      "title": "EN 703",
+      "scope": "Agricultural machinery - mowers (flail and rotary)."
+    },
+    {
+      "id": "EN_704",
+      "title": "EN 704",
+      "scope": "Agricultural machinery - pick-up balers."
+    },
+    {
+      "id": "EN_745",
+      "title": "EN 745",
+      "scope": "Agricultural machinery - mounted rotary mowers."
+    },
+    {
+      "id": "EN_13918",
+      "title": "EN 13918",
+      "scope": "Agricultural machinery - mounted/side-mounted rotary mowers (wide)."
+    },
+    {
+      "id": "EN_15562",
+      "title": "EN 15562",
+      "scope": "Agricultural machinery - post drivers."
+    },
+    {
+      "id": "EN_14017",
+      "title": "EN 14017",
+      "scope": "Agricultural machinery - solid fertilizer spreaders."
+    },
+    {
+      "id": "EN_14018",
+      "title": "EN 14018",
+      "scope": "Agricultural machinery - fodder harvesters."
+    },
+    {
+      "id": "EN_500_1",
+      "title": "EN 500-1",
+      "scope": "Road construction machinery - common requirements."
+    },
+    {
+      "id": "EN_500_2",
+      "title": "EN 500-2",
+      "scope": "Road construction - pavers."
+    },
+    {
+      "id": "EN_13524",
+      "title": "EN 13524",
+      "scope": "Road maintenance vehicles - requirements and testing."
+    },
+    {
+      "id": "EN_16242",
+      "title": "EN 16242",
+      "scope": "Agricultural machinery - common requirements."
+    },
+    {
+      "id": "EN_16571",
+      "title": "EN 16571",
+      "scope": "Agricultural machinery - common requirements (general)."
+    },
+    {
+      "id": "EN_1111",
+      "title": "EN 1111",
+      "scope": "Hydraulic presses for machine tools."
+    },
+    {
+      "id": "EN_12622",
+      "title": "EN 12622",
+      "scope": "Press brakes for sheet metal cold working."
+    },
+    {
+      "id": "EN_13288_textile",
+      "title": "EN 13288",
+      "scope": "Textile machinery - flax scutching machines."
+    }
+  ]
+}

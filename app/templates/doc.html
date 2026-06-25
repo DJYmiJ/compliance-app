@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+{% block title %}Declaration of Conformity — {{ project.name }}{% endblock %}
+{% block content %}
+
+<div class="breadcrumb">
+  <a href="/">Dashboard</a> /
+  <a href="/projects/{{ project.id }}">{{ project.name }}</a> /
+  Declaration of Conformity
+</div>
+
+{% if not all_tests_passed %}
+<div class="warnings" style="margin-bottom:16px">
+  <h3>⚠ Draft Declaration</h3>
+  <p style="margin:0;font-size:.88rem">This project has {{ passed }}/{{ total }} tests passed. The Declaration of Conformity should only be signed once ALL tests have passed and the technical file is complete.</p>
+</div>
+{% endif %}
+
+<div class="card" style="max-width:800px;margin:0 auto">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+    <div>
+      <a href="/projects/{{ project.id }}" class="btn btn-ghost btn-sm">← Back to project</a>
+      <a href="/projects/{{ project.id }}/meta" class="btn btn-ghost btn-sm">Edit manufacturer info</a>
+    </div>
+    <button onclick="window.print()" class="btn btn-primary btn-sm">🖨 Print / Save PDF</button>
+  </div>
+
+  {# ---- The actual DoC document (printable) ---- #}
+  <div class="doc-document">
+    <div style="text-align:center;margin-bottom:24px">
+      <h1 style="font-size:1.4rem;margin:0 0 4px">EU DECLARATION OF CONFORMITY</h1>
+      <div style="font-size:.85rem;color:var(--muted)">
+        {% if meta.doc_number %}No. {{ meta.doc_number }}{% endif %}
+      </div>
+    </div>
+
+    <p style="font-size:.92rem;line-height:1.7">
+      <strong>{{ meta.manufacturer_name or '[Manufacturer name]' }}</strong>
+      {% if meta.manufacturer_address %}<br>{{ meta.manufacturer_address }}{% endif %}
+      {% if meta.manufacturer_country %}<br>{{ meta.manufacturer_country }}{% endif %}
+    </p>
+
+    <p style="font-size:.92rem;line-height:1.7">
+      hereby declares under our sole responsibility that the following product:
+    </p>
+
+    <table class="doc-table">
+      <tr>
+        <td class="doc-label">Product / Brand name</td>
+        <td>{{ meta.brand_name or product.product_name }}</td>
+      </tr>
+      <tr>
+        <td class="doc-label">Model / Type</td>
+        <td>{{ meta.product_model or '[Model number]' }}</td>
+      </tr>
+      <tr>
+        <td class="doc-label">Product description</td>
+        <td>{{ meta.product_type_desc or product.product_type }}{% if product.ac_voltage %}, {{ product.ac_voltage }}V AC{% endif %}{% if product.dc_voltage %}, {{ product.dc_voltage }}V DC{% endif %}{% if product.max_power_w %}, {{ product.max_power_w }}W{% endif %}</td>
+      </tr>
+      <tr>
+        <td class="doc-label">Serial / Batch</td>
+        <td>{{ meta.serial_or_batch or '[See product label]' }}</td>
+      </tr>
+    </table>
+
+    <p style="font-size:.92rem;line-height:1.7">
+      is in conformity with the relevant Union harmonisation legislation:
+    </p>
+
+    <table class="doc-table">
+      {% for d in doc_directives %}
+      <tr>
+        <td class="doc-label">Directive / Regulation</td>
+        <td>
+          <strong>{{ d.name }}</strong>
+          {% if d.ce_ref %}<br>{{ d.ce_ref }}{% endif %}
+          {% if d.is_red %}
+          <br><em style="font-size:.82rem;color:#555">Articles: 3.1(a) Health &amp; Safety · 3.1(b) EMC · 3.1(c) Radio Spectrum</em>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    {% if testing_standards %}
+    <p style="font-size:.88rem;margin-top:16px"><strong>Applied harmonised standards:</strong></p>
+    <table class="doc-table">
+      {% for st in testing_standards %}
+      <tr>
+        <td>{{ st.title }}</td>
+        <td style="color:var(--muted)">{{ st.references|join("; ") }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+
+    {% if other_standards %}
+    <p style="font-size:.88rem;margin-top:16px"><strong>Other applicable standards:</strong></p>
+    <table class="doc-table">
+      {% for st in other_standards %}
+      <tr>
+        <td>{{ st.title }}</td>
+        <td style="color:var(--muted)">{{ st.references|join("; ") }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+
+    {% if meta.notified_body_name %}
+    <p style="font-size:.92rem;line-height:1.7;margin-top:16px">
+      <strong>Notified Body:</strong> {{ meta.notified_body_name }}
+      {% if meta.notified_body_number %}(NB {{ meta.notified_body_number }}){% endif %}
+      {% if meta.nb_certificate_ref %}<br>Certificate: {{ meta.nb_certificate_ref }}{% endif %}
+    </p>
+    {% endif %}
+
+    <p style="font-size:.88rem;line-height:1.7;margin-top:16px">
+      The technical documentation is kept at: {{ meta.tech_file_location or '[Location — e.g. manufacturer\'s premises]' }}
+    </p>
+
+    <p style="font-size:.88rem;color:var(--muted);margin-top:12px;font-style:italic">
+      Signed for and on behalf of: {{ meta.manufacturer_name or '[Manufacturer]' }}
+    </p>
+
+    <div style="margin-top:40px;display:flex;justify-content:space-between;gap:40px">
+      <div>
+        <div style="font-size:.85rem;color:var(--muted)">Place of issue</div>
+        <div style="font-size:.92rem;margin-top:20px;border-bottom:1px solid #333;padding-bottom:2px;min-width:180px">
+          {{ meta.signatory_place or ' ' }}
+        </div>
+      </div>
+      <div>
+        <div style="font-size:.85rem;color:var(--muted)">Date</div>
+        <div style="font-size:.92rem;margin-top:20px;border-bottom:1px solid #333;padding-bottom:2px;min-width:120px">
+          {{ meta.signatory_date or ' ' }}
+        </div>
+      </div>
+      <div>
+        <div style="font-size:.85rem;color:var(--muted)">Name &amp; function</div>
+        <div style="font-size:.92rem;margin-top:20px;border-bottom:1px solid #333;padding-bottom:2px;min-width:200px">
+          {{ meta.signatory_name or ' ' }}
+        </div>
+        <div style="font-size:.78rem;color:var(--muted)">{{ meta.signatory_role }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.doc-document{background:#fff;border:1px solid var(--line);padding:40px 50px;border-radius:8px;font-family:"Times New Roman",Georgia,serif}
+.doc-table{width:100%;border-collapse:collapse;margin:8px 0}
+.doc-table td,.doc-table th{padding:6px 12px;border:1px solid #ddd;font-size:.88rem;text-align:left}
+.doc-table th{background:var(--grey-bg);font-weight:600}
+.doc-label{font-weight:600;white-space:nowrap;width:180px;background:var(--grey-bg)}
+@media print{
+  .topbar,.breadcrumb,.warnings,.btn{display:none!important}
+  .doc-document{border:none;padding:0;max-width:none}
+  body{background:#fff}
+  .card{box-shadow:none;border:none}
+}
+</style>
+{% endblock %}

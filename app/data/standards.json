@@ -1,0 +1,338 @@
+{
+  "version": "0.1.0",
+  "last_updated": "2026-06-16",
+  "standards": [
+    {
+      "id": "EN_IEC_62368_1",
+      "primary_directive": "LVD",
+      "title": "EN IEC 62368-1",
+      "full_title": "Audio/video, information and communication technology equipment - Part 1: Safety requirements",
+      "scope": "The principal harmonised safety standard for IT, AV and communication technology equipment under LVD (and the safety essential requirement under RED). Replaced EN 60950-1 and EN 60065.",
+      "applies_under": {
+        "any": [
+          {"field": "product_type", "op": "in", "value": ["it_equipment", "av_equipment", "communication_equipment", "wearable_portable"]},
+          {"field": "has_radio", "op": "eq", "value": true}
+        ]
+      },
+      "tests": [
+        {"id": "62368_markings", "name": "Markings, ratings & warnings review", "description": "Verify nameplate ratings, safety-related markings and warning symbols.", "notes": "Verify energy source classifications (ES1/ES2/ES3) are documented."},
+        {"id": "62368_input", "name": "Power input / rated voltage & frequency", "description": "Confirm equipment operates correctly across the declared rated voltage/frequency range.", "notes": "Confirm mains ratings if applicable."},
+        {"id": "62368_temp_normal", "name": "Temperature test - normal operating conditions", "description": "Measure accessible part and component temperatures at rated input under normal load."},
+        {"id": "62368_temp_fault", "name": "Temperature / fault test - abnormal & single-fault conditions", "description": "Apply credible single faults (blocked ventilation, locked motors, component short) and verify no hazard."},
+        {"id": "62368_dielectric", "name": "Dielectric strength (hi-pot / electric strength) test", "description": "Apply high voltage between mains and accessible/SELV circuits to verify insulation withstand.", "notes": "Typically 1500 V AC for basic insulation between mains & SELV (verify per Table)."},
+        {"id": "62368_touch_current", "name": "Touch current & protective conductor current", "description": "Measure touch current to accessible parts and protective earth current against limits.", "notes": "Class I equipment - protective conductor current is critical."},
+        {"id": "62368_creeepage", "name": "Creepage & clearance distances", "description": "Measure minimum distances through air and along surfaces between circuits of different voltage/pollution degree.", "notes": "Account for overvoltage category and pollution degree."},
+        {"id": "62368_accessibility", "name": "Accessibility of hazardous energy sources (ES2/ES3)", "description": "Verify that parts presenting electrical, thermal or mechanical energy hazards are not accessible.", "notes": "Use the accessibility jointed test finger."},
+        {"id": "62368_mech_impact", "name": "Mechanical strength - impact, drop & steady force", "description": "Spring impact, drop and steady force tests on enclosure and accessible parts."},
+        {"id": "62368_fire", "name": "Fire / flammability - needle-flame & 50W flame", "description": "Ignitability and flame spread tests on fire enclosure materials and PISPs.", "notes": "Applies where a fire risk is present; verify material V-rating."},
+        {"id": "62368_stability", "name": "Stability test", "description": "Verify floor-standing / tall equipment does not tip over in normal use."},
+        {"id": "62368_radiation", "name": "Radiation hazards assessment", "description": "Laser (Class 1), X-ray, UV and audible acoustic energy review where applicable.", "applies_under": {"field": "product_type", "op": "in", "value": ["av_equipment", "it_equipment"]}, "notes": "Often N/A; include where optical/radiation sources are present."},
+        {"id": "62368_battery", "name": "Integral battery safety assessment", "description": "Assess integral batteries against cell/battery safety standard (e.g. EN IEC 62133).", "applies_under": {"field": "has_battery", "op": "eq", "value": true}},
+        {"id": "62368_connectors", "name": "Interconnects / port & connector tests", "description": "Verify mains plugs, appliance couplers and user-accessible connectors meet dimensional & safety requirements."}
+      ]
+    },
+    {
+      "id": "EN_IEC_60335_1",
+      "primary_directive": "LVD",
+      "title": "EN IEC 60335-1",
+      "full_title": "Household and similar electrical appliances - Safety - Part 1: General requirements",
+      "scope": "Principal safety standard for household and similar electrical appliances (white goods, kitchen, cleaning, heating) under LVD. Part 2 standards apply for specific appliances.",
+      "applies_under": {
+        "any": [
+          {"field": "product_type", "op": "in", "value": ["household_appliance"]}
+        ]
+      },
+      "tests": [
+        {"id": "60335_marking", "name": "Marking & instructions", "description": "Verify rating plate, warnings and user instructions."},
+        {"id": "60335_live_access", "name": "Protection against access to live parts", "description": "Confirm live parts are not accessible (test finger/probe)."},
+        {"id": "60335_power_input", "name": "Power input & starting", "description": "Verify rated power/current and motor starting."},
+        {"id": "60335_heating", "name": "Heating test (normal operation)", "description": "Measure temperatures under normal operating conditions."},
+        {"id": "60335_leakage", "name": "Leakage current & dielectric strength at operating temperature", "description": "Measure leakage current and apply electric strength test hot."},
+        {"id": "60335_transient", "name": "Transient overvoltages", "description": "Verify insulation withstands transients on the supply."},
+        {"id": "60335_moisture", "name": "Moisture resistance", "description": "Spillage, ingress (IP) and damp heat assessment."},
+        {"id": "60335_abnormal", "name": "Abnormal operation tests", "description": "Stalled motors, shorted controls, blocked ventilation, etc."},
+        {"id": "60335_stability", "name": "Stability & mechanical hazards", "description": "Tip-over stability and moving-parts guarding."},
+        {"id": "60335_mech_strength", "name": "Mechanical strength", "description": "Impact and drop tests."},
+        {"id": "60335_structure", "name": "Structure review", "description": "Internal layout, fasteners, supply connections."},
+        {"id": "60335_wiring", "name": "Internal wiring & external cords", "description": "Wiring, cord anchorage, supply connection."},
+        {"id": "60335_earth", "name": "Provision for earthing", "description": "Continuity and effectiveness of protective earth."},
+        {"id": "60335_clearance", "name": "Clearances, creepage & solid insulation", "description": "Minimum distances and insulation verification."},
+        {"id": "60335_heat_fire", "name": "Resistance to heat & fire", "description": "Ball-pressure and glow/needle-flame tests."}
+      ]
+    },
+    {
+      "id": "EN_62841_1",
+      "primary_directive": "LVD",
+      "title": "EN IEC 62841-1",
+      "full_title": "Electric motor-operated hand-held tools, transportable tools and lawn and garden machinery - Safety - Part 1: General requirements",
+      "scope": "Principal safety standard for portable/transportable power tools and garden machinery under LVD. Replaced EN 60745-1 and EN 50144. Part-specific standards apply for individual tools.",
+      "applies_under": {"field": "product_type", "op": "in", "value": ["power_tool"]},
+      "tests": [
+        {"id": "62841_marking", "name": "Marking & instructions", "description": "Rating plate, warnings and user instructions."},
+        {"id": "62841_shock", "name": "Protection against electric shock", "description": "Live parts inaccessible; insulation classification (Class I/II/III)."},
+        {"id": "62841_heating", "name": "Heating test", "description": "Temperature rise under normal load."},
+        {"id": "62841_leakage", "name": "Leakage current & dielectric strength", "description": "Leakage current and electric strength (hi-pot) test."},
+        {"id": "62841_moisture", "name": "Moisture resistance (IP)", "description": "Resistance to water/dust ingress where declared."},
+        {"id": "62841_abnormal", "name": "Abnormal operation tests", "description": "Stall, overload, locked rotor and single-fault tests."},
+        {"id": "62841_mechanical", "name": "Mechanical hazards & strength", "description": "Guards, starting torque, mechanical strength and drops."},
+        {"id": "62841_earth", "name": "Provision for earthing", "description": "Protective earth continuity and effectiveness (Class I)."},
+        {"id": "62841_clearance", "name": "Clearances, creepage & solid insulation", "description": "Minimum distances and insulation verification."},
+        {"id": "62841_heat_fire", "name": "Resistance to heat & fire", "description": "Ball-pressure and glow-wire/needle-flame tests."}
+      ]
+    },
+    {
+      "id": "EN_60598_1",
+      "primary_directive": "LVD",
+      "title": "EN IEC 60598-1",
+      "full_title": "Luminaires - Part 1: General requirements and tests",
+      "scope": "Principal safety standard for luminaires (lighting fittings) under LVD. Part-specific standards apply for luminaire types (fixed, portable, recessed, etc.).",
+      "applies_under": {"field": "product_type", "op": "in", "value": ["lighting_equipment"]},
+      "tests": [
+        {"id": "60598_classification", "name": "Classification & marking", "description": "IP, luminaire class, mounting markings and instructions."},
+        {"id": "60598_structure", "name": "Structure review", "description": "Mechanical construction, terminal blocks, threaded connections."},
+        {"id": "60598_wiring", "name": "Internal & external wiring", "description": "Conductor sizing, cord anchorage, supply connections."},
+        {"id": "60598_shock", "name": "Protection against electric shock", "description": "Insulation and accessibility of live parts."},
+        {"id": "60598_earth", "name": "Provision for earthing", "description": "Earth continuity for Class I luminaires."},
+        {"id": "60598_ip", "name": "Protection against dust & moisture (IP)", "description": "Ingress protection test for the declared IP rating."},
+        {"id": "60598_insulation", "name": "Insulation resistance & electric strength", "description": "Megger and hi-pot test on insulation."},
+        {"id": "60598_thermal", "name": "Endurance & thermal test", "description": "Temperature cycling and endurance operation."},
+        {"id": "60598_heat_fire", "name": "Resistance to heat, fire & tracking", "description": "Ball-pressure, glow-wire and CTI/PTI verification of insulating materials."}
+      ]
+    },
+    {
+      "id": "EN_55032",
+      "primary_directive": "EMC",
+      "title": "EN 55032 / CISPR 32",
+      "full_title": "Electromagnetic compatibility of multimedia equipment - Emission requirements",
+      "scope": "Emission standard for multimedia equipment (IT, AV, comms). Replaced EN 55022 and EN 55013. Class A (commercial) vs Class B (residential) limits.",
+      "applies_under": {
+        "any": [
+          {"field": "product_type", "op": "in", "value": ["it_equipment", "av_equipment", "communication_equipment", "wearable_portable"]}
+        ]
+      },
+      "tests": [
+        {"id": "55032_conducted", "name": "Conducted emission - AC mains port (150 kHz - 30 MHz)", "description": "Measure conducted disturbances on the mains port against Class A/B limits.", "applies_under": {"field": "is_mains_connected", "op": "eq", "value": true}},
+        {"id": "55032_conducted_dc", "name": "Conducted emission - DC / network / telecom ports", "description": "Conducted emission on wired signal ports (where ports are present)."},
+        {"id": "55032_radiated_low", "name": "Radiated emission - 30 MHz to 1 GHz", "description": "Measure radiated field strength against Class A/B limits (OATS or SAC)."},
+        {"id": "55032_radiated_high", "name": "Radiated emission - 1 GHz to 6 GHz", "description": "Radiated emission above 1 GHz for equipment with internal frequencies > 108 MHz."}
+      ]
+    },
+    {
+      "id": "EN_61000_3_2",
+      "primary_directive": "EMC",
+      "title": "EN 61000-3-2",
+      "full_title": "Limits for harmonic current emissions (equipment input current <= 16 A per phase)",
+      "scope": "Harmonics injected into the public mains supply by mains-connected equipment.",
+      "applies_under": {
+        "all": [
+          {"field": "is_mains_connected", "op": "eq", "value": true},
+          {"any": [
+            {"field": "max_power_w", "op": "gte", "value": 75},
+            {"field": "product_type", "op": "in", "value": ["lighting_equipment", "household_appliance"]}
+          ]}
+        ]
+      },
+      "tests": [
+        {"id": "61000_3_2_harmonics", "name": "Harmonic current emissions test", "description": "Measure harmonic currents drawn from the mains against Class A/B/C/D limits.", "notes": "Equipment < 75 W is generally exempt unless lighting (Class C/D)."}
+      ]
+    },
+    {
+      "id": "EN_61000_3_3",
+      "primary_directive": "EMC",
+      "title": "EN 61000-3-3",
+      "full_title": "Limitation of voltage changes, voltage fluctuations and flicker (<= 16 A per phase)",
+      "scope": "Flicker and voltage fluctuations injected into the public mains supply.",
+      "applies_under": {"all": [{"field": "is_mains_connected", "op": "eq", "value": true}]},
+      "tests": [
+        {"id": "61000_3_3_flicker", "name": "Voltage fluctuations & flicker test", "description": "Measure d(t), dmax, dc and Plt (long-term flicker) against limits."}
+      ]
+    },
+    {
+      "id": "EN_55035",
+      "primary_directive": "EMC",
+      "title": "EN 55035 / CISPR 35",
+      "full_title": "Multimedia equipment - Immunity requirements",
+      "scope": "Immunity standard for multimedia equipment (IT/AV/comms). Replaced EN 55024 and EN 55020.",
+      "applies_under": {
+        "any": [
+          {"field": "product_type", "op": "in", "value": ["it_equipment", "av_equipment", "communication_equipment", "wearable_portable"]}
+        ]
+      },
+      "tests": [
+        {"id": "61000_4_2_esd", "name": "Electrostatic discharge (ESD) immunity - EN 61000-4-2", "description": "Contact/air discharge to enclosure and accessible points (e.g. 4 kV contact / 8 kV air)."},
+        {"id": "61000_4_3_radiated", "name": "Radiated RF electromagnetic field immunity - EN 61000-4-3", "description": "80-1000 MHz (and above where applicable) field immunity at 3 V/m (or 10 V/m)."},
+        {"id": "61000_4_4_eft", "name": "Electrical fast transient / burst immunity - EN 61000-4-4", "description": "Fast transients on AC/DC power and signal lines.", "applies_under": {"any": [{"field": "is_mains_connected", "op": "eq", "value": true}, {"field": "has_signal_ports", "op": "eq", "value": true}]}, "notes": "Apply to mains/DC power ports and signal ports > 3 m."},
+        {"id": "61000_4_5_surge", "name": "Surge immunity - EN 61000-4-5", "description": "1.2/50 us voltage surges on AC power lines to earth/coupled.", "applies_under": {"field": "is_mains_connected", "op": "eq", "value": true}},
+        {"id": "61000_4_6_conducted", "name": "Conducted RF immunity - EN 61000-4-6", "description": "150 kHz-80 MHz common-mode disturbance on signal/DC ports.", "applies_under": {"field": "has_signal_ports", "op": "eq", "value": true}},
+        {"id": "61000_4_8_mag", "name": "Power-frequency magnetic field immunity - EN 61000-4-8", "description": "50 Hz magnetic field immunity for magnetically susceptible equipment."},
+        {"id": "61000_4_11_dips", "name": "Voltage dips & interruptions immunity - EN 61000-4-11", "description": "Mains voltage dips and short interruptions.", "applies_under": {"field": "is_mains_connected", "op": "eq", "value": true}}
+      ]
+    },
+    {
+      "id": "EN_55014_1",
+      "primary_directive": "EMC",
+      "title": "EN 55014-1 / CISPR 14-1",
+      "full_title": "Requirements for household appliances, electric tools and similar apparatus - Emission",
+      "scope": "Emission standard for household appliances and electric/hand-held tools (motors, switches, regulators). Used alongside EN 61000-3-2/-3-3.",
+      "applies_under": {
+        "any": [{"field": "product_type", "op": "in", "value": ["household_appliance", "power_tool"]}]
+      },
+      "tests": [
+        {"id": "55014_conducted", "name": "Conducted emission - mains terminal (148 kHz - 30 MHz)", "description": "Continuous conducted disturbance on the mains terminal (quasi-peak / average).", "applies_under": {"field": "is_mains_connected", "op": "eq", "value": true}},
+        {"id": "55014_disturbance_power", "name": "Disturbance power / radiated emission (30 - 300 MHz)", "description": "Absorption-clamp disturbance power and/or radiated emission measurement."},
+        {"id": "55014_clicks", "name": "Discontinuous disturbance ('clicks')", "description": "Short-duration disturbances from switching operations (thermostats, programmers, switches)."}
+      ]
+    },
+    {
+      "id": "EN_55014_2",
+      "primary_directive": "EMC",
+      "title": "EN 55014-2 / CISPR 14-2",
+      "full_title": "Requirements for household appliances, electric tools and similar apparatus - Immunity",
+      "scope": "Immunity standard for household appliances and electric/hand-held tools (categorised by type).",
+      "applies_under": {
+        "any": [{"field": "product_type", "op": "in", "value": ["household_appliance", "power_tool"]}]
+      },
+      "tests": [
+        {"id": "55014_2_esd", "name": "ESD immunity - EN 61000-4-2", "description": "Contact/air electrostatic discharge immunity."},
+        {"id": "55014_2_radiated", "name": "Radiated RF immunity - EN 61000-4-3", "description": "Radiated electromagnetic field immunity (3 V/m)."},
+        {"id": "55014_2_eft", "name": "EFT/burst immunity - EN 61000-4-4", "description": "Electrical fast transients on signal/control and power lines.", "applies_under": {"field": "is_mains_connected", "op": "eq", "value": true}},
+        {"id": "55014_2_surge", "name": "Surge immunity - EN 61000-4-5", "description": "Surge on AC power lines.", "applies_under": {"field": "is_mains_connected", "op": "eq", "value": true}},
+        {"id": "55014_2_conducted", "name": "Conducted RF immunity - EN 61000-4-6", "description": "Conducted RF disturbance on signal/control lines."},
+        {"id": "55014_2_dips", "name": "Voltage dips & interruptions - EN 61000-4-11", "description": "Mains voltage dips and short interruptions.", "applies_under": {"field": "is_mains_connected", "op": "eq", "value": true}}
+      ]
+    },
+    {
+      "id": "EN_61000_6_3",
+      "primary_directive": "EMC",
+      "title": "EN IEC 61000-6-3 / -6-4 (generic emission)",
+      "full_title": "Generic emission standard (residential/commercial/light-industrial = -6-3; industrial = -6-4)",
+      "scope": "Generic emission standard used when NO product-specific emission standard applies. Use as fallback.",
+      "applies_under": {
+        "all": [
+          {"field": "product_type", "op": "not_in", "value": ["it_equipment", "av_equipment", "communication_equipment", "wearable_portable", "household_appliance"]},
+          {"any": [{"field": "product_type", "op": "in", "value": ["lighting_equipment", "industrial_equipment", "toy", "other"]}]}
+        ]
+      },
+      "tests": [
+        {"id": "generic_conducted", "name": "Conducted emission - mains port", "description": "Radiated/conducted emission per generic limits (Class B if residential).", "applies_under": {"field": "is_mains_connected", "op": "eq", "value": true}},
+        {"id": "generic_radiated", "name": "Radiated emission - 30 MHz to 1 GHz", "description": "Radiated emission per generic limits."},
+        {"id": "generic_harmonics", "name": "Harmonics & flicker", "description": "EN 61000-3-2 / -3-3 where mains-connected and within scope.", "applies_under": {"field": "is_mains_connected", "op": "eq", "value": true}}
+      ]
+    },
+    {
+      "id": "EN_61000_6_1",
+      "primary_directive": "EMC",
+      "title": "EN IEC 61000-6-1 / -6-2 (generic immunity)",
+      "full_title": "Generic immunity standard (residential/commercial/light-industrial = -6-1; industrial = -6-2)",
+      "scope": "Generic immunity standard used when NO product-specific immunity standard applies. Use as fallback.",
+      "applies_under": {
+        "all": [
+          {"field": "product_type", "op": "not_in", "value": ["it_equipment", "av_equipment", "communication_equipment", "wearable_portable", "household_appliance"]},
+          {"any": [{"field": "product_type", "op": "in", "value": ["lighting_equipment", "industrial_equipment", "toy", "other"]}]}
+        ]
+      },
+      "tests": [
+        {"id": "gen_imm_esd", "name": "ESD immunity - EN 61000-4-2", "description": "Contact/air ESD immunity."},
+        {"id": "gen_imm_radiated", "name": "Radiated RF immunity - EN 61000-4-3", "description": "Radiated field immunity at 3 V/m (residential) / 10 V/m (industrial)."},
+        {"id": "gen_imm_eft", "name": "EFT/burst immunity - EN 61000-4-4", "description": "Fast transients on power and signal ports."},
+        {"id": "gen_imm_surge", "name": "Surge immunity - EN 61000-4-5", "description": "Surge on AC power lines.", "applies_under": {"field": "is_mains_connected", "op": "eq", "value": true}},
+        {"id": "gen_imm_conducted", "name": "Conducted RF immunity - EN 61000-4-6", "description": "Conducted RF on signal/DC ports."},
+        {"id": "gen_imm_dips", "name": "Voltage dips & interruptions - EN 61000-4-11", "description": "Mains dips/interruptions.", "applies_under": {"field": "is_mains_connected", "op": "eq", "value": true}}
+      ]
+    },
+    {
+      "id": "RED_SAFETY",
+      "primary_directive": "RED",
+      "title": "EN IEC 62368-1 (RED safety, Art. 3.1a)",
+      "full_title": "Safety of radio equipment - assessment under EN IEC 62368-1",
+      "scope": "Satisfies the RED health & safety essential requirement (Art. 3.1a). Applies regardless of voltage - even battery/low-voltage radio devices. Reuses the EN IEC 62368-1 test set.",
+      "applies_under": {"field": "has_radio", "op": "eq", "value": true},
+      "ref_tests": "EN_IEC_62368_1"
+    },
+    {
+      "id": "EN_301_489_1",
+      "primary_directive": "RED",
+      "title": "EN 301 489-1 (+ relevant part -xx)",
+      "full_title": "EMC standard for radio equipment and services - Part 1: Common technical requirements",
+      "scope": "RED EMC essential requirement (Art. 3.1b). Part 1 (common) plus a product-specific part (e.g. -17 broadband data, -3 SRD, -52 IMT/cellular, -33 CB radio).",
+      "applies_under": {"field": "has_radio", "op": "eq", "value": true},
+      "tests": [
+        {"id": "489_conducted", "name": "Conducted emission - DC/power port", "description": "Conducted emission on DC power and charging ports.", "applies_under": {"any": [{"field": "is_mains_connected", "op": "eq", "value": true}, {"field": "has_dc_port", "op": "eq", "value": true}]}},
+        {"id": "489_conducted_mains", "name": "Conducted emission - AC mains port", "description": "Conducted emission on AC mains port.", "applies_under": {"field": "is_mains_connected", "op": "eq", "value": true}},
+        {"id": "489_radiated", "name": "Radiated emission (standby + dedicated Tx mode)", "description": "Radiated emission in the dedicated charging config and Tx (standby) mode."},
+        {"id": "489_esd", "name": "ESD immunity - EN 61000-4-2", "description": "Contact/air ESD immunity (e.g. 4 kV contact / 8 kV air)."},
+        {"id": "489_radiated_imm", "name": "Radiated RF immunity - EN 61000-4-3", "description": "Radiated field immunity at 3 V/m (residential) / 10 V/m (industrial)."},
+        {"id": "489_eft", "name": "EFT/burst immunity - EN 61000-4-4", "description": "Fast transients on DC/AC power ports.", "applies_under": {"field": "is_mains_connected", "op": "eq", "value": true}},
+        {"id": "489_surge", "name": "Surge immunity - EN 61000-4-5", "description": "Surge on AC mains lines.", "applies_under": {"field": "is_mains_connected", "op": "eq", "value": true}},
+        {"id": "489_conducted_imm", "name": "Conducted RF immunity - EN 61000-4-6", "description": "Conducted RF on DC/antenna ports."},
+        {"id": "489_dips", "name": "Voltage dips & interruptions - EN 61000-4-11", "description": "Mains dips/interruptions.", "applies_under": {"field": "is_mains_connected", "op": "eq", "value": true}}
+      ]
+    },
+    {
+      "id": "EN_300_328",
+      "primary_directive": "RED",
+      "title": "EN 300 328",
+      "full_title": "Wideband transmission systems; Data transmission equipment operating in the 2.4 GHz ISM band",
+      "scope": "RED spectrum requirement (Art. 3.1c) for 2.4 GHz equipment: Wi-Fi b/g/n, Bluetooth, BLE, Zigbee, Thread.",
+      "applies_under": {"field": "radio_bands", "op": "contains", "value": "2.4GHz"},
+      "tests": [
+        {"id": "328_max_power", "name": "Maximum transmit power (EIRP)", "description": "Confirm EIRP <= 20 dBm (100 mW)."},
+        {"id": "328_psd", "name": "Power Spectral Density (PSD)", "description": "PSD limit (e.g. <= 10 dBm/MHz EIRP)."},
+        {"id": "328_duty_cycle", "name": "Duty cycle, Tx-sequence & media utilisation", "description": "Transmit duty cycle, accumulated transmit time and media utilisation."},
+        {"id": "328_freq", "name": "Nominal centre frequency & frequency drift", "description": "Centre frequency accuracy and drift over temperature."},
+        {"id": "328_bandwidth", "name": "Occupied channel bandwidth / modulation bandwidth", "description": "Confirm 99% energy bandwidth within the band."},
+        {"id": "328_tx_spurious", "name": "Spurious emissions - transmitter (TX mode)", "description": "Out-of-band and spurious domain emissions in transmit mode (30 MHz - 12.75 GHz)."},
+        {"id": "328_rx_spurious", "name": "Spurious emissions - receiver (idle mode)", "description": "Spurious emissions in standby/receive mode."},
+        {"id": "328_blocking", "name": "Receiver blocking / co-channel & adjacent channel rejection", "description": "Receiver selectivity and blocking (PER/CRC criteria)."}
+      ]
+    },
+    {
+      "id": "EN_301_893",
+      "primary_directive": "RED",
+      "title": "EN 301 893",
+      "full_title": "5 GHz RLAN; Wideband transmission systems operating in the 5 GHz range",
+      "scope": "RED spectrum requirement (Art. 3.1c) for 5 GHz Wi-Fi (802.11a/n/ac/ax). Includes DFS and TPC requirements.",
+      "applies_under": {"field": "radio_bands", "op": "contains", "value": "5GHz"},
+      "tests": [
+        {"id": "893_power", "name": "Nominal centre frequency, occupancy & transmit power", "description": "Channel occupancy, centre frequency and EIRP (200 mW / 1 W depending on band/sub-band)."},
+        {"id": "893_psd", "name": "Transmit Power Spectral Density", "description": "PSD limit verification."},
+        {"id": "893_tx_unwanted", "name": "Transmitter unwanted emissions", "description": "Out-of-band and spurious domain emissions in transmit mode."},
+        {"id": "893_rx_spurious", "name": "Receiver spurious emissions", "description": "Spurious emissions in idle/receive mode."},
+        {"id": "893_blocking", "name": "Adjacent channel selectivity & blocking", "description": "Receiver ACS and blocking performance."},
+        {"id": "893_dfs", "name": "Dynamic Frequency Selection (DFS)", "description": "Radar detection & channel evacuation in 5250-5350 & 5470-5725 MHz.", "applies_under": {"field": "uses_5_dfs_band", "op": "eq", "value": true}, "notes": "Required in DFS sub-bands."},
+        {"id": "893_tpc", "name": "Transmit Power Control (TPC)", "description": "Power reduction capability in certain sub-bands.", "applies_under": {"field": "uses_5_dfs_band", "op": "eq", "value": true}},
+        {"id": "893_adaptivity", "name": "Adaptivity (channel access mechanisms)", "description": "Listen-before-talk / channel access to share the band."}
+      ]
+    },
+    {
+      "id": "EN_300_220",
+      "primary_directive": "RED",
+      "title": "EN 300 220",
+      "full_title": "Short Range Devices (SRD) operating in the 25 MHz to 1 000 MHz range",
+      "scope": "RED spectrum requirement (Art. 3.1c) for sub-1 GHz SRD: 433 MHz, 868 MHz (EU 863-870), LoRa.",
+      "applies_under": {"field": "radio_bands", "op": "contains", "value": "subGHz"},
+      "tests": [
+        {"id": "220_freq_error", "name": "Frequency error", "description": "Carrier frequency error under nominal and extreme conditions."},
+        {"id": "220_bandwidth", "name": "Occupied bandwidth / modulation bandwidth", "description": "99% occupied bandwidth within permitted channel."},
+        {"id": "220_power", "name": "Maximum transmit power / ERP", "description": "EIRP/ERP within sub-band limit (e.g. 10 mW / 25 mW / 500 mW depending on band & duty cycle)."},
+        {"id": "220_tx_spurious", "name": "Spurious emissions (TX)", "description": "Transmitter out-of-band and spurious domain emissions."},
+        {"id": "220_rx_spurious", "name": "Spurious emissions (RX)", "description": "Receiver spurious emissions."},
+        {"id": "220_blocking", "name": "Adjacent channel selectivity & blocking", "description": "Receiver selectivity and blocking."},
+        {"id": "220_freq_stability", "name": "Frequency stability under environmental conditions", "description": "Frequency stability over temperature and supply voltage."}
+      ]
+    },
+    {
+      "id": "EN_62479",
+      "primary_directive": "RED",
+      "title": "EN 62479 (low power) / EN 50663",
+      "full_title": "Assessment of the compliance of low-power electronic and electrical equipment (<= 10-20 MHz to 300 GHz) with human exposure limits",
+      "scope": "RED RF exposure (Art. 3.1a). EN 62479 for devices <= 20 mW (low-power exemption); EN 50663 for 1 GHz-300 GHz <= 20 mW. Higher power / body-worn devices require SAR testing (EN 62209 / EN 50566).",
+      "applies_under": {"field": "has_radio", "op": "eq", "value": true},
+      "tests": [
+        {"id": "62479_power", "name": "RF exposure compliance - low-power assessment", "description": "Demonstrate total radiated power <= 20 mW threshold to claim exemption.", "applies_under": {"field": "low_power_radio", "op": "eq", "value": true}},
+        {"id": "62479_sar", "name": "SAR / RF exposure assessment", "description": "Specific Absorption Rate measurement for body-worn / high-power (> 20 mW) devices.", "applies_under": {"field": "body_worn", "op": "eq", "value": true}, "notes": "Requires an accredited SAR lab (EN 62209-1/-2, EN 50566)."},
+        {"id": "62479_distance", "name": "RF exposure assessment - distance-based (EN 62311)", "description": "Assessment of compliance with human RF exposure limits for equipment used beyond 20 cm from the body (MPE / exclusion-zone method).", "applies_under": {"all": [{"field": "has_radio", "op": "eq", "value": true}, {"field": "low_power_radio", "op": "eq", "value": false}, {"field": "body_worn", "op": "eq", "value": false}]}}
+      ]
+    }
+  ]
+}

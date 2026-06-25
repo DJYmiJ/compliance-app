@@ -1,0 +1,320 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }} — {{ app_name }}{% endblock %}
+{% block content %}
+
+<div class="breadcrumb"><a href="/">Dashboard</a> / {{ project.name }}</div>
+
+<div class="card" style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;padding:14px 18px">
+  <div>
+    <h2 style="margin:0 0 2px">{{ project.name }}</h2>
+    <div style="font-size:.85rem;color:var(--muted)">
+      {{ view.product.product_type }} · {{ view.product.power_source }}
+      {% if view.product.ac_voltage %}· {{ view.product.ac_voltage }} V AC{% endif %}
+      {% if view.product.dc_voltage %}· {{ view.product.dc_voltage }} V DC{% endif %}
+      {% if view.product.wireless_technologies %}· {{ view.product.wireless_technologies|join(", ") }}{% endif %}
+      {% if project.status == 'complete' %} · <span class="tag st-passed">Complete</span>{% elif project.status == 'in_testing' %} · <span class="tag st-progress">In testing</span>{% endif %}
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="btn btn-primary btn-sm" href="/projects/{{ project.id }}/doc" target="_blank">📄 DoC</a>
+    <a class="btn btn-primary btn-sm" href="/projects/{{ project.id }}/techfile">📁 Tech File</a>
+    <a class="btn btn-ghost btn-sm" href="/projects/{{ project.id }}/edit">Edit details</a>
+    <a class="btn btn-ghost btn-sm" href="/projects/{{ project.id }}/meta">Manufacturer info</a>
+    <form method="post" action="/projects/{{ project.id }}/delete" onsubmit="return confirm('Delete this project and all its test data?')">
+      <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+    </form>
+  </div>
+</div>
+
+{# ---- Tab navigation ---- #}
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('overview',this)">Overview</button>
+  <button class="tab-btn" onclick="showTab('requirements',this)">Requirements ({{ view.summary.tests_total }})</button>
+  <button class="tab-btn" onclick="showTab('compliance',this)">Compliance</button>
+</div>
+
+{# ============================ OVERVIEW ============================ #}
+<div class="tab-panel active" id="tab-overview">
+  {% set s = view.summary %}
+  <div class="summary">
+    <div class="stat"><div class="n">{{ s.directives_applicable }}</div><div class="l">Directives</div></div>
+    <div class="stat"><div class="n">{{ s.standards_total }}</div><div class="l">Standards</div></div>
+    <div class="stat"><div class="n">{{ s.tests_total }}</div><div class="l">Unique tests</div></div>
+    <div class="stat pass"><div class="n">{{ s.passed }}/{{ s.total_applied }}</div><div class="l">Passed</div></div>
+    {% if s.na_count %}<div class="stat"><div class="n">{{ s.na_count }}</div><div class="l">N/A</div></div>{% endif %}
+  </div>
+  {% if s.total_applied %}
+  <div class="progress" style="margin-top:8px"><span style="width:{{ (s.passed/s.total_applied*100)|round }}%"></span></div>
+  <div style="text-align:center;font-size:.78rem;color:var(--muted);margin-top:4px">{{ (s.passed/s.total_applied*100)|round }}% complete{% if s.na_count %} · {{ s.na_count }} not-applicable excluded{% endif %}{% if s.duplicates_removed and s.duplicates_removed > 0 %} · {{ s.duplicates_removed }} duplicate(s) merged{% endif %}</div>
+  {% elif s.tests_total %}
+  <div style="text-align:center;font-size:.78rem;color:var(--muted);margin-top:8px">All {{ s.tests_total }} test(s) marked not-applicable.</div>
+  {% endif %}
+
+  {% if view.warnings %}
+  <div class="warnings" style="margin-top:16px">
+    <h3>⚠ Notes &amp; things to verify</h3>
+    <ul style="margin:0;padding-left:18px">{% for w in view.warnings %}<li>{{ w }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+
+  <div class="card" style="margin-top:16px">
+    <h2>Directives applicable</h2>
+    {% for d in view.directives %}
+      <div class="dir" style="padding:12px 0;border-top:1px solid var(--line)">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <strong>{{ d.name }}</strong>
+          {% if d.rohs_exempt %}<span class="tag" style="background:var(--amber-bg);color:var(--amber)">⚠ Exempt</span>{% else %}<span class="tag tag-apply">{{ d.standards|length }} std</span>{% endif %}
+        </div>
+        <div style="font-size:.84rem;color:var(--muted);margin-top:4px">{{ d.reason[:140] }}{% if d.reason|length > 140 %}…{% endif %}</div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="card">
+    <h2>Quick actions</h2>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn btn-primary btn-sm" href="/projects/{{ project.id }}/doc" target="_blank">📄 View Declaration of Conformity</a>
+      <form method="post" action="/projects/{{ project.id }}/status" style="display:inline">
+        {% if project.status != 'in_testing' %}
+        <input type="hidden" name="status" value="in_testing">
+        <button class="btn btn-ghost btn-sm" type="submit">Mark as in testing</button>
+        {% endif %}
+      </form>
+      {% if s.passed == s.total_applied and s.total_applied > 0 %}
+      <form method="post" action="/projects/{{ project.id }}/status" style="display:inline">
+        <input type="hidden" name="status" value="complete">
+        <button class="btn btn-primary btn-sm" type="submit">✓ Mark complete</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{# ============================ REQUIREMENTS ============================ #}
+<div class="tab-panel" id="tab-requirements">
+  {% if s.duplicates_removed and s.duplicates_removed > 0 %}
+  <div style="font-size:.82rem;color:var(--amber);margin-bottom:12px">
+    {{ s.duplicates_removed }} duplicate test(s) across standards have been merged — each test now appears once.
+  </div>
+  {% endif %}
+  {% for d in view.directives %}
+    <div class="dir" style="padding:14px 0;border-top:1px solid var(--line)">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div>
+          <strong><a href="#" onclick="showDirective('{{ d.id }}');return false" style="color:var(--ink);text-decoration:none;border-bottom:2px dotted var(--brand)">{{ d.name }} ℹ</a></strong>
+          <div style="font-size:.78rem;color:var(--muted)">CE: {{ d.ce_ref }}{% if d.ukca_ref %} &nbsp;|&nbsp; UKCA: {{ d.ukca_ref }}{% endif %}</div>
+        </div>
+        {% if d.rohs_exempt %}<span class="tag" style="background:var(--amber-bg);color:var(--amber)">⚠ Exemption claimed</span>{% else %}<span class="tag tag-apply">Applies</span>{% endif %}
+      </div>
+      <div style="font-size:.86rem;color:#334155;margin:6px 0 8px">{{ d.reason }}</div>
+
+      {% for st in d.standards %}
+      <details class="std">
+        <summary>{{ st.title }}
+          <span style="color:var(--muted);font-weight:400">
+            {{ st.tests|length }} test(s){% if st.merged %} · merged{% endif %}
+          </span>
+        </summary>
+        {% if st.scope %}<div class="scope">{{ st.scope }}</div>{% endif %}
+        {% if st.note %}<div class="note" style="font-size:.8rem;color:var(--brand);margin-bottom:6px">{{ st.note }}</div>{% endif %}
+        {% if st.tests %}
+        <div class="bulk-actions">
+          <span style="font-size:.74rem;color:var(--muted);align-self:center">Quick set all:</span>
+          <form method="post" action="/projects/{{ project.id }}/bulk-status" class="bulk-form">
+            {% for t in st.tests %}<input type="hidden" name="tests" value="{{ t.standard_id }}::{{ t.id }}">{% endfor %}
+            <input type="hidden" name="status" value="passed">
+            <input type="hidden" name="anchor" value="t-{{ st.tests[0].standard_id }}-{{ st.tests[0].id }}">
+            <button type="submit" class="btn btn-ghost btn-xs">✓ Passed</button>
+          </form>
+          <form method="post" action="/projects/{{ project.id }}/bulk-status" class="bulk-form">
+            {% for t in st.tests %}<input type="hidden" name="tests" value="{{ t.standard_id }}::{{ t.id }}">{% endfor %}
+            <input type="hidden" name="status" value="not_applicable">
+            <input type="hidden" name="anchor" value="t-{{ st.tests[0].standard_id }}-{{ st.tests[0].id }}">
+            <button type="submit" class="btn btn-ghost btn-xs">⊘ N/A</button>
+          </form>
+        </div>
+          {% for t in st.tests %}
+            <div class="testrow" id="t-{{ t.standard_id }}-{{ t.id }}">
+              <div class="qa-btns">
+                {# Pass button - DISABLED when N/A so a stray click can't clobber a deliberate N/A. #}
+                <form method="post" action="/projects/{{ project.id }}/tests/{{ t.standard_id }}/{{ t.id }}/status" class="qa-form">
+                  <input type="hidden" name="status" value="passed">
+                  <button type="submit" class="qa-btn qa-pass {{ 'on' if t.status=='passed' }} {{ 'dis' if t.status=='not_applicable' }}"
+                          title="{{ 'Undo N/A (↺) first, then pass' if t.status=='not_applicable' else 'Mark passed' }}"
+                          {{ 'disabled' if t.status=='not_applicable' }}>✓</button>
+                </form>
+                {# N/A button - one click, no need to open the test detail. #}
+                <form method="post" action="/projects/{{ project.id }}/tests/{{ t.standard_id }}/{{ t.id }}/status" class="qa-form">
+                  <input type="hidden" name="status" value="not_applicable">
+                  <button type="submit" class="qa-btn qa-na {{ 'on' if t.status=='not_applicable' }}"
+                          title="Mark not applicable">N/A</button>
+                </form>
+                {# Reset to pending - the escape hatch out of N/A / passed. #}
+                {% if t.status != 'pending' %}
+                <form method="post" action="/projects/{{ project.id }}/tests/{{ t.standard_id }}/{{ t.id }}/status" class="qa-form">
+                  <input type="hidden" name="status" value="pending">
+                  <button type="submit" class="qa-btn qa-reset" title="Reset to pending">↺</button>
+                </form>
+                {% endif %}
+              </div>
+              <div style="flex:1">
+                <div class="tn">
+                  <a href="/projects/{{ project.id }}/tests/{{ t.standard_id }}/{{ t.id }}" style="color:var(--ink);text-decoration:none">{{ t.name }}</a>
+                  {% if t.modified_by_part2 %}<span class="tag st-progress">Part 2</span>{% endif %}
+                </div>
+                {% if t.also_satisfies %}
+                <div class="note" style="color:var(--green)">↳ Also satisfies: {{ t.also_satisfies|join("; ") }}</div>
+                {% endif %}
+              </div>
+              <div class="right">
+                <span class="tag st-{{ t.status }}">{{ t.status_label }}</span>
+                {% if t.attachment_count %}<div style="font-size:.76rem;color:var(--muted);margin-top:3px">📎 {{ t.attachment_count }}</div>{% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="empty" style="padding:8px 0">All tests covered under standards above.</div>
+        {% endif %}
+      </details>
+      {% endfor %}
+    </div>
+  {% endfor %}
+
+  {% if view.not_applicable %}
+  <details class="card" style="margin-top:16px">
+    <summary style="cursor:pointer;font-weight:600">Not applicable ({{ view.not_applicable|length }})</summary>
+    {% for d in view.not_applicable %}
+      <div class="dir na" style="padding:10px 0;border-top:1px solid var(--line)">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <strong>{{ d.name }}</strong><span class="tag tag-na">N/A</span>
+        </div>
+        <div style="font-size:.84rem;color:var(--muted);margin-top:3px">{{ d.reason }}</div>
+      </div>
+    {% endfor %}
+  </details>
+  {% endif %}
+</div>
+
+{# ============================ COMPLIANCE ============================ #}
+<div class="tab-panel" id="tab-compliance">
+  {% if view.doc_guidance %}
+  <div class="card" style="border-left:4px solid var(--brand)">
+    <h2>📋 Declaration of Conformity — which directives to list</h2>
+    {% for d in view.doc_guidance %}
+      <div style="padding:7px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+        <div>
+          <strong>{{ d.name }}</strong>
+          <div style="font-size:.8rem;color:var(--muted)">{{ d.note }}</div>
+        </div>
+        {% if d.on_doc %}<span class="tag tag-apply">List on DoC</span>{% else %}<span class="tag tag-na">Not on DoC</span>{% endif %}
+      </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="card">
+    <h2>Conformity assessment routes</h2>
+    {% for d in view.directives %}
+      {% if d.conformity and d.conformity.route %}
+      <div style="padding:10px 0;border-top:1px solid var(--line)">
+        <strong>{{ d.name }}</strong>
+        <div style="font-size:.86rem;margin-top:3px"><strong>Route:</strong> {{ d.conformity.route }}</div>
+        <div style="font-size:.84rem;color:var(--muted);margin-top:2px"><strong>Notified Body:</strong> {{ d.conformity.notified_body }}</div>
+        <div style="font-size:.84rem;color:var(--muted);margin-top:2px"><strong>Documentation:</strong> {{ d.conformity.doc }}</div>
+      </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="card">
+    <h2>Not applicable directives</h2>
+    {% for d in view.not_applicable %}
+      <div class="dir na" style="padding:8px 0;border-top:1px solid var(--line)">
+        <strong>{{ d.name }}</strong>
+        <div style="font-size:.84rem;color:var(--muted);margin-top:3px">{{ d.reason }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{# ---- Directive info modal ---- #}
+<div id="directiveModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:1000;overflow-y:auto" onclick="if(event.target===this)closeDirective()">
+  <div style="background:#fff;max-width:680px;margin:40px auto;border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.2)">
+    <div style="padding:20px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center">
+      <h2 id="modalTitle" style="margin:0;font-size:1.1rem"></h2>
+      <button onclick="closeDirective()" style="background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--muted)">&times;</button>
+    </div>
+    <div id="modalBody" style="padding:20px 24px;max-height:70vh;overflow-y:auto"></div>
+  </div>
+</div>
+
+<script>
+const DIR_DATA = {{ view.directives | tojson }};
+
+function showDirective(id) {
+  const d = DIR_DATA.find(x => x.id === id);
+  if (!d) return;
+  document.getElementById('modalTitle').textContent = d.name;
+  let html = '';
+  
+  if (d.ce_full) html += '<div style="margin-bottom:12px"><strong>CE:</strong> ' + d.ce_full + '</div>';
+  if (d.ukca_full) html += '<div style="margin-bottom:12px"><strong>UKCA:</strong> ' + d.ukca_full + '</div>';
+  
+  if (d.scope) html += '<div style="margin-bottom:16px;padding:12px;background:var(--blue-bg);border-radius:8px;font-size:.9rem">' + d.scope + '</div>';
+  
+  if (d.reason) html += '<div style="margin-bottom:12px"><strong>Why it applies:</strong><br>' + d.reason + '</div>';
+  
+  if (d.essential_reqs && d.essential_reqs.length) {
+    html += '<div style="margin-bottom:16px"><strong>Essential requirements:</strong><ul style="margin:6px 0;padding-left:20px;font-size:.88rem">';
+    d.essential_reqs.forEach(function(r) { html += '<li style="margin:4px 0">' + r + '</li>'; });
+    html += '</ul></div>';
+  }
+  
+  if (d.conformity && d.conformity.route) {
+    html += '<div style="margin-bottom:12px;padding:10px 14px;background:var(--green-bg);border-radius:8px">';
+    html += '<strong>Conformity route:</strong> ' + d.conformity.route + '<br>';
+    if (d.conformity.notified_body) html += '<strong>Notified Body:</strong> ' + d.conformity.notified_body + '<br>';
+    if (d.conformity.doc) html += '<strong>Documentation:</strong> ' + d.conformity.doc;
+    html += '</div>';
+  }
+  
+  if (d.exclusions) html += '<div style="margin-bottom:12px;font-size:.84rem;color:var(--muted)"><strong>Exclusions:</strong> ' + d.exclusions + '</div>';
+  
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('directiveModal').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDirective() {
+  document.getElementById('directiveModal').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeDirective();
+});
+</script>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+  if (location.hash && location.hash.startsWith('#t-')) {
+    // If a test anchor was requested, jump to requirements tab
+  }
+}
+// If URL has a test anchor, switch to requirements tab, open its standard and scroll to it
+if (location.hash && location.hash.startsWith('#t-')) {
+  showTab('requirements', document.querySelectorAll('.tab-btn')[1]);
+  var el = document.querySelector(location.hash);
+  if (el) {
+    var dt = el.closest('details');
+    while (dt) { dt.open = true; dt = dt.parentElement.closest('details'); }
+    setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'center'}); }, 60);
+  }
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,75 @@
+{
+  "_doc": "Additional LVD harmonised standard Part 1 families confirmed harmonised under Directive 2014/35/EU. These complement the existing EN 62368-1, EN 60335-1, EN 60598-1, EN 62841-1. Verify current edition numbers and citation/withdrawal dates against the Official Journal (Implementing Decision (EU) 2023/2723 as amended) before citing on a Declaration of Conformity. Source: EU LVD harmonised standards page + industry references.",
+
+  "part1_standards": [
+    {
+      "id": "EN_61010_1",
+      "title": "EN IEC 61010-1",
+      "full_title": "Safety requirements for electrical equipment for measurement, control, and laboratory use - Part 1: General requirements",
+      "scope": "Safety standard for electrical equipment for measurement, control, and laboratory use under LVD. Includes test and measurement equipment, process control, and laboratory equipment."
+    },
+    {
+      "id": "EN_61558_1",
+      "title": "EN IEC 61558-1",
+      "full_title": "Safety of transformers, reactors, power supply units and similar products for supply voltages up to 1 100 V - Part 1: General requirements and tests",
+      "scope": "Safety standard for transformers, power supply units, switch mode power supplies, and similar products under LVD. The standard for external/adaptor power supplies."
+    },
+    {
+      "id": "EN_60947_1",
+      "title": "EN IEC 60947-1",
+      "full_title": "Low-voltage switchgear and controlgear - Part 1: General rules",
+      "scope": "General requirements for low-voltage switchgear and controlgear under LVD. Base for circuit-breakers, contactors, switches, fuse-bases, etc."
+    },
+    {
+      "id": "EN_61439_1",
+      "title": "EN IEC 61439-1",
+      "full_title": "Low-voltage switchgear and controlgear assemblies - Part 1: General requirements",
+      "scope": "Safety standard for low-voltage switchgear and controlgear assemblies (panels, distribution boards, motor control centres) under LVD."
+    },
+    {
+      "id": "EN_61347_1",
+      "title": "EN IEC 61347-1",
+      "full_title": "Lamp controlgear - Part 1: General and safety requirements",
+      "scope": "Safety standard for lamp controlgear (LED drivers, ballasts, ignitors) under LVD. Part 2 standards cover specific lamp types."
+    }
+  ],
+
+  "part2_families": [
+    {"id": "EN_61010_2_010", "title": "EN IEC 61010-2-010", "inherits_from": "EN_61010_1", "scope": "Particular requirements for laboratory equipment for the heating of materials."},
+    {"id": "EN_61010_2_011", "title": "EN IEC 61010-2-011", "inherits_from": "EN_61010_1", "scope": "Particular requirements for refrigerating equipment."},
+    {"id": "EN_61010_2_020", "title": "EN IEC 61010-2-020", "inherits_from": "EN_61010_1", "scope": "Particular requirements for centrifuges."},
+    {"id": "EN_61010_2_032", "title": "EN IEC 61010-2-032", "inherits_from": "EN_61010_1", "scope": "Particular requirements for hand-held and hand-manipulated current sensors."},
+    {"id": "EN_61010_2_033", "title": "EN IEC 61010-2-033", "inherits_from": "EN_61010_1", "scope": "Particular requirements for measuring interface circuits."},
+    {"id": "EN_61010_2_034", "title": "EN IEC 61010-2-034", "inherits_from": "EN_61010_1", "scope": "Particular requirements for measurement, control and laboratory equipment involving EMC requirements."},
+    {"id": "EN_61010_2_051", "title": "EN IEC 61010-2-051", "inherits_from": "EN_61010_1", "scope": "Particular requirements for laboratory equipment for mixing and stirring."},
+    {"id": "EN_61010_2_061", "title": "EN IEC 61010-2-061", "inherits_from": "EN_61010_1", "scope": "Particular requirements for laboratory atomic spectrometers."},
+    {"id": "EN_61010_2_081", "title": "EN IEC 61010-2-081", "inherits_from": "EN_61010_1", "scope": "Particular requirements for automatic and semi-automatic laboratory equipment."},
+    {"id": "EN_61010_2_101", "title": "EN IEC 61010-2-101", "inherits_from": "EN_61010_1", "scope": "Particular requirements for in vitro diagnostic (IVD) medical equipment."},
+    {"id": "EN_61010_2_201", "title": "EN IEC 61010-2-201", "inherits_from": "EN_61010_1", "scope": "Particular requirements for control equipment."},
+
+    {"id": "EN_61558_2_1", "title": "EN IEC 61558-2-1", "inherits_from": "EN_61558_1", "scope": "Particular requirements and tests for separating transformers."},
+    {"id": "EN_61558_2_2", "title": "EN IEC 61558-2-2", "inherits_from": "EN_61558_1", "scope": "Particular requirements for control transformers."},
+    {"id": "EN_61558_2_3", "title": "EN IEC 61558-2-3", "inherits_from": "EN_61558_1", "scope": "Particular requirements for ignition transformers for gas/oil burners."},
+    {"id": "EN_61558_2_4", "title": "EN IEC 61558-2-4", "inherits_from": "EN_61558_1", "scope": "Particular requirements for isolating transformers."},
+    {"id": "EN_61558_2_5", "title": "EN IEC 61558-2-5", "inherits_from": "EN_61558_1", "scope": "Particular requirements for step-down/step-up transformers (SELV)."},
+    {"id": "EN_61558_2_6", "title": "EN IEC 61558-2-6", "inherits_from": "EN_61558_1", "scope": "Particular requirements for safety isolating transformers."},
+    {"id": "EN_61558_2_7", "title": "EN IEC 61558-2-7", "inherits_from": "EN_61558_1", "scope": "Particular requirements for transformers for toys."},
+    {"id": "EN_61558_2_8", "title": "EN IEC 61558-2-8", "inherits_from": "EN_61558_1", "scope": "Particular requirements for bell and chime transformers."},
+    {"id": "EN_61558_2_9", "title": "EN IEC 61558-2-9", "inherits_from": "EN_61558_1", "scope": "Particular requirements for transformers for Class III hand lamps."},
+    {"id": "EN_61558_2_13", "title": "EN IEC 61558-2-13", "inherits_from": "EN_61558_1", "scope": "Particular requirements for auto-transformers (SMPS)."},
+    {"id": "EN_61558_2_16", "title": "EN IEC 61558-2-16", "inherits_from": "EN_61558_1", "scope": "Particular requirements for switch mode power supplies (SMPS)."},
+
+    {"id": "EN_60947_2", "title": "EN IEC 60947-2", "inherits_from": "EN_60947_1", "scope": "Circuit-breakers (moulded case circuit breakers, MCCBs)."},
+    {"id": "EN_60947_3", "title": "EN IEC 60947-3", "inherits_from": "EN_60947_1", "scope": "Switches, disconnectors, switch-disconnectors and fuse-combination units."},
+    {"id": "EN_60947_4_1", "title": "EN IEC 60947-4-1", "inherits_from": "EN_60947_1", "scope": "Contactors and motor-starters (electromechanical)."},
+    {"id": "EN_60947_4_2", "title": "EN IEC 60947-4-2", "inherits_from": "EN_60947_1", "scope": "Solid-state contactors and motor-starters."},
+    {"id": "EN_60947_5_1", "title": "EN IEC 60947-5-1", "inherits_from": "EN_60947_1", "scope": "Control circuit devices and switching elements (electromechanical)."},
+    {"id": "EN_60947_6_1", "title": "EN IEC 60947-6-1", "inherits_from": "EN_60947_1", "scope": "Multiple function equipment - transfer switching equipment."},
+    {"id": "EN_60947_6_2", "title": "EN IEC 60947-6-2", "inherits_from": "EN_60947_1", "scope": "Control and protective switching devices (or equipment) (CPS)."},
+
+    {"id": "EN_61439_2", "title": "EN IEC 61439-2", "inherits_from": "EN_61439_1", "scope": "Power switchgear and controlgear assemblies."},
+    {"id": "EN_61439_3", "title": "EN IEC 61439-3", "inherits_from": "EN_61439_1", "scope": "Distribution boards."},
+    {"id": "EN_61439_4", "title": "EN IEC 61439-4", "inherits_from": "EN_61439_1", "scope": "Assemblies for construction sites (ACS)."},
+    {"id": "EN_61439_5", "title": "EN IEC 61439-5", "inherits_from": "EN_61439_1", "scope": "Assemblies for power distribution in public networks."}
+  ]
+}

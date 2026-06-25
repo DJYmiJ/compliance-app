@@ -1,0 +1,31 @@
+standard_id,directive,title,full_title,scope,inherits_from
+EN 60335-2-6,LVD,EN 60335-2-6,Cooking ranges hobs ovens and similar,Household electric cooking ranges,EN_IEC_60335_1
+EN 60335-2-12,LVD,EN 60335-2-12,Warming plates and similar,Warming plates and similar appliances,EN_IEC_60335_1
+EN 60335-2-21,LVD,EN 60335-2-21,Storage water heaters,Storage water heaters,EN_IEC_60335_1
+EN 60335-2-27,LVD,EN 60335-2-27,Ultraviolet and infrared skin treatment,Ultrasound and infrared skin treatment appliances,EN_IEC_60335_1
+EN 60335-2-31,LVD,EN 60335-2-31,Range hoods,Range hoods,EN_IEC_60335_1
+EN 60335-2-37,LVD,EN 60335-2-37,Commercial electric deep fat fryers,Commercial electric deep fat fryers,EN_IEC_60335_1
+EN 60335-2-42,LVD,EN 60335-2-42,Commercial electric forced convection ovens,Commercial electric forced convection ovens steamers and steam-convection ovens,EN_IEC_60335_1
+EN 60335-2-44,LVD,EN 60335-2-44,Ironers,Commercial electric ironers,EN_IEC_60335_1
+EN 60335-2-55,LVD,EN 60335-2-55,Hand-held mouli-type appliances,Hand-held mouli-type appliances,EN_IEC_60335_1
+EN 60335-2-58,LVD,EN 60335-2-58,Commercial electric dishwashers,Commercial electric dishwashers,EN_IEC_60335_1
+EN 60598-2-6,LVD,EN 60598-2-6,Luminaires with built-in transformers,Luminaires with built-in step-down convertors,EN_60598_1
+EN 60598-2-9,LVD,EN 60598-2-9,Photo and film luminaires,Photo and film luminaires non-professional,EN_60598_1
+EN 60598-2-18,LVD,EN 60598-2-18,Luminaires for swimming pools,Luminaires for swimming pools and similar applications,EN_60598_1
+EN 60598-2-25,LVD,EN 60598-2-25,Hospital lighting,Hospital clinical use luminaires,EN_60598_1
+EN 62841-2-6,LVD,EN IEC 62841-2-6,Hand-held metal cutting saws,Hand-held metal cutting saws and circular saws,EN_62841_1
+EN 62841-2-9,LVD,EN IEC 62841-2-9,Hand-held tappers and threaders,Hand-held tappers and threaders,EN_62841_1
+EN 62841-2-10,LVD,EN IEC 62841-2-10,Cut-off machines,Transportable and hand-held cut-off machines,EN_62841_1
+EN 62841-2-17,LVD,EN IEC 62841-2-17,Routers and trimmers,Hand-held routers and trimmers,EN_62841_1
+EN 62841-2-19,LVD,EN IEC 62841-2-19,Battery-powered tools,Hand-held transportable battery-powered tools,EN_62841_1
+EN 62841-3-1,LVD,EN IEC 62841-3-1,Transportable table saws,Transportable table saws and bench saws,EN_62841_1
+EN 62841-3-4,LVD,EN IEC 62841-3-4,Transportable bench grinders,Transportable bench grinders,EN_62841_1
+EN 62841-3-5,LVD,EN IEC 62841-3-5,Transportable band saws,Transportable band saws and scroll saws,EN_62841_1
+EN 62841-3-7,LVD,EN IEC 62841-3-7,Diamond drilling tools,Diamond drilling and boring tools,EN_62841_1
+EN 62841-3-9,LVD,EN IEC 62841-3-9,Transportable mitre saws,Transportable mitre saws,EN_62841_1
+EN 301 489-1,RED,EN 301 489-1,EMC for radio - Part 1 common,Common EMC technical requirements for radio,EN_301_489_1
+EN 301 489-6,RED,EN 301 489-6,Digital cellular radio EMC,EMC for digital cellular radio equipment GSM/UMTS,EN_301_489_1
+EN 301 489-7,RED,EN 301 489-7,Mobile and portable radio EMC,EMC for mobile and portable radio in IMT-2000,EN_301_489_1
+EN 301 489-21,RED,EN 301 489-21,UWB,EMC for short range devices UWB,EN_301_489_1
+EN 301 489-24,RED,EN 301 489-24,IMT-2000 CDMA,EMC for IMT-2000 CDMA direct spread,EN_301_489_1
+EN 301 489-34,RED,EN 301 489-34,UMTS EMC,EMC for external power supply UMTS,EN_301_489_1

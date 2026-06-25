@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Change Report — Import Standards{% endblock %}
+{% block content %}
+
+<div class="breadcrumb"><a href="/">Dashboard</a> / <a href="/admin">Admin</a> / Change Report</div>
+
+<div class="card">
+  <h2>📊 Change Report — {{ filename }}</h2>
+  <div style="color:var(--muted);font-size:.85rem;margin:-8px 0 16px">
+    Review what changed before importing. Only the standards below need your attention.
+  </div>
+
+  <div class="summary">
+    <div class="stat" style="background:var(--green-bg)"><div class="n" style="color:var(--green)">{{ diff.summary.new }}</div><div class="l">New</div></div>
+    <div class="stat" style="background:var(--amber-bg)"><div class="n" style="color:var(--amber)">{{ diff.summary.version_changed }}</div><div class="l">Updated</div></div>
+    <div class="stat" style="background:var(--red-bg)"><div class="n" style="color:var(--red)">{{ diff.summary.newly_withdrawn }}</div><div class="l">Newly withdrawn</div></div>
+    <div class="stat"><div class="n">{{ diff.summary.unchanged }}</div><div class="l">Unchanged</div></div>
+  </div>
+
+  {# Hidden form to carry mapping data to the confirm step #}
+  <form method="post" action="/admin/confirm-import" id="importForm">
+    <input type="hidden" name="filename" value="{{ filename }}">
+    <input type="hidden" name="header_row_idx" value="{{ header_row_idx }}">
+    <input type="hidden" name="mapping_json" value="{{ mapping_json }}">
+
+  {# ---- NEW standards ---- #}
+  {% if diff.new %}
+  <h3 class="section-label" style="color:var(--green)">✚ New standards ({{ diff.new|length }})</h3>
+  <table style="width:100%;border-collapse:collapse;font-size:.84rem;margin-bottom:16px">
+    <tr style="background:var(--green-bg)">
+      <th style="padding:6px 10px;text-align:left">Standard</th>
+      <th style="padding:6px 10px;text-align:left">Title</th>
+      <th style="padding:6px 10px">Effective</th>
+      <th style="padding:6px 10px">Withdraws</th>
+    </tr>
+    {% for item in diff.new %}
+    <tr style="border-bottom:1px solid var(--line)">
+      <td style="padding:6px 10px"><strong>{{ item.title }}</strong></td>
+      <td style="padding:6px 10px;color:var(--muted)">{{ item.full_title[:60] }}{% if item.full_title|length > 60 %}…{% endif %}</td>
+      <td style="padding:6px 10px">{{ item.date_of_effect }}</td>
+      <td style="padding:6px 10px">{{ item.date_of_withdrawal or '—' }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  {# ---- VERSION CHANGED ---- #}
+  {% if diff.version_changed %}
+  <h3 class="section-label" style="color:var(--brand)">🔄 Version/edition changed ({{ diff.version_changed|length }})</h3>
+  <table style="width:100%;border-collapse:collapse;font-size:.84rem;margin-bottom:16px">
+    <tr style="background:var(--blue-bg)">
+      <th style="padding:6px 10px;text-align:left">Was</th>
+      <th style="padding:6px 10px;text-align:left">Now</th>
+      <th style="padding:6px 10px;text-align:left">Changes</th>
+    </tr>
+    {% for item in diff.version_changed %}
+    <tr style="border-bottom:1px solid var(--line)">
+      <td style="padding:6px 10px;color:var(--muted);text-decoration:line-through">{{ item.old_title }}</td>
+      <td style="padding:6px 10px"><strong>{{ item.new_title }}</strong></td>
+      <td style="padding:6px 10px;color:var(--amber)">{{ item.changes|join(", ") }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  {# ---- NEWLY WITHDRAWN ---- #}
+  {% if diff.newly_withdrawn %}
+  <h3 class="section-label" style="color:var(--red)">⚠ Newly withdrawn ({{ diff.newly_withdrawn|length }})</h3>
+  <table style="width:100%;border-collapse:collapse;font-size:.84rem;margin-bottom:16px">
+    <tr style="background:var(--red-bg)">
+      <th style="padding:6px 10px;text-align:left">Standard</th>
+      <th style="padding:6px 10px">Withdrawal date</th>
+      <th style="padding:6px 10px">Replaced by</th>
+    </tr>
+    {% for item in diff.newly_withdrawn %}
+    <tr style="border-bottom:1px solid var(--line)">
+      <td style="padding:6px 10px"><strong>{{ item.title }}</strong></td>
+      <td style="padding:6px 10px;color:var(--red);font-weight:600">{{ item.date_of_withdrawal }}</td>
+      <td style="padding:6px 10px;color:var(--brand)">{{ item.replaced_by or '—' }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+
+  {# ---- REMOVED from OJ ---- #}
+  {% if diff.removed %}
+  <details style="margin-bottom:16px">
+    <summary style="cursor:pointer;font-weight:600;color:var(--muted);padding:8px 0">No longer in file ({{ diff.removed|length }})</summary>
+    <div style="font-size:.82rem;color:var(--muted);padding:8px 0">
+      These standards are in your database but not in the uploaded file. They may have been removed or restructured in the OJ.
+      {% for item in diff.removed[:20] %}
+      <div>{{ item.title }}</div>
+      {% endfor %}
+      {% if diff.removed|length > 20 %}<div>... and {{ diff.removed|length - 20 }} more</div>{% endif %}
+    </div>
+  </details>
+  {% endif %}
+
+  <div class="btnrow" style="margin-top:16px">
+    <button type="submit" class="btn btn-primary">✓ Import all ({{ diff.summary.total_in_file }} standards)</button>
+    <a class="btn btn-ghost" href="/admin">Cancel</a>
+  </div>
+  </form>
+</div>
+
+{% endblock %}
